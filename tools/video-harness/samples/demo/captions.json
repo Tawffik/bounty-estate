@@ -1,0 +1,102 @@
+{
+ "video_duration": 17.72,
+ "offset": -1.648,
+ "band": {
+  "y": 896,
+  "h": 184,
+  "pad_x": 64,
+  "max_width": 1792
+ },
+ "segments": [
+  {
+   "index": 1,
+   "step_index": 0,
+   "caption": "The browser opens the demo target through the recording proxy. Every request is captured, nothing is simulated.",
+   "lines": [
+    "The browser opens the demo target through the recording proxy. Every",
+    "request is captured, nothing is simulated."
+   ],
+   "font_size": 44,
+   "text_width_px": 1781.5,
+   "text_file": "/downloads/video-harness/out/demo/caps/cap_01.txt",
+   "t_start": 0.0,
+   "t_end": 3.881,
+   "duration": 3.881
+  },
+  {
+   "index": 2,
+   "step_index": 1,
+   "caption": "Check status. The page calls /api/status and the capture pane shows the 200 in the same second.",
+   "lines": [
+    "Check status. The page calls /api/status and the capture pane shows",
+    "the 200 in the same second."
+   ],
+   "font_size": 44,
+   "text_width_px": 1706.7,
+   "text_file": "/downloads/video-harness/out/demo/caps/cap_02.txt",
+   "t_start": 3.881,
+   "t_end": 6.593,
+   "duration": 2.712
+  },
+  {
+   "index": 3,
+   "step_index": 2,
+   "caption": "Type a query. Real keystrokes in a real browser, recorded frame by frame.",
+   "lines": [
+    "Type a query. Real keystrokes in a real browser, recorded frame by",
+    "frame."
+   ],
+   "font_size": 44,
+   "text_width_px": 1660.4,
+   "text_file": "/downloads/video-harness/out/demo/caps/cap_03.txt",
+   "t_start": 6.593,
+   "t_end": 9.208,
+   "duration": 2.615
+  },
+  {
+   "index": 4,
+   "step_index": 3,
+   "caption": "Press Search. The XHR carries the query string to /api/search and returns two matching records.",
+   "lines": [
+    "Press Search. The XHR carries the query string to /api/search and",
+    "returns two matching records."
+   ],
+   "font_size": 44,
+   "text_width_px": 1631.6,
+   "text_file": "/downloads/video-harness/out/demo/caps/cap_04.txt",
+   "t_start": 9.208,
+   "t_end": 11.897,
+   "duration": 2.689
+  },
+  {
+   "index": 5,
+   "step_index": 4,
+   "caption": "Save the note. A POST is captured with its request body, the evidence a screenshot cannot give you.",
+   "lines": [
+    "Save the note. A POST is captured with its request body, the evidence a",
+    "screenshot cannot give you."
+   ],
+   "font_size": 44,
+   "text_width_px": 1790.8,
+   "text_file": "/downloads/video-harness/out/demo/caps/cap_05.txt",
+   "t_start": 11.897,
+   "t_end": 14.562,
+   "duration": 2.665
+  },
+  {
+   "index": 6,
+   "step_index": 5,
+   "caption": "End of run. The proxy log beside this video holds every request, status and body, and the verifier read each caption back.",
+   "lines": [
+    "End of run. The proxy log beside this video holds every request, status",
+    "and body, and the verifier read each caption back."
+   ],
+   "font_size": 44,
+   "text_width_px": 1765.2,
+   "text_file": "/downloads/video-harness/out/demo/caps/cap_06.txt",
+   "t_start": 14.562,
+   "t_end": 17.72,
+   "duration": 3.158
+  }
+ ]
+}

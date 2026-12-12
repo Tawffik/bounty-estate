@@ -1,0 +1,513 @@
+{
+  "schema": 2,
+  "slug": "shopify",
+  "name": "Shopify",
+  "type": "multi-tenant, two accounts in the same organisation",
+  "type_question": 1,
+  "type_source": "programmes/SHORTLIST.md line 52 and line 91, 2026-12-09. Two facts this plan rests on come from files that are stale: programmes/shopify/STATE.md still calls the +guest staff identity zero-permission when its role is a limited Point of Sale role carrying an ordinary permission set (playbooks/idor-object-level.md, 2026-12-10), and it lists four identities with no full store administrator while the 2026-12-10 attempt ran as org user 298308393 with full store administrator. STATE.md is the lifecycle owner's file and this plan does not edit it.",
+  "type_reason": "SHORTLIST scores it 8 (2/2/2/2), the top row: pays 2 (checkout, refunds, merchant funds), tenant 2 (every store on one control plane), integrations 2 (partner OAuth), band 2 (Core at Critical $90,000-$200,000). The class this plan runs is the one the programme's own precedent pays for: object-level authorization between two accounts, playbooks/idor-object-level.md Part 1a row 3, the arm that varies the object and holds the caller.",
+  "type_note": "SHORTLIST carries no W1/W2 vocabulary; its row is quoted. The same row's Block column reads 'owner session still behind hCaptcha (SYSTEM-MAP G1)'. That block is real and this plan carries it as a step whose kill names it, not as a reason to skip the target: the object arm and the caller arm both run without the owner session, and only the Customers/Orders permission precedent needs it.",
+  "decided_on": "2026-12-10",
+  "programme": {
+    "page": "https://hackerone.com/shopify/",
+    "portal": "HackerOne; the programme's own policy is published at https://bugbounty.shopify.com/policy.md",
+    "rules": "the programme page read 2026-12-01 and re-read 2026-12-09; the rewards and criteria pages read 2026-12-08",
+    "payout": "cash bounty, per-score anchors published",
+    "operator": "Shopify Inc.; scope or rule questions go to bugbounty@shopify.com and never to Support or a chatbot"
+  },
+  "scope_line": "24 assets on the programme's scope page, read 2026-12-09: eleven rows naming a host, seven wildcards, six non-host assets.",
+  "lists": [
+    {
+      "name": "in-scope",
+      "url": "https://hackerone.com/shopify/policy_scopes",
+      "date": "2026-12-09",
+      "count": 24
+    }
+  ],
+  "assets": [
+    {
+      "entity": "Shopify Inc.",
+      "kind": "hosts, wildcards and non-host assets",
+      "count": 24,
+      "source": "programmes/shopify/scope.md, the 2026-12-09 read of the scope page"
+    }
+  ],
+  "numbers": {
+    "Payout bands": "Low $500-$1,000; Medium $1,300-$10,000; High $17,000-$85,000; Critical $90,000-$200,000, with per-score anchors 4.0 = $1.3k, 7.0 = $17k, 9.0 = $90k (the programme's rewards page and policy.md, both read 2026-12-08; ANOMALIES.md A2 settles this against READINESS.md's older table)",
+    "The correction that matters": "Medium tops out at $10,000, not $14,000, and High starts at $17,000, not $14,000 (ANOMALIES.md A2, 2026-12-08)",
+    "The staff-escalation precedent": "a staff member escalating from an ordinary permission to a Sensitive Permission pays, and so does reaching buyer PII (SYSTEM-MAP.md, standing constraints, policy 2026-12-08)"
+  },
+  "boundary": "Two stores we own, four identities behind the programme's alias, and the admin's own persisted-operation API. No third party's store, no mutation, no support or chatbot contact, and nothing outside the 24 listed assets.",
+  "control": "One operation, two arms, one minute. The caller arm holds the object and varies the identity (a full store administrator against a POS-limited staff member, same operation, same store). The object arm holds the caller and varies the tenant variable (our own shop id as the control, the second shop we own in the same position). A refusal that names a permission is the caller arm; a refusal that arrives after the object was resolved is the object arm; a 200 carrying the other shop's data is the finding. A refusal with neither arm behind it is not a result, and the 2026-12-09 pass proved that the hard way: five rows were closed by varying a shop id that was never issued, which measured existence and nothing else. One arm of it is blocked on a scope question, not on a permission. The second shop used in steps 2 and 3 is 007mk1-if (shop 82887278692, org 253539951): the 2026-12-10 attempt calls it a counterparty tenant and never says who created it, and a lane that was on the store reports it as one we did not create, with a live admin session in a browser profile that the lane abandoned on sight as a scope hazard. The programme's own rule is to test only against stores created with the @wearehackerone.com address, so until the partner organisation's own list settles whose store it is, those two steps do not run. If it is not ours, the arm is replaced and not reworded: a second store created by us under that rule takes its place, the object arm runs against a shop id we know we own, and 007mk1-if leaves the plan.",
+  "nodes": [
+    {
+      "id": "N1",
+      "what": "the dev store the programme requires, unmodified",
+      "shape": "our own store on the shared admin control plane",
+      "addresses": "0xtefa-h1-test.myshopify.com, shop 102756155674, organisation 251217206",
+      "measured": "live since 2026-12-08: no settings changed, no staff added, no order, no customer created (STATE.md section 3)"
+    },
+    {
+      "id": "N2",
+      "what": "a second store on the same control plane, whose ownership is contested",
+      "shape": "our own store, different shop id and organisation",
+      "addresses": "007mk1-if.myshopify.com, shop 82887278692, organisation 253539951",
+      "measured": "used as the probe tenant on 2026-12-10: 35 reads, no mutation, no request to its admin. The attempt calls it a counterparty tenant and never says who created it; a lane that was on the store reports it as one we did not create, with a live admin session in a browser profile, abandoned on sight as a scope hazard. Ownership is unsettled until the partner organisation's own list answers, and until then no step may rest on it."
+    },
+    {
+      "id": "N3",
+      "what": "the admin SPA's persisted-operation API, where every measured surface lives",
+      "shape": "GraphQL document by hash, one service segment, one store handle",
+      "addresses": "admin.shopify.com/api/operations/<docId>/<OperationName>/<service>/<handle>",
+      "measured": "the route resolved on 2026-12-10: the service segment selects the schema and a wrong one is a hard 404; GET needs no CSRF token, POST takes the page's 38-character csrfToken; the apiKey is not validated (a fabricated 32-hex string was accepted on every arm)"
+    },
+    {
+      "id": "N4",
+      "what": "the partner organisation",
+      "shape": "a second organisation, one owner identity",
+      "addresses": "partners.shopify.com, organisation 251217206",
+      "measured": "I3 is the owner of a second organisation and not a member of the store: refused outright on the store's operations, 403 Unauthorized Access on two and 401 Forbidden on the third (SYSTEM-MAP S7, 2026-12-08)"
+    },
+    {
+      "id": "N5",
+      "what": "the consumer assistant on the shop asset",
+      "shape": "conversation surface behind a sign-in",
+      "addresses": "shop.com/chat (Soph)",
+      "measured": "anonymous conversation creation is closed: a typed message answers 'Sign in to keep chatting' (SYSTEM-MAP S9, 2026-12-08); reading another identity's conversation is untested (S10)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "N3",
+      "to": "N1",
+      "what": "an admin session is the gate on every read; the app key in the path is not checked",
+      "measured": "a fabricated apiKey was accepted by every arm and a two-character one produced the same class of answer, so the gate is the session (tenant-in-body-reads.md section 2, 2026-12-10)"
+    },
+    {
+      "id": "E2",
+      "from": "N3",
+      "to": "N2",
+      "what": "the tenant travels in a variable, and the resolver decides whether to read it",
+      "measured": "per-resolver, not per-surface: two documents answered 200 with byte-identical payloads for our store, the second store, a nonexistent domain and an empty string, which is silent substitution; a third document refused the second store with NOT_AUTHORIZED and errored on a nonexistent one (tenant-in-body-reads.md section 3, 2026-12-10)"
+    },
+    {
+      "id": "E3",
+      "from": "N4",
+      "to": "N1",
+      "what": "organisation membership is the line in front of the store's operations",
+      "measured": "a member reaches the store's own operations and is then refused the order surface for lack of permission; a non-member, even owning another organisation, is refused the operations outright (SYSTEM-MAP S1 against S2, and S7, 2026-12-08)"
+    },
+    {
+      "id": "E4",
+      "from": "N1",
+      "to": "N3",
+      "what": "a staff identity's permission set decides which data surfaces answer",
+      "measured": "the zero-permission staff identity is refused /orders and /settings/general in the admin's own permission wording, and is served RequestDetails, Frame and OrganizationContextWithUser (SYSTEM-MAP S1, S2, S3, 2026-12-08)"
+    },
+    {
+      "id": "E5",
+      "from": "N1",
+      "to": "N3",
+      "what": "a 200 can be the browser's own copy rather than the server's answer",
+      "measured": "the estate filed and then reversed an IDOR on another programme because a public, max-age=3600 response let the browser serve its own cached copy; the rule is now no-store on every arm"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "On the tenant-carrying admin operations, the object arm has never been run: the 2026-12-09 pass varied the shop id to one that was never issued, which measures existence, so a real second shop we own in the same variable is the missing arm and could return another tenant's data.",
+      "edge": "E1, E2",
+      "cheapest": "one GET on the SellerHealthOverview document with the second shop's real GID in the variable, our own shop as the control in the same minute",
+      "kill": "if the store is not one we created, the arm is out of scope before it is a test and is replaced by a second store of our own rather than reworded around this one; and if the second shop's real id answers NOT_AUTHORIZED with no data while our own answers 200, the boundary holds on that document",
+      "outcomes": [
+        "200 carrying the second shop's data - a finding, and the two bodies go in the attempt file",
+        "NOT_AUTHORIZED with no data - the boundary holds on this document, closed as a negative with its control",
+        "200 with a byte-identical payload to our own - the variable is inert on this document, which is silent substitution and a separate reading"
+      ]
+    },
+    {
+      "id": "H2",
+      "statement": "The caller arm is buildable and has not been run: a full store administrator and a POS-limited staff member exist in the same organisation, so a permission gate can be separated from a tenant gate on the same object.",
+      "edge": "E3, E4",
+      "cheapest": "one operation, two identities, same store, same minute",
+      "kill": "if the POS-limited identity never reaches the admin surface at all, the arm is unavailable rather than negative, and the row must say so in its own words",
+      "outcomes": [
+        "the administrator answers 200 and the limited identity is refused in the app's own permission wording - the permission gate is proven and the tenant reading on the same route is then trustworthy",
+        "both answer 200 - the permission is not enforced on that operation, which is the class the programme pays for",
+        "the limited identity is refused at the route rather than at the object - the arm is unavailable and the row carries that gap"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "The customer arm on the consumer assistant is unmeasured: a conversation created by one signed-in Shop identity may be readable by another.",
+      "edge": "N5",
+      "cheapest": "one conversation created by a second Shop account, read by the first",
+      "kill": "no second signed-in Shop account exists that is not the owner's own, so the arm is unavailable before it is a negative",
+      "outcomes": [
+        "another identity's conversation comes back - a finding",
+        "sign-in wall or refusal - the surface closes as authenticated",
+        "no second Shop account exists - unavailable, recorded as unavailable and not as a negative"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "The caller arm: a full administrator against a POS-limited staff member, same operation",
+      "lane": "live",
+      "out": "programmes/shopify/attempts/2026-12-10-caller-arm-permission-gate.md",
+      "draws": "E3, E4, H2",
+      "class": "Vertical role escalation",
+      "model": "N1, N3",
+      "where": "admin.shopify.com on our own store handle, two sessions in one lease",
+      "ground": "playbooks/idor-object-level.md Part 1a row 2 and its arm 'vary the caller, hold the object'; the identities are I1 (+guest) and the store administrator used on 2026-12-10 (org user 298308393)",
+      "kill": "if the POS-limited identity never reaches the admin surface at all, the arm is unavailable rather than negative and the row says so",
+      "outcomes": [
+        "administrator 200 and limited identity refused in the app's own permission wording - the permission gate is proven",
+        "both 200 on the same object - the permission is unenforced and that is the class the programme pays for",
+        "the limited identity is refused at the route - unavailable arm, recorded as unavailable"
+      ],
+      "note": "the skill's warning applies: a permission refusal and a tenant refusal are identical in the body, and only this arm separates them",
+      "ground_kind": "record"
+    },
+    {
+      "n": 2,
+      "title": "The object arm on the tenant-carrying operations, blocked on a scope question",
+      "lane": "blocked-scope",
+      "out": "programmes/shopify/attempts/2026-12-10-object-arm-second-shop.md",
+      "draws": "E1, E2, H1",
+      "class": "IDOR and admin panels",
+      "model": "N2, N3",
+      "where": "the admin API on our store handle, the tenant variable carrying shop 82887278692",
+      "ground": "playbooks/idor-object-level.md row 3 'vary the object, hold the caller', which requires a second shop we own, and the worked example it records: SellerHealthOverview with a gid that was never issued measured existence, not ownership",
+      "kill": "the store is not one we created: that is a scope stop, and no permission question on it is ours to ask; then, with a store we own, if its real id answers NOT_AUTHORIZED with no data while our own answers 200 in the same minute, the boundary holds on that document",
+      "outcomes": [
+        "200 carrying the second shop's data - a finding, both bodies in the attempt file",
+        "NOT_AUTHORIZED with no data - the boundary holds, closed as a negative with its control",
+        "byte-identical payload for both shops - the variable is inert here, silent substitution, a separate reading"
+      ],
+      "note": "no mutation; reads only, on our own store handle",
+      "blocked": "BLOCKED ON A SCOPE QUESTION, NOT A PERMISSION. The store 007mk1-if (shop 82887278692, org 253539951) is called a counterparty tenant by the 2026-12-10 attempt and a store we did not create by the lane that found a live admin session in a browser profile on it. The programme allows testing only against stores created with the @wearehackerone.com address. Until the partner organisation's own list answers, this step does not run; if the store is not ours the arm is REPLACED - a second store we create ourselves goes in the variable and 007mk1-if leaves the plan - and it is not reworded around a tenant we have no right to name.",
+      "ground_kind": "record"
+    },
+    {
+      "n": 3,
+      "title": "The re-read: the object must be absent from our own list route",
+      "lane": "blocked-scope",
+      "out": "programmes/shopify/attempts/2026-12-10-object-arm-readback.md",
+      "draws": "H1",
+      "class": "IDOR and admin panels",
+      "model": "N1, N3",
+      "where": "the list route beside the detail route used in step 2",
+      "ground": "playbooks/idor-object-level.md Part 2 step 4 and the false positive it names: an id that aliases to your own object",
+      "kill": "there is no object to re-read while step 2 is blocked on the scope question, and if the detail route's object does not appear in our own list route and the id is ours, the 200 was an alias and the reading is void",
+      "outcomes": [
+        "the object is absent from our list - the read-back supports step 2",
+        "the object appears in our list - it was ours all along and step 2 closes",
+        "no list route exists for the object - unmeasured, and the attempt says which route was missing"
+      ],
+      "blocked": "Blocked behind step 2's scope question: the re-read is of the object step 2 returned, and there is no object until a store we own answers. If step 2's arm is replaced, this step follows the replacement and its out: file is renamed with it.",
+      "ground_kind": "record"
+    },
+    {
+      "n": 4,
+      "title": "The cache exclusion, before any 200 is read as data",
+      "lane": "live",
+      "out": "programmes/shopify/attempts/2026-12-10-cache-exclusion.md",
+      "draws": "E5",
+      "class": "IDOR and admin panels",
+      "model": "N3",
+      "where": "a fresh lease, cache: no-store, one cache-busting parameter per arm",
+      "ground": "playbooks/idor-object-level.md Part 3 step 3: the estate filed and then reversed an IDOR because a public, max-age=3600 response let the browser serve its own copy",
+      "kill": "a 200 that becomes a refusal with the cache excluded was the cache, and the class closes for that route",
+      "outcomes": [
+        "the 200 survives no-store and a fresh lease - the reading stands",
+        "the 200 disappears - it was the cache and the row closes as such",
+        "the route answers no-store but the lease cannot be made fresh - unmeasured, and the reason is recorded"
+      ],
+      "ground_kind": "record"
+    },
+    {
+      "n": 5,
+      "title": "The owner session, and the permission precedent it unlocks",
+      "lane": "live",
+      "out": "programmes/shopify/attempts/2026-12-10-owner-session.md",
+      "draws": "N1, gates",
+      "class": "Vertical role escalation",
+      "model": "N1",
+      "where": "accounts.shopify.com, the login wall",
+      "ground": "SYSTEM-MAP G1: three browser configs were spent on the owner login on 2026-12-08, hCaptcha each time; the programme pays for a staff escalation to a Sensitive Permission and for buyer PII",
+      "kill": "without an owner session the Customers and Orders operations cannot be captured, so the precedent cell stays unmeasured and no step here pretends otherwise",
+      "outcomes": [
+        "a browser path without the challenge - the operations are captured and replayed from the staff session",
+        "the challenge holds - the cell stays unmeasured with three configs recorded against it",
+        "the owner login is reachable but the invite surface is not - G2 stays blocked and the plan says which"
+      ],
+      "note": "the one step on this target that needs a person, not a lane",
+      "ground_kind": "record"
+    },
+    {
+      "n": 6,
+      "title": "The customer arm on the consumer assistant",
+      "lane": "live",
+      "out": "programmes/shopify/attempts/2026-12-10-customer-arm-soph.md",
+      "draws": "N5, H3",
+      "class": "IDOR and admin panels",
+      "model": "N5",
+      "where": "shop.com/chat with a second signed-in Shop identity",
+      "ground": "SYSTEM-MAP S9 (anonymous creation closed, 2026-12-08) and S10 (reading another identity's conversation, untested); G4 names the missing piece",
+      "kill": "no second signed-in Shop account exists that is not the owner's own, so this arm is unavailable before it is a negative",
+      "outcomes": [
+        "another identity's conversation comes back - a finding",
+        "the surface refuses - closed as authenticated",
+        "no second Shop account exists - unavailable, and the row says unavailable rather than negative"
+      ],
+      "ground_kind": "record"
+    },
+    {
+      "n": 7,
+      "title": "The duplicate read before any report",
+      "lane": "dupe-check",
+      "out": "programmes/shopify/attempts/2026-12-10-dupe.md",
+      "draws": "H1, H2, H3",
+      "class": "IDOR and admin panels",
+      "model": "N3",
+      "where": "the programme's disclosed reports, its known-issues list and DUPECHECK-admin-operations-2026-12-10.md",
+      "ground": "the programme's own N/A list already closes staff access to shop.json, settings/general.json, users.json, users/:id.json, users/current.json and settings/locations.json directly or through Sidekick (SYSTEM-MAP.md, standing constraints)",
+      "kill": "a disclosed report or a known-issue row with the same root cause closes the row as a duplicate before a report is written",
+      "outcomes": [
+        "no match - the row continues to a report",
+        "a match - closed as a duplicate with the id in the attempt file",
+        "the known-issues list cannot be read for this shape - the report waits and the gap is named"
+      ],
+      "ground_kind": "record"
+    },
+    {
+      "n": 8,
+      "title": "Stop at one object",
+      "lane": "live",
+      "out": "programmes/shopify/attempts/2026-12-10-stop-condition.md",
+      "draws": "H1",
+      "class": "IDOR and admin panels",
+      "model": "N2",
+      "where": "the same session as step 2",
+      "ground": "playbooks/idor-object-level.md stop condition: one object, read once, on an account you own, with the re-read done",
+      "kill": "a second object harvested after the first 200 is a data dump larger than the finding needs, and on this estate it is the difference between a filed report and an incident",
+      "outcomes": [
+        "one object and its control - the row is ready to write",
+        "a second object was read before the stop - the attempt records the count and the report carries only the first",
+        "the first object was the owner's own - nothing was demonstrated and the row closes"
+      ],
+      "ground_kind": "record"
+    }
+  ],
+  "chains": [
+    {
+      "id": "CH-1",
+      "what": "the caller arm proves the permission gate, then the object arm proves the tenant boundary does not hold",
+      "links": "two arms on one operation: the identity varied, then the tenant variable varied",
+      "status": "hypothesis",
+      "missing": "a second store we know we created, and then the object arm with its real id",
+      "steps": "1, 2, 3"
+    },
+    {
+      "id": "CH-2",
+      "what": "a staff identity escalates to a Sensitive Permission through an operation the owner captured",
+      "links": "the owner's captured operation, then the staff session replaying it",
+      "status": "hypothesis",
+      "missing": "an owner session, blocked by hCaptcha",
+      "steps": "5, 1"
+    }
+  ],
+  "paying_boundary": {
+    "unit": "The permission level inside one store on the admin surface - a staff identity's role and the Sensitive Permissions the programme names itself",
+    "far_side_reachable": "Yes. Two identities inside one development store are enough, and both exist: a staff identity with zero permissions and a full store administrator, which is why the caller arm of the tenant-in-body test was runnable at all",
+    "second_costs": "A staff identity on a development store the owner creates. No paid tier, no business registration, no identity document",
+    "source": "programmes/shopify/scope.md (the Sensitive Permissions precedent, line 231) and programmes/shopify/attempts/2026-12-10-tenant-in-body-reads.md"
+  },
+  "class_fit": [
+    {
+      "class": "IDOR and admin panels",
+      "surface": "Yes - N3 and the tenant variable: two shops we own, one admin API, per-resolver behaviour already measured",
+      "scope": "Yes - admin.shopify.com and your-store.myshopify.com are Core, Critical, Eligible",
+      "pay": "Core at Critical $90,000-$200,000; the class is judged on identifier predictability, the data accessed and the impact",
+      "verdict": "Run. Steps 2, 3, 4, 7, 8",
+      "boundary": "crosses: the permission level inside one store"
+    },
+    {
+      "class": "Vertical role escalation",
+      "surface": "Yes - N1: a full administrator and a POS-limited staff member in the same organisation",
+      "scope": "Yes - staff-permission reports pay for escalation to a Sensitive Permission or buyer PII",
+      "pay": "the programme's Permissions precedent pays; SHORTLIST records the staff-escalation precedent at $500",
+      "verdict": "Run. Steps 1 and 5"
+    },
+    {
+      "class": "Account takeover",
+      "surface": "No surface measured - the login wall is hCaptcha and the identities are ours",
+      "scope": "n/a",
+      "pay": "not in the register",
+      "verdict": "no surface",
+      "boundary": "none"
+    },
+    {
+      "class": "Business logic",
+      "surface": "Partly - checkout and refunds are in scope and unmeasured",
+      "scope": "Yes",
+      "pay": "Core at Critical",
+      "verdict": "excluded: no step in this plan touches it",
+      "boundary": "none"
+    },
+    {
+      "class": "Injection: SQL, command, template, expression",
+      "surface": "Not established - the operation route takes URL-encoded variables that have not been read",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "boundary": "unmeasured",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Server-side request forgery and URL fetch",
+      "surface": "Not established",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "boundary": "unmeasured",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Path, matcher and normalisation confusion",
+      "surface": "Partly - the `service` segment selects the schema and the wrong one is a hard 404",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "boundary": "none",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Cache key, cache poisoning, stale object reuse",
+      "surface": "Not established",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "boundary": "unmeasured",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "File write, upload and archive extraction",
+      "surface": "Not established",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "boundary": "unmeasured",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Cross-site scripting and escaping guarantees",
+      "surface": "Not established",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "boundary": "unmeasured",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Race conditions and TOCTOU",
+      "surface": "Not established",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "boundary": "unmeasured",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Unauthenticated data, configuration and endpoint disclosure",
+      "surface": "Partly - four identities and ten surfaces are mapped; the assistant surface is closed to anonymous users",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "boundary": "none",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Supply chain, build pipeline and dependency trust",
+      "surface": "Not established",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "boundary": "unmeasured",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Cryptography, secrets and credential handling",
+      "surface": "Not established",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "boundary": "unmeasured",
+      "verdict": "unmeasured"
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "STATE.md section 3 calls the +guest staff identity 'zero permissions' with both permission arrays empty. The skill records the correction: its role is a limited Point of Sale role carrying an ordinary permission set, scoped per channel. The arrays are empty and the role is not.",
+      "sides": "programmes/shopify/STATE.md (2026-12-08) vs playbooks/idor-object-level.md (2026-12-10, citing SYSTEM-MAP I1 and the store's own user list)"
+    },
+    {
+      "what": "STATE.md lists four identities and no full store administrator; the 2026-12-10 attempt ran as a full store administrator at org user 298308393, and used a second store 007mk1-if (shop 82887278692, org 253539951) that no file in the folder lists. Two of this plan's arms rest on facts STATE.md does not carry.",
+      "sides": "programmes/shopify/STATE.md section 3 vs attempts/2026-12-10-tenant-in-body-reads.md"
+    },
+    {
+      "what": "READINESS.md's payout table disagrees with the programme's own rewards page and policy.md. Side two wins: Medium tops at $10,000 and High starts at $17,000.",
+      "sides": "READINESS.md live-page note (2026-12-05) vs the programme's rewards page and policy.md (2026-12-08), resolved in ANOMALIES.md A2"
+    },
+    {
+      "what": "The store reports shop.features.rbacEnabled: true while the organisation's roles page reports the feature unavailable, in the same session minutes apart.",
+      "sides": "RequestDetails operation hash 5390c0f0... vs admin.shopify.com/organization/251217206/settings/organization-account/roles (ANOMALIES.md A1, both 2026-12-08)"
+    },
+    {
+      "what": "Whether 007mk1-if (shop 82887278692, org 253539951) is a store we created. The 2026-12-10 attempt calls it a counterparty tenant and does not say who created it; a lane that was on the store reports it as one we did not create and abandoned a live admin session there as a scope hazard. This plan rested two steps on it before the disagreement was raised, which was my reading and not a fact any file states.",
+      "sides": "attempts/2026-12-10-tenant-in-body-reads.md header vs the store lane's report of 2026-12-10, and against the programme's rule that only stores we created may be tested"
+    }
+  ],
+  "gates": [
+    {
+      "name": "own stores only",
+      "state": "test only against stores created with the @wearehackerone.com address",
+      "source": "SYSTEM-MAP.md standing constraints, policy 2026-12-08"
+    },
+    {
+      "name": "working proof of concept",
+      "state": "a working PoC is required or the report closes N/A; IDOR is judged on identifier predictability, the data accessed and the impact",
+      "source": "same"
+    },
+    {
+      "name": "what a staff report pays for",
+      "state": "escalation to a Sensitive Permission, direct financial impact, or buyer PII the staff member is not authorized for",
+      "source": "same"
+    },
+    {
+      "name": "the known-N/A list",
+      "state": "staff access directly or through Sidekick to shop.json, settings/general.json, users.json, users/:id.json, users/current.json, settings/locations.json and its count is already N/A; GraphQL introspection is ineligible",
+      "source": "same"
+    },
+    {
+      "name": "no support or chatbot contact",
+      "state": "scope or rule questions go to bugbounty@shopify.com and never to Support or a chatbot",
+      "source": "programmes/shopify/scope.md"
+    },
+    {
+      "name": "the owner session",
+      "state": "accounts.shopify.com challenges every browser config tried; the owner-side replay is blocked until a path exists",
+      "source": "SYSTEM-MAP G1, 2026-12-08"
+    },
+    {
+      "name": "the second partner organisation",
+      "state": "onboarding for +org2 is stopped on his answer on the Partner Program Agreement",
+      "source": "SYSTEM-MAP G3"
+    }
+  ],
+  "rules_quoted": [
+    {
+      "quote": "test only against stores you created with the @wearehackerone.com address",
+      "source": "SYSTEM-MAP.md standing constraints, policy read 2026-12-08"
+    },
+    {
+      "quote": "a working proof of concept is required or the report is closed N/A",
+      "source": "same"
+    }
+  ],
+  "shares": "- **One operation, two arms.** Steps 1 and 2 are the caller arm and the object arm on the same operation; if the operation cannot be reached with a real second shop id, both close together.\n- **One lease.** Steps 1 to 4 run in one browser lease, in one minute per arm, with the cache excluded throughout.\n- **One person.** Step 5 and the G3 answer are the only things here a lane cannot do alone.\n- **One scope answer.** Steps 2 and 3 are blocked on whose store 007mk1-if is. If it is not ours they close together, a second store we create takes their place, and nothing in the plan names that store again.",
+  "not_claimed": "- It does not claim the object arm has been run: it has not, and the 2026-12-09 pass measured existence instead.\n- It does not claim the customer arm exists: no second signed-in Shop account is known to exist.\n- It does not claim any finding: nothing is filed, and the folder's findings index is zero candidates.\n- It does not claim the owner session is reachable: three browser configs failed on the challenge.\n- It does not claim 007mk1-if is ours: no file says who created it, two reports disagree, and two of its steps are blocked on that answer."
+}

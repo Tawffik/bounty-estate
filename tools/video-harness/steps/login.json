@@ -1,0 +1,36 @@
+{
+  "name": "login",
+  "viewport": [1280, 720],
+  "default_dwell_ms": 2600,
+  "storage_state_out": "auth/local.json",
+  "steps": [
+    {
+      "action": "goto",
+      "url": "/login",
+      "caption": "A target behind a login. The sign-in page is served and the credentials go to /api/login."
+    },
+    {
+      "action": "click",
+      "selector": "#btn-login",
+      "caption": "Sign in. /api/login answers 200 and sets the sid session cookie, which the log captures."
+    },
+    {
+      "action": "require_signed_in",
+      "selector": "#whoami",
+      "contains": "signed in as demo",
+      "caption": "The account page is protected: it renders only because the browser sent that cookie."
+    },
+    {
+      "action": "click",
+      "selector": "#btn-whoami",
+      "dwell_ms": 3000,
+      "caption": "An authenticated call. /api/whoami answers 200 only with the session cookie, and the log holds it."
+    },
+    {
+      "action": "wait",
+      "ms": 200,
+      "dwell_ms": 2800,
+      "caption": "The session is written to a storage state file at the end, so the next run starts signed in."
+    }
+  ]
+}

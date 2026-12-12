@@ -1,0 +1,5 @@
+{"requests":[
+ {"id":"R1","method":"GET","path":"/api/v2/sd/users/current/carts","auth":true,"body":null},
+ {"id":"R2","method":"GET","path":"/api/v2/sd/configurations/group","auth":false,"body":null},
+ {"id":"R3","method":"GET","path":"/api/v2/sd/users/current/nonexistent-zz9q7","auth":true,"body":null}
+]}

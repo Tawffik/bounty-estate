@@ -1,0 +1,4 @@
+# Debt for scripts/target-methodology.py, one line per file, with the reason printed on every run.
+# A line whose file no longer carries the defect is RED, so the list shrinks instead of hiding.
+programmes/doit/PLAN.md  DoiT was dropped as a target on 2026-12-09 and its 13 steps were written before R1 existed; each one carries its kill and its outcomes in prose (a `BLOCKED AS WRITTEN` line, and the attempt file's outcomes-before-the-request). The kill and the outcomes are owed in the step block when this programme is picked up again, not written tonight for a target nobody is working.
+programmes/aiven/findings/valkey-migration-host-filter/REPORT.md  The word `finding:` in this report is a heading for a finding that already has its capture beside it; the file is a finished report and its response is the evidence directory next to it, not a `response:` line. Owed: the line, when the report is next touched.

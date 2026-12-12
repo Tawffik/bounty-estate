@@ -1,0 +1,87 @@
+{
+ "video_duration": 20.28,
+ "offset": -1.681,
+ "band": {
+  "y": 896,
+  "h": 184,
+  "pad_x": 64,
+  "max_width": 1792
+ },
+ "segments": [
+  {
+   "index": 1,
+   "step_index": 0,
+   "caption": "A target behind a login. The sign-in page is served and the credentials go to /api/login.",
+   "lines": [
+    "A target behind a login. The sign-in page is served and the credentials",
+    "go to /api/login."
+   ],
+   "font_size": 44,
+   "text_width_px": 1756.4,
+   "text_file": "/downloads/video-harness/out/login/caps/cap_01.txt",
+   "t_start": 0.0,
+   "t_end": 3.865,
+   "duration": 3.865
+  },
+  {
+   "index": 2,
+   "step_index": 1,
+   "caption": "Sign in. /api/login answers 200 and sets the sid session cookie, which the log captures.",
+   "lines": [
+    "Sign in. /api/login answers 200 and sets the sid session cookie, which",
+    "the log captures."
+   ],
+   "font_size": 44,
+   "text_width_px": 1727.9,
+   "text_file": "/downloads/video-harness/out/login/caps/cap_02.txt",
+   "t_start": 3.865,
+   "t_end": 6.551,
+   "duration": 2.686
+  },
+  {
+   "index": 3,
+   "step_index": 2,
+   "caption": "The account page is protected: it renders only because the browser sent that cookie.",
+   "lines": [
+    "The account page is protected: it renders only because the browser",
+    "sent that cookie."
+   ],
+   "font_size": 44,
+   "text_width_px": 1686.3,
+   "text_file": "/downloads/video-harness/out/login/caps/cap_03.txt",
+   "t_start": 6.551,
+   "t_end": 9.171,
+   "duration": 2.62
+  },
+  {
+   "index": 4,
+   "step_index": 3,
+   "caption": "An authenticated call. /api/whoami answers 200 only with the session cookie, and the log holds it.",
+   "lines": [
+    "An authenticated call. /api/whoami answers 200 only with the session",
+    "cookie, and the log holds it."
+   ],
+   "font_size": 44,
+   "text_width_px": 1734.0,
+   "text_file": "/downloads/video-harness/out/login/caps/cap_04.txt",
+   "t_start": 9.171,
+   "t_end": 12.224,
+   "duration": 3.053
+  },
+  {
+   "index": 5,
+   "step_index": 4,
+   "caption": "The session is written to a storage state file at the end, so the next run starts signed in.",
+   "lines": [
+    "The session is written to a storage state file at the end, so the next run",
+    "starts signed in."
+   ],
+   "font_size": 44,
+   "text_width_px": 1780.2,
+   "text_file": "/downloads/video-harness/out/login/caps/cap_05.txt",
+   "t_start": 12.224,
+   "t_end": 20.28,
+   "duration": 8.056
+  }
+ ]
+}

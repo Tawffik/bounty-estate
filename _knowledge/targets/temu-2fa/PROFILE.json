@@ -1,0 +1,226 @@
+{
+  "schema": 2,
+  "slug": "temu-2fa",
+  "name": "Temu - sigerus 2FA",
+  "type": "one surface, static reading only",
+  "type_question": 1,
+  "type_source": "the recon lane's static reading of Temu's account-security paths (2026-12-10) and programmes/temu/recon/AUTH_SURFACE.md (recovered from the client bundle, 2026-11-23). No response from any Temu host has been seen for any step in this plan.",
+  "type_reason": "A surface plan, not a programme plan: one flow, one question, three steps. The question is whether the server binds two_factor_auth_ticket to the session that requested it. The ticket is issued inside the login response and the client replays it in the body of the verify call, so from the client it is a value in a body; whether the server ties it to a session, a device, an account or nothing at all is invisible from the bundle, and that invisibility is the whole test.",
+  "type_note": "Nothing on Temu has been measured by this estate. Every step's ground is a static reading of a bundle, and each step says so in its own ground line. The programme's scope, payouts and gates live in programmes/temu/scope.md and programmes/temu/SCOPE.md; this profile carries only what the flow needs and does not restate them. Each step carries `ground_kind: static reading` and the plan prints it, so the file itself says how much of it anybody has seen.",
+  "decided_on": "2026-12-10",
+  "programme": {
+    "page": "https://hackerone.com/temu",
+    "portal": "HackerOne; the programme's policy was read 2026-12-09 and its six assets are in programmes/temu/scope.md",
+    "rules": "as recorded in programmes/temu/SCOPE.md; this profile adds no rule of its own",
+    "payout": "Critical $12,000-$25,000; High $5,000-$10,000 (the programme's reward table, 2026-12-09)",
+    "operator": "Temu"
+  },
+  "scope_line": "One asset of the six: www.temu.com, in scope, bounty eligible, maximum severity Critical (programmes/temu/scope.md, 2026-12-09).",
+  "lists": [
+    {
+      "name": "in-scope",
+      "url": "https://hackerone.com/temu/policy_scopes",
+      "date": "2026-12-09",
+      "count": 6
+    }
+  ],
+  "assets": [
+    {
+      "entity": "Temu",
+      "kind": "domain, one of six",
+      "count": 1,
+      "source": "programmes/temu/scope.md, 2026-12-09; this plan touches www.temu.com only"
+    }
+  ],
+  "numbers": {
+    "Payout bands": "Critical $12,000-$25,000; High $5,000-$10,000 (the programme's reward table, read 2026-12-09)",
+    "What a 2FA bypass has paid elsewhere": "$15,000 for a 2FA bypass chained to a full account takeover, in the published case this estate captured on 2026-12-07 (_knowledge/sources/captures/x20-cspt-prototype-2fa.md)",
+    "Measured on this surface": "nothing. Zero responses, zero sessions, zero tickets seen."
+  },
+  "boundary": "The client bundle's own reading of three endpoints and one ticket field, and nothing else. No session has been created, no ticket requested, no verify call made, and no response from any Temu host has been read for this plan.",
+  "control": "Nothing on this surface has been measured: every step below rests on a static reading of the bundle and says so. The control the plan is built around is the same-session replay. A ticket requested in session A and replayed from session B tests the binding; the same ticket replayed from session A tests the ordinary flow. Without the second reading, a cross-session success cannot be told from a flow that fails open for everybody, and the estate has already filed and reversed one IDOR for exactly that mistake. A refusal is read the same way: only the application's own wording naming the ticket or the session is a binding refusal, and a refusal that is byte-identical to the one an unsigned request gets is the anti-bot layer and settles nothing.",
+  "nodes": [
+    {
+      "id": "N1",
+      "what": "the account-security flow on the storefront, reached through the sigerus auth service",
+      "shape": "web, signed requests, ticket in a request body",
+      "addresses": "www.temu.com, 2fa/auth/code/verify, 2fa/auth/mobile/code/request, 2fa/auth/security_questions/jump",
+      "measured": "nothing. The three paths come from the recon lane's static reading of 2026-12-10; the tree's older recovery of the same flow spells them /api/bg/pawpaw/auth/2fa/mobile_code/{request,verify} (recon/AUTH_SURFACE.md, 2026-11-23) and neither spelling has been seen in a response."
+    },
+    {
+      "id": "N2",
+      "what": "the login response, which is where the ticket is issued",
+      "shape": "JSON body carrying two_factor_auth_ticket",
+      "addresses": "the login call the bundle makes before the 2FA step",
+      "measured": "nothing. That the ticket is server-issued inside the login response and replayed by the client in the body of both calls is a reading of the bundle, not an observation."
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "N2",
+      "to": "N1",
+      "what": "the ticket travels from the login response into the body of the verify call, and the verify response is what decides whether authentication completes",
+      "measured": "nothing. The direction is read from the bundle; whether the server accepts a ticket from a session that did not request it is the unmeasured edge this plan exists to test."
+    },
+    {
+      "id": "E2",
+      "from": "N1",
+      "to": "N1",
+      "what": "every authenticated call carries anti-content and _bee headers, and an unsigned one is refused before any handler runs",
+      "measured": "an unsigned auth POST answered 403 error 40003 on three endpoints, including the 2fa family (recon/AUTH_SURFACE.md bounded checks, 2026-11-23). This is the one measured fact on the surface, and it is a measurement of the edge, not of the ticket."
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "two_factor_auth_ticket is not bound to the session that requested it, so a ticket issued to one session completes authentication in another.",
+      "edge": "E1",
+      "cheapest": "one ticket requested in session A and replayed once from session B, with the same-session replay as the control",
+      "kill": "if the verify call refuses a ticket presented by a session that did not request it, in the application's own wording, the ticket is bound and the surface closes as a negative with its control",
+      "outcomes": [
+        "session B completes authentication with A's ticket - a bypass, both sessions' responses in the attempt file",
+        "session B is refused in the application's own wording - the ticket is bound, closed as a negative",
+        "session B is refused by the signature layer before the ticket is parsed - unmeasured at the edge, not a binding result"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "The arm: a ticket requested in one session, replayed from another",
+      "lane": "live",
+      "out": "programmes/temu-2fa/attempts/2026-12-10-ticket-cross-session.md",
+      "draws": "E1, H1",
+      "class": "Account takeover",
+      "model": "N1, N2, E1",
+      "where": "www.temu.com, two sessions on the same asset, session A requests the ticket and session B replays it once",
+      "ground": "the static reading of the bundle (recon lane, 2026-12-10; recon/AUTH_SURFACE.md, 2026-11-23): the ticket is server-issued in the login response and replayed by the client in the body of the verify call. No response has been seen for either call, so this step's ground is a bundle and not a measurement.",
+      "kill": "if the verify call refuses a ticket presented by a session that did not request it, in the application's own wording, the ticket is bound to its session and the surface closes as a negative with its control",
+      "outcomes": [
+        "session B completes authentication with A's ticket - a bypass, and both sessions' requests and responses go in the attempt file",
+        "session B is refused in the application's own wording - the ticket is bound, closed as a negative",
+        "session B is refused by the signature or anti-bot layer before the ticket is parsed - unmeasured at the edge, and it is recorded as the edge, never as the binding"
+      ],
+      "note": "no mutation beyond the authentication attempt itself, and no third party's account: both sessions are ours",
+      "ground_kind": "static reading"
+    },
+    {
+      "n": 2,
+      "title": "The control: the same session replays its own ticket",
+      "lane": "live",
+      "out": "programmes/temu-2fa/attempts/2026-12-10-ticket-same-session.md",
+      "draws": "H1",
+      "class": "Account takeover",
+      "model": "N1, N2",
+      "where": "session A, the same ticket, the same minute as step 1",
+      "ground": "the same static reading, used the other way round: this step is what makes step 1's result readable. The published case the estate captured on 2026-12-07 paid $15,000 for a 2FA bypass that was an inherited-property lookup rather than a missing binding (_knowledge/sources/captures/x20-cspt-prototype-2fa.md), which is the same shape as a flow that fails open for everybody.",
+      "kill": "if the same session can replay its own ticket and complete authentication twice, the ticket is single-use only in name: step 1's cross-session success would then be a replay window rather than a missing binding, step 1's reading is void, and the row reopens as a replay question instead of a bypass",
+      "outcomes": [
+        "same session, one replay completes - the ordinary flow works and step 1's result means what it says",
+        "same session, a second replay also completes - the ticket is replayable, step 1's reading is void until replay is separated from binding, and the row reopens as a replay question",
+        "same session replay is refused - the ticket is single-use and the control is clean"
+      ],
+      "note": "the interesting kill: a bypass that is the ordinary flow failing open is not a finding",
+      "ground_kind": "static reading"
+    },
+    {
+      "n": 3,
+      "title": "The read: a permission refusal is not a binding refusal",
+      "lane": "live",
+      "out": "programmes/temu-2fa/attempts/2026-12-10-refusal-read.md",
+      "draws": "E2, H1",
+      "class": "Account takeover",
+      "model": "N1, E2",
+      "where": "the verify call, four arms in one minute: a valid ticket, a foreign ticket, a malformed ticket, and an unsigned request",
+      "ground": "playbooks/idor-object-level.md Part 1a's four refusal sources, applied to a session instead of an object; the measured edge refusal is 403 error 40003 for an unsigned request (recon/AUTH_SURFACE.md, 2026-11-23)",
+      "kill": "a refusal that is byte-identical to the one an unsigned or malformed request gets is the anti-bot or edge layer and not the binding check, and the row closes unmeasured with that body recorded",
+      "outcomes": [
+        "the refusal names the ticket or the session in the application's own wording - the binding exists and step 1 is a negative with a control",
+        "the refusal is byte-identical across a valid ticket, a foreign ticket and no ticket - nothing was decided about the ticket, unmeasured",
+        "the refusal arrives before the ticket is parsed - the check is at the edge and this surface is not reachable for this estate"
+      ],
+      "ground_kind": "static reading"
+    }
+  ],
+  "chains": [
+    {
+      "id": "CH-1",
+      "what": "a ticket requested by one session completes authentication in another, and the account behind the second session is not the one that asked",
+      "links": "the ticket from the login response, then the verify call from a different session, then the session that authentication lands in",
+      "status": "hypothesis",
+      "missing": "one measured verify response, and the same-session control beside it",
+      "steps": "1, 2, 3"
+    }
+  ],
+  "class_fit": [
+    {
+      "class": "Account takeover",
+      "surface": "unmeasured - the flow is a static reading; the ticket field and the three endpoints are read from the bundle, not seen in a response",
+      "scope": "Yes - www.temu.com is in scope, eligible and Critical",
+      "pay": "Critical $12,000-$25,000 on this programme; $15,000 for a 2FA bypass chained to takeover in the published case captured 2026-12-07",
+      "verdict": "Run. Steps 1, 2, 3"
+    },
+    {
+      "class": "Account token lifecycle",
+      "surface": "unmeasured - the ticket is a bearer artifact whose binding is the question",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "verdict": "Run. Step 1 is a token-binding test and step 3 is its refusal read"
+    },
+    {
+      "class": "IDOR and admin panels",
+      "surface": "no surface in this plan - it touches no object route",
+      "scope": "n/a",
+      "pay": "not in the register",
+      "verdict": "excluded: no object route is in this plan"
+    },
+    {
+      "class": "Business logic",
+      "surface": "unmeasured - the security_questions jump may be a second path around the same gate",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "verdict": "unmeasured: the jump endpoint is named by the static reading and no step in this plan exercises it"
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "Two readings of the same flow spell the endpoints differently. The tree's 2026-11-23 recovery has /api/bg/pawpaw/auth/2fa/mobile_code/{request,verify}; the recon lane's 2026-12-10 static reading has 2fa/auth/code/verify, 2fa/auth/mobile/code/request and 2fa/auth/security_questions/jump. Neither has been seen in a response, and a runner who takes one spelling as the path will 404 on the other.",
+      "sides": "programmes/temu/recon/AUTH_SURFACE.md (2026-11-23) vs the recon lane's static reading (2026-12-10)"
+    },
+    {
+      "what": "AUTH_SURFACE.md presents the 2FA family as '2FA code reuse / no binding -> bypass', which is a hypothesis about the server written from the client. This plan keeps it as a hypothesis and adds the control that would tell a missing binding from a flow that fails open.",
+      "sides": "programmes/temu/recon/AUTH_SURFACE.md vs this profile's H1 and step 2"
+    }
+  ],
+  "gates": [
+    {
+      "name": "the signature",
+      "state": "authenticated calls carry anti-content and _bee headers; an unsigned request answers 403 error 40003, so the browser is likely the only transport",
+      "source": "recon/AUTH_SURFACE.md bounded checks, 2026-11-23"
+    },
+    {
+      "name": "no automated signup or credential attack",
+      "state": "the flow needs OTP plus CAPTCHA plus bot management; automated signup or credential attack against a live third party is out of bounds, and every session here is one we created",
+      "source": "same"
+    },
+    {
+      "name": "the programme alias",
+      "state": "accounts are created with the @wearehackerone.com alias",
+      "source": "programmes/temu/STATE.md section 6 item 1"
+    },
+    {
+      "name": "the gate before a runner",
+      "state": "this plan is a plan: no request has been made, and whoever runs it does so after the gate, with the two sessions it needs",
+      "source": "the assignment, 2026-12-10"
+    }
+  ],
+  "rules_quoted": [
+    {
+      "quote": "do not attempt automated signup or credential attack on a live third party",
+      "source": "recon/AUTH_SURFACE.md, the lane's own bound, 2026-11-23"
+    }
+  ],
+  "shares": "- **One ticket, two sessions.** Steps 1 and 2 are the same ticket read two ways, in the same minute; if the ticket cannot be requested at all, both close together.\n- **One refusal vocabulary.** Step 3 must be read before step 1's refusal is believed, and its four arms are four requests in one minute.\n- **One pair of sessions.** All three steps run in the two sessions created for this surface, and no third party's account is touched.",
+  "not_claimed": "- It does not claim anything on Temu has been measured: every step's ground is a static reading of a bundle.\n- It does not claim the ticket is unbound: that is the hypothesis, and step 2 exists because a cross-session success alone cannot tell a missing binding from a flow that fails open.\n- It does not claim the endpoint spelling: two readings disagree and neither has been seen in a response.\n- It does not claim the security_questions jump is a second path around the gate: it is named by the static reading and no step here exercises it."
+}

@@ -1,0 +1,43 @@
+rules:
+  - id: cr.js.request-to-exec
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Request data reaches a shell. Command injection.
+    metadata: {cwe: "CWE-78", sink: exec, source: http-request}
+    patterns:
+      - pattern-either:
+          - pattern: $CP.exec($REQ.$ANY, ...)
+          - pattern: $CP.execSync($REQ.$ANY, ...)
+          - pattern: child_process.exec($REQ.$ANY, ...)
+
+  - id: cr.js.request-to-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Request data reaches eval. Code injection.
+    metadata: {cwe: "CWE-95", sink: eval, source: http-request}
+    patterns:
+      - pattern-either:
+          - pattern: eval($REQ.$ANY)
+          - pattern: new Function($REQ.$ANY)
+          - pattern: vm.runInNewContext($REQ.$ANY, ...)
+
+  - id: cr.js.dom-html-sink
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Untrusted data assigned to innerHTML. DOM XSS.
+    metadata: {cwe: "CWE-79", sink: dom-html, source: location-or-request}
+    patterns:
+      - pattern-either:
+          - pattern: $EL.innerHTML = location.$P
+          - pattern: $EL.innerHTML = $REQ.$ANY
+          - pattern: $EL.insertAdjacentHTML($POS, location.$P)
+
+  - id: cr.js.response-html-concat
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Request data concatenated into an HTML response.
+    metadata: {cwe: "CWE-79", sink: html-output, source: http-request}
+    patterns:
+      - pattern-either:
+          - pattern: $RES.send("..." + $REQ.$ANY)
+          - pattern: $RES.write("..." + $REQ.$ANY)

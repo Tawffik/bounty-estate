@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "slug": "hubstaff",
+  "type": "W2",
+  "type_question": 2,
+  "type_source": "programmes/hubstaff/scope.md",
+  "type_reason": "On `app.hubstaff.com`, the authenticated product, the money classes live: the organisation and member boundary,\ntimesheets and reports and their exports, invitations and role changes, and any route that trusts an identifier\nin a request more than the session behind it.",
+  "type_note": "The estate's own scope read names the authenticated product and the organisation and member boundary as where the money classes live, which is P4, W2's decider.",
+  "decided_on": "2026-12-09",
+  "surfaces": [
+    "authorisation rules and permissions",
+    "object ownership",
+    "admin and operator surfaces",
+    "email, invitations and notifications",
+    "auth flows and sessions",
+    "unauthenticated reach and anonymous endpoints"
+  ],
+  "surfaces_note": "From the estate's scope read of app.hubstaff.com: the organisation and member boundary, timesheets and reports and their exports, invitations and role changes, and routes that trust an identifier in a request more than the session behind it.",
+  "focus": [
+    "timesheet",
+    "organisation",
+    "invitation",
+    "export",
+    "member",
+    "boundary"
+  ],
+  "focus_source": "programmes/hubstaff/scope.md",
+  "focus_note": "The target's own vocabulary, taken from the file named: every word here appears in it, and the rows whose cells use these words rank first on every surface.",
+  "report_rules": {
+    "confidentiality_window": {
+      "silent": "No disclosure timeline and no confidentiality clause",
+      "source": "programmes/hubstaff/scope.md",
+      "read_on": "2026-12-09"
+    }
+  },
+  "report_rules_note": "The programme's own policy page, read 2026-12-09, states no disclosure timeline and no confidentiality clause beyond private submission and says so in those words; the other four report rules are not recorded because no page of it that this tree holds speaks to them."
+}

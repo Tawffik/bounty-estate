@@ -1,0 +1,262 @@
+[
+ {
+  "tool": "semgrep p/php",
+  "total": 3,
+  "caught": [
+   [
+    "sql",
+    "php.lang.security.injection.tainted-sql-string.tainted-sql-string",
+    17
+   ],
+   [
+    "xss",
+    "php.lang.security.injection.echoed-request.echoed-request",
+    21
+   ]
+  ],
+  "missed": [
+   "lfi"
+  ],
+  "fp": [],
+  "unmatched": 0
+ },
+ {
+  "tool": "semgrep p/java",
+  "total": 4,
+  "caught": [
+   [
+    "sql",
+    "java.lang.security.audit.sqli.tainted-sql-from-http-request.tainted-sql-from-http-request",
+    17
+   ],
+   [
+    "path",
+    "java.lang.security.httpservlet-path-traversal.httpservlet-path-traversal",
+    21
+   ],
+   [
+    "xss",
+    "java.lang.security.audit.xss.no-direct-response-writer.no-direct-response-writer",
+    23
+   ]
+  ],
+  "missed": [
+   "cmdi"
+  ],
+  "fp": [],
+  "unmatched": 1
+ },
+ {
+  "tool": "semgrep p/javascript",
+  "total": 4,
+  "caught": [
+   [
+    "code",
+    "javascript.express.security.audit.xss.direct-response-write.direct-response-write",
+    18
+   ],
+   [
+    "xss",
+    "javascript.express.security.injection.raw-html-format.raw-html-format",
+    25
+   ]
+  ],
+  "missed": [
+   "cmdi",
+   "domxss"
+  ],
+  "fp": [],
+  "unmatched": 2
+ },
+ {
+  "tool": "semgrep p/python",
+  "total": 3,
+  "caught": [
+   [
+    "cmdi",
+    "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+    9
+   ]
+  ],
+  "missed": [
+   "pickle",
+   "eval"
+  ],
+  "fp": [],
+  "unmatched": 0
+ },
+ {
+  "tool": "phpcs WordPress",
+  "total": 3,
+  "caught": [
+   [
+    "sql",
+    "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+    17
+   ],
+   [
+    "xss",
+    "WordPress.Security.NonceVerification.Recommended",
+    21
+   ],
+   [
+    "lfi",
+    "WordPress.Security.NonceVerification.Recommended",
+    25
+   ]
+  ],
+  "missed": [],
+  "fp": [
+   [
+    "clean.php",
+    21,
+    "WordPress.DB.DirectDatabaseQuery.DirectQuery"
+   ],
+   [
+    "clean.php",
+    21,
+    "WordPress.DB.DirectDatabaseQuery.NoCaching"
+   ]
+  ],
+  "unmatched": 18
+ },
+ {
+  "tool": "bandit",
+  "total": 3,
+  "caught": [
+   [
+    "cmdi",
+    "B602",
+    9
+   ],
+   [
+    "pickle",
+    "B301",
+    16
+   ],
+   [
+    "eval",
+    "B307",
+    23
+   ]
+  ],
+  "missed": [],
+  "fp": [],
+  "unmatched": 0
+ },
+ {
+  "tool": "njsscan",
+  "total": 4,
+  "caught": [],
+  "missed": [
+   "cmdi",
+   "code",
+   "xss",
+   "domxss"
+  ],
+  "fp": [],
+  "unmatched": 0
+ },
+ {
+  "tool": "njsscan rules via semgrep",
+  "total": 4,
+  "caught": [
+   [
+    "cmdi",
+    "home.sandbox..local.lib.python3.10.site-packages.njsscan.rules.semantic_grep.exec.generic_os_command_exec",
+    11
+   ],
+   [
+    "code",
+    "home.sandbox..local.lib.python3.10.site-packages.njsscan.rules.semantic_grep.xss.express_xss",
+    18
+   ],
+   [
+    "xss",
+    "home.sandbox..local.lib.python3.10.site-packages.njsscan.rules.semantic_grep.xss.express_xss",
+    25
+   ]
+  ],
+  "missed": [
+   "domxss"
+  ],
+  "fp": [],
+  "unmatched": 1
+ },
+ {
+  "tool": "gitleaks",
+  "total": 3,
+  "caught": [
+   [
+    "github",
+    "github-pat",
+    4
+   ],
+   [
+    "stripe",
+    "stripe-access-token",
+    6
+   ]
+  ],
+  "missed": [
+   "aws"
+  ],
+  "fp": [],
+  "unmatched": 0
+ },
+ {
+  "tool": "trufflehog",
+  "total": 3,
+  "caught": [
+   [
+    "github",
+    "Github",
+    4
+   ],
+   [
+    "stripe",
+    "Stripe",
+    6
+   ]
+  ],
+  "missed": [
+   "aws"
+  ],
+  "fp": [],
+  "unmatched": 0
+ },
+ {
+  "tool": "osv-scanner",
+  "total": 2,
+  "caught": [
+   [
+    "/tmp/bt/tools/code-review/fixtures/deps/vuln/package-lock.json",
+    1,
+    "GHSA-29mw-wpgm-hmr9"
+   ],
+   [
+    "/tmp/bt/tools/code-review/fixtures/deps/vuln/package-lock.json",
+    1,
+    "GHSA-35jh-r3h4-6jhm"
+   ],
+   [
+    "/tmp/bt/tools/code-review/fixtures/deps/vuln/package-lock.json",
+    1,
+    "GHSA-p6mc-m468-83gw"
+   ],
+   [
+    "/tmp/bt/tools/code-review/fixtures/deps/vuln/package-lock.json",
+    1,
+    "GHSA-r5fr-rjxr-66jc"
+   ],
+   [
+    "/tmp/bt/tools/code-review/fixtures/deps/vuln/package-lock.json",
+    1,
+    "GHSA-xxjr-mmjv-4gpg"
+   ]
+  ],
+  "missed": [],
+  "fp": [],
+  "unmatched": 0
+ }
+]

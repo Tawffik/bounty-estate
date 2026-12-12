@@ -1,0 +1,79 @@
+{
+ "captured": 7,
+ "errors": 0,
+ "shown": 4,
+ "hidden_static": 3,
+ "t0_wall": 1796514911.2537,
+ "duration_s": 11.102,
+ "by_status": {
+  "200": 4
+ },
+ "bytes_total": 4680,
+ "requests": [
+  {
+   "i": 1,
+   "t": 0.0,
+   "t_wall": 1796514911.2537,
+   "method": "GET",
+   "status": 200,
+   "path": "/",
+   "url": "http://127.0.0.1:41877/",
+   "ms": 6.7,
+   "bytes": 2516,
+   "ctype": "text/html",
+   "static": false,
+   "matters": false,
+   "req_body_len": 0,
+   "flow_id": "64a740aa-8d06-44f2-bc97-298f095664de"
+  },
+  {
+   "i": 2,
+   "t": 3.123,
+   "t_wall": 1796514914.3766,
+   "method": "GET",
+   "status": 200,
+   "path": "/api/status",
+   "url": "http://127.0.0.1:41877/api/status",
+   "ms": 4.3,
+   "bytes": 64,
+   "ctype": "application/json",
+   "static": false,
+   "matters": true,
+   "req_body_len": 0,
+   "flow_id": "e61a9d31-7273-484f-a121-35c8f4c8969e"
+  },
+  {
+   "i": 3,
+   "t": 8.414,
+   "t_wall": 1796514919.6676,
+   "method": "GET",
+   "status": 200,
+   "path": "/api/search?q=invoice",
+   "url": "http://127.0.0.1:41877/api/search?q=invoice",
+   "ms": 4.7,
+   "bytes": 245,
+   "ctype": "application/json",
+   "static": false,
+   "matters": true,
+   "req_body_len": 0,
+   "flow_id": "10d4d385-5ddf-4008-b83b-36500cf139b7"
+  },
+  {
+   "i": 4,
+   "t": 11.097,
+   "t_wall": 1796514922.3503,
+   "method": "POST",
+   "status": 200,
+   "path": "/api/note",
+   "url": "http://127.0.0.1:41877/api/note",
+   "ms": 4.9,
+   "bytes": 56,
+   "ctype": "application/json",
+   "static": false,
+   "matters": true,
+   "req_body_len": 66,
+   "flow_id": "58f784dd-d281-469f-898f-e13ebe889f8c"
+  }
+ ],
+ "error_rows": []
+}

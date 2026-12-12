@@ -1,0 +1,48 @@
+{
+  "name": "demo",
+  "kind": "self-test",
+  "self_test": true,
+  "viewport": [
+    1280,
+    720
+  ],
+  "default_dwell_ms": 2600,
+  "steps": [
+    {
+      "action": "goto",
+      "url": "/",
+      "caption": "The browser opens the demo target through the recording proxy. Every request is captured, nothing is simulated."
+    },
+    {
+      "action": "click",
+      "selector": "#btn-status",
+      "screenshot": "status",
+      "caption": "Check status. The page calls /api/status and the capture pane shows the 200 in the same second."
+    },
+    {
+      "action": "fill",
+      "selector": "#query",
+      "value": "invoice",
+      "caption": "Type a query. Real keystrokes in a real browser, recorded frame by frame."
+    },
+    {
+      "action": "click",
+      "selector": "#btn-search",
+      "screenshot": "search",
+      "caption": "Press Search. The XHR carries the query string to /api/search and returns two matching records."
+    },
+    {
+      "action": "click",
+      "selector": "#btn-save",
+      "screenshot": "note",
+      "caption": "Save the note. A POST is captured with its request body, the evidence a screenshot cannot give you."
+    },
+    {
+      "action": "expect_text",
+      "selector": "#note-status",
+      "contains": "saved",
+      "dwell_ms": 3200,
+      "caption": "End of run. The proxy log beside this video holds every request, status and body, and the verifier read each caption back."
+    }
+  ]
+}

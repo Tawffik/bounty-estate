@@ -1,0 +1,47 @@
+{
+ "captured": 5,
+ "errors": 0,
+ "shown": 2,
+ "hidden_static": 3,
+ "t0_wall": 1796515628.3369,
+ "duration_s": 5.73,
+ "by_status": {
+  "200": 2
+ },
+ "bytes_total": 3042,
+ "requests": [
+  {
+   "i": 1,
+   "t": 0.0,
+   "t_wall": 1796515628.3369,
+   "method": "GET",
+   "status": 200,
+   "path": "/account",
+   "url": "http://127.0.0.1:55263/account",
+   "ms": 6.4,
+   "bytes": 1200,
+   "ctype": "text/html",
+   "static": false,
+   "matters": false,
+   "req_body_len": 0,
+   "flow_id": "523f9cf0-a2ef-482b-8f39-f27a2060d0e2"
+  },
+  {
+   "i": 2,
+   "t": 5.724,
+   "t_wall": 1796515634.0614,
+   "method": "GET",
+   "status": 200,
+   "path": "/api/whoami",
+   "url": "http://127.0.0.1:55263/api/whoami",
+   "ms": 5.7,
+   "bytes": 43,
+   "ctype": "application/json",
+   "static": false,
+   "matters": true,
+   "req_body_len": 0,
+   "flow_id": "0184952f-563e-4e1e-b248-dd4e557c629b"
+  }
+ ],
+ "error_rows": []
+}

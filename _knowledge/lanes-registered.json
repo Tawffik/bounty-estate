@@ -1,0 +1,400 @@
+{
+ "note": "The lanes this estate has registered, as data. scripts/lanes.py fills every other cell of these rows from the live estate (surface from the lane's own task, todo, wake, state, last cell) and never invents a lane. A row here survives the file being rebuilt from a base that never carried it. Fields: lane, project, agent (null when nobody carries it), surface (null means read it from the lane's task, then the programme's families), why (why the lane exists, for a reader).",
+ "registered_at": "2026-12-10T12:10:00+02:00",
+ "lanes": [
+  {
+   "lane": "Superdrug OAuth and client family",
+   "project": "superdrug",
+   "agent": null,
+   "surface": "unknown (class family: OAuth, client-id and token handling; no host of its own)",
+   "why": "Named as a lane by the owner. No live agent carries it: the token endpoint sits inside the app session lane and the OCC authz inside the api lane, so it is registered with no agent rather than attached to either.",
+   "not_in_use": {
+    "since": "2026-12-10",
+    "reason": "no agent by design: the token endpoint sits inside the app session lane and the OCC authz inside the api lane, so it is registered with no agent rather than attached to either"
+   }
+  },
+  {
+   "lane": "Superdrug API authz",
+   "project": "superdrug",
+   "agent": "agent-01M9EMAZS7WV158F8X0X8QNEC7",
+   "surface": null,
+   "why": "The SAP Commerce OCC layer on api.superdrug.com and api.savers.co.uk.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "Superdrug app session",
+   "project": "superdrug",
+   "agent": "agent-01M9EMB35K316SAGCM9PN2TDNZ",
+   "surface": null,
+   "why": "app.superdrug.com: the customer account and session layer.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "Superdrug health hosts",
+   "project": "superdrug",
+   "agent": "agent-01M9EMB6896EEZJ8353VDT2B0W",
+   "surface": null,
+   "why": "videogp-api, app.pharmacy and the Savers equivalents.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "Savers API",
+   "project": "superdrug",
+   "agent": "agent-01M9EMMT1J6DC8DZQPDERGYP7Q",
+   "surface": null,
+   "why": "api.savers.co.uk, the Savers brand of the same OCC layer.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "Superdrug and Savers storefronts",
+   "project": "superdrug",
+   "agent": "agent-01M9EMMV2DW29EBPDCW57CZZJ2",
+   "surface": null,
+   "why": "www.superdrug.com and www.savers.co.uk and the calls their own bundles make.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "Savers app",
+   "project": "superdrug",
+   "agent": "agent-01M9EMMW8RR6DZJ8HHMHDZGZND",
+   "surface": null,
+   "why": "app.savers.co.uk, the Savers customer application.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "Clinics and booking",
+   "project": "superdrug",
+   "agent": "agent-01M9EMMYE725V5EH7QKKX3QJ4K",
+   "surface": null,
+   "why": "appt.healthclinics.superdrug.com and the appointment and booking flows.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "Money paths",
+   "project": "superdrug",
+   "agent": "agent-01M9EMMZCTQFVQWVPDV382D9Z5",
+   "surface": null,
+   "why": "Gift cards, vouchers, loyalty points, payment methods and card authentication, on every in-scope host.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "Content and search",
+   "project": "superdrug",
+   "agent": "agent-01M9EMN0ATPXNWF5V3K29RDT1D",
+   "surface": null,
+   "why": "The content, catalogue, search and CMS classes on the OCC layer and the storefronts.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "Closer: one finished report",
+   "project": "superdrug",
+   "agent": "agent-01M9EMNNNGFBG4SQ497RRXZ1Z8",
+   "surface": "any in-scope host: the whole programme (no host of its own)",
+   "why": "Finishes one attacker win on the programme instead of measuring another cell.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "Aswatson estate map",
+   "project": "aswatson",
+   "agent": null,
+   "surface": null,
+   "why": "The map of the same Superdrug and Savers estate. It has a lane of its own so its rows stop being read as the programme's; no agent is live on it.",
+   "not_in_use": {
+    "since": "2026-12-10",
+    "reason": "no agent is live on it: it has a lane of its own only so its rows stop being read as the programme's, and nothing is being worked on it"
+   }
+  },
+  {
+   "lane": "Make.com authorised test",
+   "project": "make-com",
+   "agent": "agent-01M9DT5YR5HSVRDTV014JCT08W",
+   "surface": null,
+   "why": "A live agent measuring an indexed programme with no lane row. Registered so the gate is not red on the day it lands.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "24h plan",
+   "project": "estate",
+   "agent": "agent-01M9ET9YV1ST6A1WCN0GE1ZX5M",
+   "surface": null,
+   "why": "He gave the next 24 hours to one thing and this lane decides which target that is. Estate-level: it chooses the target rather than working one."
+  },
+  {
+   "lane": "Immunefi lane scan",
+   "project": "estate",
+   "agent": "agent-01M9F048TM5V4H3Q72XJMB901J",
+   "surface": null,
+   "why": "A ranked shortlist of Immunefi programmes worth attacking, for a researcher reading open-source code on a box with limited egress. Cross-programme, so no single project owns it.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "code review instrument",
+   "project": "estate",
+   "agent": "agent-01M9EVDYJ3ZXX0WJ59X96VWKDN",
+   "surface": null,
+   "why": "Installs and proves the code-review toolchain in the workspace, so every programme lane can read code. Estate infrastructure, not a programme lane.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "content pipeline",
+   "project": "estate",
+   "agent": "agent-01M9ESS54JMQ5ZGDG8JGYYWB7H",
+   "surface": null,
+   "why": "The daily content slot that generates, produces and publishes without him in the loop. Its only human input is a one-time YouTube OAuth consent."
+  },
+  {
+   "lane": "data science project",
+   "project": "estate",
+   "agent": "agent-01M9ESS600GP0NB0K0VNCQM3MN",
+   "surface": null,
+   "why": "The project and its repo, built together, against a presentation deadline next week. Its own project, carried by an estate lane until it has one."
+  },
+  {
+   "lane": "header-asserting transport",
+   "project": "superdrug",
+   "agent": "agent-01M9EQJEK3TBPGGB6XAJG3TW2M",
+   "surface": null,
+   "why": "Gets a request to the application carrying a header the app reads (Host, X-Forwarded-Host, X-Forwarded-Proto, Forwarded) and proves it reached the app. It unblocks a whole class on the Superdrug and Savers estate.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "methodology generator",
+   "project": "estate",
+   "agent": "agent-01M9ET0JW79XNPQMKADNE84WD7",
+   "surface": null,
+   "why": "A methodology custom to each target's nature, with the knowledge rows, the harness and the tools wired in. It serves every programme, so it belongs to none.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "object sweep 130",
+   "project": "superdrug",
+   "agent": "agent-01M9ESZHJYTYYZJNK06YNNYNJZ",
+   "surface": "api.superdrug.com",
+   "why": "130 non-GET object rows on api.superdrug.com that the record shows as never measured.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "read four Zoho report bodies",
+   "project": "estate",
+   "agent": "agent-01M9EWW46A71A8YY6Z0PCFX0KX",
+   "surface": null,
+   "why": "Reads four filed reports in his own Zoho bug bounty portal and reports what is written in them. Read-only: no submission, no comment, no status change.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "recon instrument",
+   "project": "estate",
+   "agent": "agent-01M9EVEFWF8VFRGYBPS5MRNFSD",
+   "surface": null,
+   "why": "One recon pipeline rather than a tool list, because recon produces the paths fuzzing consumes. Estate infrastructure."
+  },
+  {
+   "lane": "schema fuzzing instrument",
+   "project": "estate",
+   "agent": "agent-01M9EV8MWW7GJ5BZRBRV2B99XA",
+   "surface": null,
+   "why": "Installs and proves the schema-fuzzing tooling in the estate and answers whether it is worth installing for bounty work generally.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "shopify and temu",
+   "project": "shopify",
+   "agent": "agent-01M9ET6041JASAHD04SNP4KZFH",
+   "surface": null,
+   "why": "One of the two rows for this lane: project shopify. One lane, one agent, one gate - todo-01M9EH3MXM6DM2R6H62TZB2SB2, \"S0 and the pipeline ledger for Shopify and Temu, so the first request is legal\". Registered twice because the register is read by project; programmes/shopify/STATE.md is this half.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "shopify and temu",
+   "project": "temu",
+   "agent": "agent-01M9ET6041JASAHD04SNP4KZFH",
+   "surface": null,
+   "why": "The other row for the same lane: project temu, same agent, same single gate and blocked question. A reader counting lanes counts this lane once, not twice; programmes/temu/STATE.md is this half.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "skills wave 2",
+   "project": "estate",
+   "agent": "agent-01M9EPE6M71R7RQF0CNCK04MD7",
+   "surface": null,
+   "why": "The second wave of class skills, taking the library from 12 to at least 32 in the format playbooks/INDEX.md fixes. The library serves every lane, so it is estate work.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "chime preflight",
+   "project": "chime",
+   "agent": "agent-01M9F1F02BH56ZEF7V0H199J3M",
+   "surface": null,
+   "why": "The pre-flight for Chime, ranked first in the estate's programme scan and the next target after the Shopify run: written scope, every in-scope asset class, the platform-computed response record separated from the programme's claims, and the reputation read from researchers who filed. Registered 05:56 EET when the lane appeared in the live task list. The estate has no programmes/chime folder yet, so the project record for this lane is the estate index until one is created.",
+   "not_in_use": {
+    "since": "2026-12-11",
+    "reason": "the scheduler no longer keeps this agent and _shared/AGENT-TASKS.md carries no row for it; kept registered so the map stays complete"
+   }
+  },
+  {
+   "lane": "Perlego filing",
+   "project": "perlego",
+   "agent": "agent-01M9FHV7FYX1TVTDHF6AXJKGZ3",
+   "surface": null,
+   "why": "The lane that files the Perlego reports on HackerOne and records each report id. Registered 2026-12-10 because it is live in the scheduler with a wake and had no row in the task table."
+  },
+  {
+   "lane": "Perlego reply watch",
+   "project": "perlego",
+   "agent": "agent-01M9FEH0JG4BEWDG63HKACCNHE",
+   "surface": null,
+   "why": "The lane that watches for the vendor's reply and records it or its dated absence. Registered 2026-12-10 because it is live in the scheduler on a gmail subscription and a 720-minute wake and had no row."
+  },
+  {
+   "lane": "Harness gate",
+   "project": "estate",
+   "agent": null,
+   "surface": null,
+   "why": "registered from `_shared/AGENT-TASKS.md`, which carries the row; no agent and no wake, and the reason is in `not_in_use`",
+   "not_in_use": {
+    "since": "2026-12-09",
+    "reason": "dormant since 2026-12-09: the chain is green at its last head and the push runs it (`scripts/gate-loop.py` on every push), so nothing needs an agent on it; its task row records its last run 2026-12-10 05:43"
+   }
+  },
+  {
+   "lane": "Stack library",
+   "project": "estate",
+   "agent": null,
+   "surface": null,
+   "why": "registered from `_shared/AGENT-TASKS.md`, which carries the row; no agent and no wake, and the reason is in `not_in_use`",
+   "not_in_use": {
+    "since": "2026-12-08",
+    "reason": "dormant since 2026-12-08: reassigned to agent-01M9B8CK7106MFZH0GW6EK1BP9, which is not in the live task list; its task row records its last run 2026-12-10 07:32"
+   }
+  },
+  {
+   "lane": "Class axis",
+   "project": "estate",
+   "agent": null,
+   "surface": null,
+   "why": "registered from `_shared/AGENT-TASKS.md`, which carries the row; no agent and no wake, and the reason is in `not_in_use`",
+   "not_in_use": {
+    "since": "2026-12-09",
+    "reason": "dormant since 2026-12-09: the agent this row names is not in the live roster, so nobody is on the lane and nothing brings it back; its task row records its last run 2026-12-09 03:50"
+   }
+  },
+  {
+   "lane": "Method and target pipeline",
+   "project": "estate",
+   "agent": null,
+   "surface": null,
+   "why": "registered from `_shared/AGENT-TASKS.md`, which carries the row; no agent and no wake, and the reason is in `not_in_use`",
+   "not_in_use": {
+    "since": "2026-12-08",
+    "reason": "unowned since 2026-12-08: the agent it was reassigned to, agent-01M9B79Z3HM90N23HW4F5MJYD5, was deleted, so the row would be naming a dead id; the METHOD half is the lifecycle lane's item; last run 2026-12-10 08:46"
+   }
+  },
+  {
+   "lane": "Okx lane",
+   "project": "okx",
+   "agent": null,
+   "surface": null,
+   "why": "registered from `_shared/AGENT-TASKS.md`, which carries the row; no agent and no wake, and the reason is in `not_in_use`",
+   "not_in_use": {
+    "since": "2026-12-07",
+    "reason": "dormant since 2026-12-07: OKX-1 closed dead on the programme's own clause OK-EX-23, the target is closed, no further OKX row opens, and its agent completed that day; last run 2026-12-10 00:05"
+   }
+  },
+  {
+   "lane": "Shopify candidate lane",
+   "project": "shopify",
+   "agent": null,
+   "surface": null,
+   "why": "registered from `_shared/AGENT-TASKS.md`, which carries the row; no agent and no wake, and the reason is in `not_in_use`",
+   "not_in_use": {
+    "since": "2026-12-09",
+    "reason": "dormant since 2026-12-09: parked by main's ruling, and the agent this row names is not in the live roster, so nothing brings it back; its task row records its last run 2026-12-10 08:03"
+   }
+  },
+  {
+   "lane": "Chat memory keeper",
+   "project": "estate",
+   "agent": null,
+   "surface": null,
+   "why": "registered from `_shared/AGENT-TASKS.md`, which carries the row; no agent and no wake, and the reason is in `not_in_use`",
+   "not_in_use": {
+    "since": "2026-12-09",
+    "reason": "dormant since 2026-12-09: the agent this row names is not in the live roster, and the freshness rule it enforced now lives in the freshness gate's own header; last run 2026-12-09 09:30"
+   }
+  },
+  {
+   "lane": "Small tasks pool",
+   "project": "estate",
+   "agent": null,
+   "surface": null,
+   "why": "registered from `_shared/AGENT-TASKS.md`, which carries the row; no agent and no wake, and the reason is in `not_in_use`",
+   "not_in_use": {
+    "since": "2026-12-09",
+    "reason": "dormant since 2026-12-09: the agent this row names is not in the live roster, so nobody takes tasks off it; its task row records its last run 2026-12-08 18:00"
+   }
+  }
+ ]
+}

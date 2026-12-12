@@ -1,0 +1,934 @@
+{
+  "schema": 1,
+  "generated_by": "radar/radar_board.py",
+  "input": {
+    "glob": "programmes/*/scope.json",
+    "rows": 40,
+    "sha256": "9040b6bb21a7bbe7d5c2ad6d5682dfd37083d3d0faa2797ebd6699fceb5f794a",
+    "files": [
+      {
+        "path": "programmes/ably/scope.json",
+        "sha256": "8090f993875018b5a4fc34e9902a7e13f7bc24f7554b8796a567622db0136660"
+      },
+      {
+        "path": "programmes/airwallex/scope.json",
+        "sha256": "c11a28e68493e3dd77e53a25957a1d483102a633911ec0ef3ece9220e2918583"
+      },
+      {
+        "path": "programmes/aiven/scope.json",
+        "sha256": "1c4d9ea3645e98a0d0f5278057e72f5a41c99198af3dae4e2b0d5d5b89d8668b"
+      },
+      {
+        "path": "programmes/ankr/scope.json",
+        "sha256": "50d64b13d9802601171295a96f951adcabc96a718d36e6c7dcdabd35325397d2"
+      },
+      {
+        "path": "programmes/aswatson/scope.json",
+        "sha256": "4b2d77f9da5b7d3abfd1de74522211ef700eac6f788a1467f670b5c8bce7cd6b"
+      },
+      {
+        "path": "programmes/automattic/scope.json",
+        "sha256": "5d3ca9ee1662df59c6168a3f776a194b136d7f76891f09a22bf0805010f48524"
+      },
+      {
+        "path": "programmes/bitwarden/scope.json",
+        "sha256": "5f09074f5a2d0b578c222025fafb4b4189366cd84529bf1af7ab0c2bfe1b0730"
+      },
+      {
+        "path": "programmes/capital/scope.json",
+        "sha256": "ef5bf60fcf8dfc44d4315fbbb8d22f9a175c75e4321a9d65ce4325982909afbc"
+      },
+      {
+        "path": "programmes/cloudinary/scope.json",
+        "sha256": "0cc63e635e49244fcc820107d54f52c8cb4832598a7fd6eed6d9e49228a31f9b"
+      },
+      {
+        "path": "programmes/doctolib/scope.json",
+        "sha256": "cead8dc3f78a143d17695309a0fb63043041b24e82ff0b4ca6735f2866ba2867"
+      },
+      {
+        "path": "programmes/doit/scope.json",
+        "sha256": "14315404add6b591a9f716e1ee8f4c5ce81767bd451210d8f7b58a6907f4879e"
+      },
+      {
+        "path": "programmes/firo/scope.json",
+        "sha256": "25e2045f81a8c61589cafeb43c983120395de9c322e2db9f223687c857eedb81"
+      },
+      {
+        "path": "programmes/gitlab/scope.json",
+        "sha256": "e640e3c8359504841bf686d1d407b98bdc52a65eed150c119d3b740541f6d3c3"
+      },
+      {
+        "path": "programmes/google-vrp/scope.json",
+        "sha256": "0fabb012f8b4c80cfe5c0baafa63c1ef2cd47a7730243dee7a5252592de9846f"
+      },
+      {
+        "path": "programmes/hookdeck/scope.json",
+        "sha256": "e0f0cc9adfb1792f9a74d2f00594fcb1c6d6bcb712fef8754aa933b326250ec3"
+      },
+      {
+        "path": "programmes/hubstaff/scope.json",
+        "sha256": "6c3d58e0d774803a6daadc3417121e66c3ea9e0bfa093b8e8b5575be10ccb318"
+      },
+      {
+        "path": "programmes/iciparisxl/scope.json",
+        "sha256": "f44354a3ebdddd7bf4634cb45898f2774c94bbe94ee9d18fb56f80a8080fb8cc"
+      },
+      {
+        "path": "programmes/intigriti/scope.json",
+        "sha256": "0d5cc8dc6c761388587383057cc53d5f4b90e178f4400184aff04e1cf7c67138"
+      },
+      {
+        "path": "programmes/litellm/scope.json",
+        "sha256": "669cce7765f517414ec7268bb60d19f373ca889a8ea61f05072bcf3b3efee73d"
+      },
+      {
+        "path": "programmes/make-com/scope.json",
+        "sha256": "0ed262306a3061cb5928d7cc0d49b4f19f8d99071c99d52fe1ecda785bb7eb8e"
+      },
+      {
+        "path": "programmes/marionnaud/scope.json",
+        "sha256": "0f5ea77b69e6dfe9b5ee8858d7814710a6130dc7550c5bb4de080e18f7b5b752"
+      },
+      {
+        "path": "programmes/mattermost/scope.json",
+        "sha256": "285f43733eb9cb850f95f6e7d83edb5d91ef8d5e209d12b8deb8803127761645"
+      },
+      {
+        "path": "programmes/mcp-use/scope.json",
+        "sha256": "94aa0caf8d7dbdaf508d308fbaee87c9bd2633c0a64ea6d93cda4cde55d5eaa8"
+      },
+      {
+        "path": "programmes/okx/scope.json",
+        "sha256": "e7b0ccab979672d42b0be5b2f393f9b7323d9371bdc02e2b8ca6a5b726df04fd"
+      },
+      {
+        "path": "programmes/ovhcloud/scope.json",
+        "sha256": "bf9a8643837d5cfded1f450ab7c60e17bb743a761308bb3b451e29a3ebbabb27"
+      },
+      {
+        "path": "programmes/perlego/scope.json",
+        "sha256": "97a5c0430a1bb891be2a739f51435797d962bc90480ae66c90b1a21c5cf06a54"
+      },
+      {
+        "path": "programmes/phrendly/scope.json",
+        "sha256": "f5325b8d72b947bbe56a29f2c1d86ad6816ac05df343ec6c34e6d5081e62284b"
+      },
+      {
+        "path": "programmes/riot-games/scope.json",
+        "sha256": "4f88874d8365052a314cf1ff5ff345fd6a82bfc212a3c703cd8015a445cc952c"
+      },
+      {
+        "path": "programmes/rowi/scope.json",
+        "sha256": "7c9405272a33dc19a62da330a25ee76132b2ea4f12692942da5ddc2d0170f3fe"
+      },
+      {
+        "path": "programmes/shopify/scope.json",
+        "sha256": "ff51e6451e52462945ee9b3d5f4d7b0c06e6809620dcfdf9e1e4e5efcf78d942"
+      },
+      {
+        "path": "programmes/ssv/scope.json",
+        "sha256": "73617086c26d4dd70e4885e682944086d23441102f71845662acb93571edd083"
+      },
+      {
+        "path": "programmes/studocu/scope.json",
+        "sha256": "ab3b26006ec1da2575febfb1feaa72cd9fdedbf35d5ab6562d3f614ed409c3ca"
+      },
+      {
+        "path": "programmes/superdrug/scope.json",
+        "sha256": "104c730d2045d2a7dcad936f711d6e3e6846e30600082529f15969e5aa65c72f"
+      },
+      {
+        "path": "programmes/swisscom/scope.json",
+        "sha256": "5e14bfca7302b7d4722ee8b60001d1f2623ec1eec762405b38631b2bee2d49c2"
+      },
+      {
+        "path": "programmes/temu/scope.json",
+        "sha256": "92298a267aca6cc592253e8053523bf9191af0b38dd8c51b26285135570f4e07"
+      },
+      {
+        "path": "programmes/theperfumeshop/scope.json",
+        "sha256": "deb7969017744e79d783e6a28c065565c6939d7bc2d638e0c69ede241ac64307"
+      },
+      {
+        "path": "programmes/tiktok/scope.json",
+        "sha256": "e3a3f47ee74c5fb6ddffeac5efb910b11be20e285900882ae9eaeb9bd7b668dc"
+      },
+      {
+        "path": "programmes/vercel/scope.json",
+        "sha256": "2f140a3c7b63f3b4e3c8c2fdbc5fcaac6b83b4235a220e8f3da713293a5cf911"
+      },
+      {
+        "path": "programmes/vinted/scope.json",
+        "sha256": "bf72ba54d888a647c172c3bc0ea6d736bd80472c6b95237a0d168ff9c6e147ee"
+      },
+      {
+        "path": "programmes/volkis/scope.json",
+        "sha256": "fa02ac51084d9b48662591fae00d1543d9c83b395d91141646010a64937f88fe"
+      },
+      {
+        "path": "programmes/wordpress-plugins/scope.json",
+        "sha256": "c33a7062df672b4cb1b89ea4395df5a4579071aeab1cd29d13d6ecd742d1755f"
+      },
+      {
+        "path": "programmes/zoho/scope.json",
+        "sha256": "82c34d339f5897197e726d7a95e1e7756e3e343f08fb9cf055eb75cfe08166c3"
+      }
+    ]
+  },
+  "ordering_rule": [
+    "a programme refused by one of his rules, or held by a decision he took, is printed on its face and not ranked",
+    "band evidence: a figure beside a currency, then no figure, then no published band",
+    "in-scope hosts named: more first",
+    "ties: the slug, alphabetically"
+  ],
+  "rows": [
+    {
+      "slug": "mattermost",
+      "programme": "Mattermost MBB Public",
+      "platform": "Bugcrowd",
+      "read_on": "2026-11-30",
+      "band": "P1 $2,000 / P2 $750 / P3 $300 / P4 $150",
+      "band_class": "figure stated",
+      "hosts": 1,
+      "host_coverage": "hosts",
+      "authorisation": "https://bugcrowd.com/engagements/mattermost-mbb-public",
+      "authorisation_kind": "published",
+      "input": "programmes/mattermost/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "yes",
+      "submit_why": "verified, signed in, dashboard live (ACCOUNTS.md, Bugcrowd row)"
+    },
+    {
+      "slug": "vinted",
+      "programme": "Vinted (Bugcrowd `vinted-uab-mbb`)",
+      "platform": "Bugcrowd",
+      "read_on": "2026-12-06",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 14,
+      "host_coverage": "hosts",
+      "authorisation": "https://bugcrowd.com/engagements/vinted-uab-mbb",
+      "authorisation_kind": "published",
+      "input": "programmes/vinted/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "yes",
+      "submit_why": "verified, signed in, dashboard live (ACCOUNTS.md, Bugcrowd row)"
+    },
+    {
+      "slug": "cloudinary",
+      "programme": "Cloudinary (Bugcrowd)",
+      "platform": "Bugcrowd",
+      "read_on": "2026-12-07",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 5,
+      "host_coverage": "hosts",
+      "authorisation": "https://bugcrowd.com/engagements/cloudinary",
+      "authorisation_kind": "published",
+      "input": "programmes/cloudinary/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "yes",
+      "submit_why": "verified, signed in, dashboard live (ACCOUNTS.md, Bugcrowd row)"
+    },
+    {
+      "slug": "doctolib",
+      "programme": "Doctolib",
+      "platform": "YesWeHack",
+      "read_on": "2026-12-09",
+      "band": "Low EUR 0, Medium EUR 0, High EUR 4,000, Critical EUR 20,000",
+      "band_class": "figure stated",
+      "hosts": 14,
+      "host_coverage": "hosts",
+      "authorisation": "https://yeswehack.com/programs/doctolib-public-bug-bounty-program",
+      "authorisation_kind": "published",
+      "input": "programmes/doctolib/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no account row in ACCOUNTS.md"
+    },
+    {
+      "slug": "ovhcloud",
+      "programme": "OVHcloud",
+      "platform": "YesWeHack",
+      "read_on": "2026-12-09",
+      "band": "Low €100 / Medium €300 / High €1,000 / Critical €12,500",
+      "band_class": "figure stated",
+      "hosts": 7,
+      "host_coverage": "hosts",
+      "authorisation": "https://yeswehack.com/programs/ovh",
+      "authorisation_kind": "published",
+      "input": "programmes/ovhcloud/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no account row in ACCOUNTS.md"
+    },
+    {
+      "slug": "rowi",
+      "programme": "ROWI",
+      "platform": "Standoff 365",
+      "read_on": "2026-12-09",
+      "band": "Critical 100,000 RUB, High 50,000 RUB, Medium 15,000 RUB, Low 5,000 RUB",
+      "band_class": "figure stated",
+      "hosts": 5,
+      "host_coverage": "hosts",
+      "authorisation": "https://bugbounty.standoff365.com/en-US/programs/rowi/",
+      "authorisation_kind": "published",
+      "input": "programmes/rowi/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no account row in ACCOUNTS.md"
+    },
+    {
+      "slug": "volkis",
+      "programme": "Volkis",
+      "platform": "none",
+      "read_on": "2026-12-09",
+      "band": "P1 $512 to $1337, P2 $256 to $512, P3 swag, P4 contributor mention, P5 no reward",
+      "band_class": "figure stated",
+      "hosts": 4,
+      "host_coverage": "hosts",
+      "authorisation": "https://www.volkis.com.au/vulnerability-disclosure/",
+      "authorisation_kind": "published",
+      "input": "programmes/volkis/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "studocu",
+      "programme": "Studocu (StudeerSnel B.V.)",
+      "platform": "Open Bug Bounty",
+      "read_on": "2026-12-11",
+      "band": "Tier 1: up to $1,000 High / $2,000 Critical / $3,000 Exceptional; low and medium up to $300",
+      "band_class": "figure stated",
+      "hosts": 2,
+      "host_coverage": "hosts",
+      "authorisation": "https://www.studocu.com/vdp.html",
+      "authorisation_kind": "published",
+      "input": "programmes/studocu/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no account row in ACCOUNTS.md"
+    },
+    {
+      "slug": "ably",
+      "programme": "Ably",
+      "platform": "none",
+      "read_on": "2026-12-09",
+      "band": "one scale for the whole programme, see payout",
+      "band_class": "no figure stated",
+      "hosts": 8,
+      "host_coverage": "hosts",
+      "authorisation": "https://ably.com/disclosure",
+      "authorisation_kind": "published",
+      "input": "programmes/ably/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "zoho",
+      "programme": "Zoho",
+      "platform": "none",
+      "read_on": "2026-12-11",
+      "band": "per severity, see payout",
+      "band_class": "no figure stated",
+      "hosts": 5,
+      "host_coverage": "hosts",
+      "authorisation": "https://bugbounty.zohocorp.com/bb/info",
+      "authorisation_kind": "published",
+      "input": "programmes/zoho/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "perlego",
+      "programme": "Perlego",
+      "platform": "none",
+      "read_on": "2026-12-09",
+      "band": "per severity, see payout",
+      "band_class": "no figure stated",
+      "hosts": 3,
+      "host_coverage": "hosts",
+      "authorisation": "https://security.perlego.com/VRP.pdf",
+      "authorisation_kind": "published",
+      "input": "programmes/perlego/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "airwallex",
+      "programme": "Airwallex",
+      "platform": "none",
+      "read_on": "2026-12-11",
+      "band": "no figure stated; the panel's discretion",
+      "band_class": "no figure stated",
+      "hosts": 1,
+      "host_coverage": "hosts",
+      "authorisation": "https://help.airwallex.com/hc/en-gb/articles/900004502526-Bug-Bounty-Program-Rules",
+      "authorisation_kind": "published",
+      "input": "programmes/airwallex/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "phrendly",
+      "programme": "Phrendly",
+      "platform": "none",
+      "read_on": "2026-12-11",
+      "band": "no figure stated; discretionary, no minimum or maximum",
+      "band_class": "no figure stated",
+      "hosts": 1,
+      "host_coverage": "hosts",
+      "authorisation": "https://support.phrendly.com/hc/en-us/articles/217857288-Do-you-have-a-bug-bounty-if-I-find-an-issue-with-your-site",
+      "authorisation_kind": "published",
+      "input": "programmes/phrendly/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "google-vrp",
+      "programme": "Google VRP",
+      "platform": "none",
+      "read_on": "2026-12-09",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 11,
+      "host_coverage": "hosts",
+      "authorisation": "https://bughunters.google.com/about/rules/google-friends/google-and-alphabet-vulnerability-reward-program-vrp-rules",
+      "authorisation_kind": "published",
+      "input": "programmes/google-vrp/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "hookdeck",
+      "programme": "Hookdeck",
+      "platform": "none",
+      "read_on": "2026-12-09",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 8,
+      "host_coverage": "hosts",
+      "authorisation": "security@hookdeck.com",
+      "authorisation_kind": "address",
+      "input": "programmes/hookdeck/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "hubstaff",
+      "programme": "Hubstaff",
+      "platform": "none",
+      "read_on": "2026-12-09",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 6,
+      "host_coverage": "hosts",
+      "authorisation": "security@hubstaff.com",
+      "authorisation_kind": "address",
+      "input": "programmes/hubstaff/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "doit",
+      "programme": "DoiT",
+      "platform": "none",
+      "read_on": "2026-12-09",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 3,
+      "host_coverage": "hosts",
+      "authorisation": "https://help.doit.com/docs/vendor-information/bug-bounty-program",
+      "authorisation_kind": "published",
+      "input": "programmes/doit/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "make-com",
+      "programme": "Make",
+      "platform": "none",
+      "read_on": "2026-12-09",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 1,
+      "host_coverage": "hosts",
+      "authorisation": "https://www.make.com/en/security",
+      "authorisation_kind": "published",
+      "input": "programmes/make-com/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "mcp-use",
+      "programme": "mcp-use",
+      "platform": "none",
+      "read_on": "2026-12-09",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 1,
+      "host_coverage": "hosts",
+      "authorisation": "https://github.com/mcp-use/mcp-use/security/policy",
+      "authorisation_kind": "published",
+      "input": "programmes/mcp-use/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "swisscom",
+      "programme": "",
+      "platform": "",
+      "read_on": "",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 0,
+      "host_coverage": "",
+      "authorisation": "",
+      "authorisation_kind": "",
+      "input": "programmes/swisscom/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "unknown",
+      "submit_why": "no platform recorded in scope.json, so the channel is unknown"
+    },
+    {
+      "slug": "ankr",
+      "programme": "Ankr",
+      "platform": "Immunefi",
+      "read_on": "2026-12-09",
+      "band": "Critical up to $500,000, High up to $50,000, Medium up to $5,000, Low up to $1,000",
+      "band_class": "figure stated",
+      "hosts": 2,
+      "host_coverage": "hosts",
+      "authorisation": "https://immunefi.com/bug-bounty/ankr/",
+      "authorisation_kind": "published",
+      "input": "programmes/ankr/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "account exists, not signed in today"
+    },
+    {
+      "slug": "ssv",
+      "programme": "SSV Network",
+      "platform": "Immunefi",
+      "read_on": "2026-12-09",
+      "band": "Critical max $250,000 min $50,000, High flat $30,000, Medium flat $10,000, Low flat $1,500",
+      "band_class": "figure stated",
+      "hosts": 1,
+      "host_coverage": "hosts",
+      "authorisation": "https://immunefi.com/bug-bounty/ssvnetwork/",
+      "authorisation_kind": "published",
+      "input": "programmes/ssv/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "account exists, not signed in today"
+    },
+    {
+      "slug": "litellm",
+      "programme": "LiteLLM — scope record (software VDP)",
+      "platform": "HackerOne",
+      "read_on": "2026-12-09",
+      "band": "Critical, $1,500 - $3,000",
+      "band_class": "figure stated",
+      "hosts": 0,
+      "host_coverage": "none",
+      "authorisation": "security.litellm.ai/vdp",
+      "authorisation_kind": "not-stated",
+      "input": "programmes/litellm/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "all three trial reports spent and support will not attach reports; blocked until 2027-02-18"
+    },
+    {
+      "slug": "aswatson",
+      "programme": "A.S. Watson",
+      "platform": "Intigriti",
+      "read_on": "2026-12-09",
+      "band": "Intigriti per-severity",
+      "band_class": "no figure stated",
+      "hosts": 87,
+      "host_coverage": "hosts",
+      "authorisation": "https://app.intigriti.com/programs/aswatson/watsons/detail",
+      "authorisation_kind": "published",
+      "input": "programmes/aswatson/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "sign-in stops at an authenticator code and no TOTP secret is stored"
+    },
+    {
+      "slug": "marionnaud",
+      "programme": "Marionnaud",
+      "platform": "Intigriti",
+      "read_on": "2026-12-09",
+      "band": "CVSS bands Low 0.1 to 3.9, Medium 4.0 to 6.9, High 7.0 to 8.9, Critical 9.0 to 9.4, Exceptional 9.5 to 10.0",
+      "band_class": "no figure stated",
+      "hosts": 57,
+      "host_coverage": "hosts",
+      "authorisation": "https://app.intigriti.com/programs/aswatson/marionnaud/detail",
+      "authorisation_kind": "published",
+      "input": "programmes/marionnaud/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "sign-in stops at an authenticator code and no TOTP secret is stored"
+    },
+    {
+      "slug": "shopify",
+      "programme": "Shopify",
+      "platform": "HackerOne",
+      "read_on": "2026-12-01",
+      "band": "Eligible",
+      "band_class": "no figure stated",
+      "hosts": 37,
+      "host_coverage": "hosts",
+      "authorisation": "https://hackerone.com/shopify/",
+      "authorisation_kind": "published",
+      "input": "programmes/shopify/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "all three trial reports spent and support will not attach reports; blocked until 2027-02-18"
+    },
+    {
+      "slug": "superdrug",
+      "programme": "Superdrug (AS Watson), Intigriti",
+      "platform": "Intigriti",
+      "read_on": "2026-12-06",
+      "band": "Intigriti, per-severity; see `POLICY.md`",
+      "band_class": "no figure stated",
+      "hosts": 30,
+      "host_coverage": "hosts",
+      "authorisation": "https://app.intigriti.com/programs/aswatson/superdrug/detail",
+      "authorisation_kind": "published",
+      "input": "programmes/superdrug/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "sign-in stops at an authenticator code and no TOTP secret is stored"
+    },
+    {
+      "slug": "bitwarden",
+      "programme": "Bitwarden",
+      "platform": "HackerOne",
+      "read_on": "2026-12-09",
+      "band": "Ineligible",
+      "band_class": "no figure stated",
+      "hosts": 22,
+      "host_coverage": "hosts",
+      "authorisation": "https://hackerone.com/bitwarden",
+      "authorisation_kind": "published",
+      "input": "programmes/bitwarden/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "all three trial reports spent and support will not attach reports; blocked until 2027-02-18"
+    },
+    {
+      "slug": "iciparisxl",
+      "programme": "ICI PARIS XL",
+      "platform": "Intigriti",
+      "read_on": "2026-12-09",
+      "band": "CVSS bands Low 0.1 to 3.9, Medium 4.0 to 6.9, High 7.0 to 8.9, Critical 9.0 to 9.4, Exceptional 9.5 to 10.0",
+      "band_class": "no figure stated",
+      "hosts": 20,
+      "host_coverage": "hosts",
+      "authorisation": "https://app.intigriti.com/programs/aswatson/iciparisxl/detail",
+      "authorisation_kind": "published",
+      "input": "programmes/iciparisxl/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "sign-in stops at an authenticator code and no TOTP secret is stored"
+    },
+    {
+      "slug": "okx",
+      "programme": "okx (HackerOne: OKG)",
+      "platform": "HackerOne",
+      "read_on": "2026-12-07",
+      "band": "Critical",
+      "band_class": "no figure stated",
+      "hosts": 16,
+      "host_coverage": "hosts",
+      "authorisation": "https://hackerone.com/okg/policy_scopes",
+      "authorisation_kind": "published",
+      "input": "programmes/okx/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "all three trial reports spent and support will not attach reports; blocked until 2027-02-18"
+    },
+    {
+      "slug": "capital",
+      "programme": "Capital.com",
+      "platform": "Intigriti",
+      "read_on": "2026-12-09",
+      "band": "Tier 3",
+      "band_class": "no figure stated",
+      "hosts": 14,
+      "host_coverage": "hosts",
+      "authorisation": "https://app.intigriti.com/programs/capitalcom/capitalcom/detail",
+      "authorisation_kind": "published",
+      "input": "programmes/capital/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "sign-in stops at an authenticator code and no TOTP secret is stored"
+    },
+    {
+      "slug": "theperfumeshop",
+      "programme": "The Perfume Shop",
+      "platform": "Intigriti",
+      "read_on": "2026-12-09",
+      "band": "CVSS bands Low 0.1 to 3.9, Medium 4.0 to 6.9, High 7.0 to 8.9, Critical 9.0 to 9.4, Exceptional 9.5 to 10.0",
+      "band_class": "no figure stated",
+      "hosts": 7,
+      "host_coverage": "hosts",
+      "authorisation": "https://app.intigriti.com/programs/aswatson/theperfumeshop/detail",
+      "authorisation_kind": "published",
+      "input": "programmes/theperfumeshop/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "sign-in stops at an authenticator code and no TOTP secret is stored"
+    },
+    {
+      "slug": "temu",
+      "programme": "Temu",
+      "platform": "HackerOne",
+      "read_on": "2026-12-09",
+      "band": "Eligible",
+      "band_class": "no figure stated",
+      "hosts": 5,
+      "host_coverage": "hosts",
+      "authorisation": "https://hackerone.com/temu",
+      "authorisation_kind": "published",
+      "input": "programmes/temu/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "all three trial reports spent and support will not attach reports; blocked until 2027-02-18"
+    },
+    {
+      "slug": "intigriti",
+      "programme": "Intigriti",
+      "platform": "Intigriti",
+      "read_on": "2026-12-09",
+      "band": "CVSS bands Low 0.1 to 3.9, Medium 4.0 to 6.9, High 7.0 to 8.9, Critical 9.0 to 9.4, Exceptional 9.5 to 10.0",
+      "band_class": "no figure stated",
+      "hosts": 3,
+      "host_coverage": "hosts",
+      "authorisation": "https://app.intigriti.com/programs/intigriti/intigriti/detail",
+      "authorisation_kind": "published",
+      "input": "programmes/intigriti/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "sign-in stops at an authenticator code and no TOTP secret is stored"
+    },
+    {
+      "slug": "vercel",
+      "programme": "Vercel — scope record",
+      "platform": "HackerOne",
+      "read_on": "2026-12-06",
+      "band": "Highest OSS rate",
+      "band_class": "no figure stated",
+      "hosts": 2,
+      "host_coverage": "hosts",
+      "authorisation": "https://hackerone.com/vercel",
+      "authorisation_kind": "published",
+      "input": "programmes/vercel/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "all three trial reports spent and support will not attach reports; blocked until 2027-02-18"
+    },
+    {
+      "slug": "riot-games",
+      "programme": "Riot Games",
+      "platform": "HackerOne",
+      "read_on": "2026-12-11",
+      "band": "private programme on HackerOne; no amount published on this page",
+      "band_class": "no figure stated",
+      "hosts": 0,
+      "host_coverage": "none",
+      "authorisation": "https://www.riotgames.com/en/reporting-a-security-vulnerability",
+      "authorisation_kind": "published",
+      "input": "programmes/riot-games/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "all three trial reports spent and support will not attach reports; blocked until 2027-02-18"
+    },
+    {
+      "slug": "tiktok",
+      "programme": "TikTok",
+      "platform": "HackerOne",
+      "read_on": "2026-12-09",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 25,
+      "host_coverage": "hosts",
+      "authorisation": "https://hackerone.com/tiktok",
+      "authorisation_kind": "published",
+      "input": "programmes/tiktok/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "submit": "blocked",
+      "submit_why": "all three trial reports spent and support will not attach reports; blocked until 2027-02-18"
+    }
+  ],
+  "held": [
+    {
+      "slug": "aiven",
+      "programme": "Aiven",
+      "platform": "Bugcrowd",
+      "read_on": "2026-12-09",
+      "band": "P1 16500-23100",
+      "band_class": "figure stated",
+      "hosts": 15,
+      "host_coverage": "hosts",
+      "authorisation": "https://bugcrowd.com/engagements/aiven-mbb-og",
+      "authorisation_kind": "published",
+      "input": "programmes/aiven/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "kind": "held by his decision",
+      "rule": "his decision on 2026-12-07: the Aiven filing is not to be filed",
+      "his_words": "his reason, as the lane recorded it: it is not proven, it would be rejected like the others, and he is the one who files",
+      "what_it_would_need": "nothing from a lane; only he can reverse a decision he took"
+    },
+    {
+      "slug": "gitlab",
+      "programme": "GitLab",
+      "platform": "HackerOne",
+      "read_on": "2026-12-01",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 0,
+      "host_coverage": "none",
+      "authorisation": "https://hackerone.com/gitlab/",
+      "authorisation_kind": "published",
+      "input": "programmes/gitlab/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "kind": "refused by rule 56",
+      "rule": "_shared/OWNER-RULES.md rule 56: GitLab is a duplicate farm. It is not a target.",
+      "his_words": "جيت لاب قولنا دوبليكت (Telegram 70994785, 2026-12-07 02:56 EET)",
+      "what_it_would_need": "a new instruction from him that names GitLab; the one report we hold stays unfiled until then"
+    },
+    {
+      "slug": "wordpress-plugins",
+      "programme": "WordPress plugins (Wordfence track)",
+      "platform": "none",
+      "read_on": "2026-12-09",
+      "band": "",
+      "band_class": "no published band",
+      "hosts": 2,
+      "host_coverage": "hosts",
+      "authorisation": "https://www.wordfence.com/threat-intel/bug-bounty-program/",
+      "authorisation_kind": "published",
+      "input": "programmes/wordpress-plugins/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "kind": "refused by rule 55",
+      "rule": "_shared/OWNER-RULES.md rule 55: WordPress is not a target. No lane proposes it.",
+      "his_words": "ورد بريس مش قولنا لا افتكر (Telegram 70991793, 2026-12-07 02:52 EET)",
+      "what_it_would_need": "a new instruction from him that names WordPress; the 3,097-row pool stays material, not a target"
+    }
+  ],
+  "named_not_ranked": [
+    {
+      "slug": "automattic",
+      "programme": "Automattic",
+      "platform": "HackerOne",
+      "read_on": "2026-12-09",
+      "band": "WordPress.com: C $1,000, H $600, M $300, L $100. Everything else: C $500, H $300, M $200, L $100",
+      "band_class": "figure stated",
+      "hosts": 27,
+      "host_coverage": "hosts",
+      "authorisation": "https://hackerone.com/automattic",
+      "authorisation_kind": "published",
+      "input": "programmes/automattic/scope.json",
+      "state": "",
+      "repo_asset": "",
+      "kind": "named, not ranked: G0 may reach it",
+      "rule": "_shared/OWNER-RULES.md rule 55: WordPress is not a target. No lane proposes it.",
+      "facts": "the scope page read 2026-12-09 names `wordpress.com` and `wpscan.com` among its 19 hosts, so a lane opened here would be working WordPress, and rule 56's stated ground for the same refusal is that the surface is farmed - which is what a WordPress vulnerability database is",
+      "settles": "his word on whether rule 55 reaches Automattic's own programme as well as the plugin pool; one line from him puts this row back in the queue or keeps it here"
+    }
+  ],
+  "gaps": [
+    {
+      "slug": "candidates",
+      "why": "no `programmes/candidates/scope.json`: no scope page has been read and recorded for it"
+    },
+    {
+      "slug": "classdojo",
+      "why": "no `programmes/classdojo/scope.json`: no scope page has been read and recorded for it"
+    },
+    {
+      "slug": "eternal",
+      "why": "no `programmes/eternal/scope.json`: no scope page has been read and recorded for it"
+    },
+    {
+      "slug": "github",
+      "why": "no `programmes/github/scope.json`: no scope page has been read and recorded for it"
+    },
+    {
+      "slug": "lido-lend",
+      "why": "no `programmes/lido-lend/scope.json`: no scope page has been read and recorded for it"
+    },
+    {
+      "slug": "plaid",
+      "why": "no `programmes/plaid/scope.json`: no scope page has been read and recorded for it"
+    },
+    {
+      "slug": "reddit",
+      "why": "no `programmes/reddit/scope.json`: no scope page has been read and recorded for it"
+    },
+    {
+      "slug": "soundcloud",
+      "why": "no `programmes/soundcloud/scope.json`: no scope page has been read and recorded for it"
+    },
+    {
+      "slug": "temu-2fa",
+      "why": "no `programmes/temu-2fa/scope.json`: no scope page has been read and recorded for it"
+    }
+  ]
+}

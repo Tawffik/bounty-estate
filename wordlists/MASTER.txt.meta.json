@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-12-10T02:09:57+00:00",
+  "git_sha": null,
+  "git_sha_note": "not a git checkout at generation time; re-run inside the repo to fill",
+  "line_count": 767259,
+  "max_line_length": 128,
+  "path": "/downloads/wordlists/MASTER.txt",
+  "sha256": "96fd51f345e063ec621eab00bf5df236d98ffed7ca446924ed3b06b25c9a3014",
+  "sources": [
+    {
+      "cache": "seclists-api-endpoints.txt",
+      "cache_sha256": "7860e451bec345a022018a4f76c820d2e7e130df480e31b80dc35dda06762a46",
+      "id": "seclists-api-endpoints",
+      "kept_lines": 295,
+      "kind": "path",
+      "public": true,
+      "raw_lines": 295,
+      "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/api/api-endpoints.txt"
+    },
+    {
+      "cache": "seclists-api-objects.txt",
+      "cache_sha256": "fa11d0d745e278754d2af09f928ee4e45f29d5934c576c92fde4866917393308",
+      "id": "seclists-api-objects",
+      "kept_lines": 3133,
+      "kind": "path",
+      "public": true,
+      "raw_lines": 3133,
+      "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/api/objects.txt"
+    },
+    {
+      "cache": "seclists-burp-parameter-names.txt",
+      "cache_sha256": "91f7e457415ffd0e4278d13887804036b62240a135a022a6fd6e831a7151899f",
+      "id": "seclists-burp-parameter-names",
+      "kept_lines": 6453,
+      "kind": "param",
+      "public": true,
+      "raw_lines": 6453,
+      "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/burp-parameter-names.txt"
+    },
+    {
+      "cache": "seclists-common.txt",
+      "cache_sha256": "47fb86ca6fb3f97e5491161581900d6d99851fb16764eacddf16aa85617c956a",
+      "id": "seclists-common",
+      "kept_lines": 4749,
+      "kind": "path",
+      "public": true,
+      "raw_lines": 4752,
+      "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/common.txt"
+    },
+    {
+      "cache": "seclists-raft-medium-directories.txt",
+      "cache_sha256": "a9626959f818d9e198259665c5a88053b7b061c538f46da215d172bcba305fe9",
+      "id": "seclists-raft-medium-directories",
+      "kept_lines": 29961,
+      "kind": "path",
+      "public": true,
+      "raw_lines": 29999,
+      "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/raft-medium-directories.txt"
+    },
+    {
+      "cache": "seclists-graphql.txt",
+      "cache_sha256": "38db856024fd1cd858ad9e695c443e09038d2e29737eedc321749d92fdf4accd",
+      "id": "seclists-graphql",
+      "kept_lines": 106,
+      "kind": "path",
+      "public": true,
+      "raw_lines": 106,
+      "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/graphql.txt"
+    },
+    {
+      "cache": "assetnote-apiroutes.txt",
+      "cache_sha256": "0dcf22b116d2e09f98cbd571ff1bdbfc3838d16ea4c72fd0e49610bc8ecffc8e",
+      "id": "assetnote-apiroutes-2026-02-27",
+      "kept_lines": 364055,
+      "kind": "path",
+      "public": true,
+      "raw_lines": 364056,
+      "url": "https://wordlists-cdn.assetnote.io/data/automated/httparchive_apiroutes_2026_02_27.txt"
+    },
+    {
+      "cache": "assetnote-parameters.txt",
+      "cache_sha256": "5ccb37205804691ba1cd037a0d577940b1145e1c8248d7755ed70325007dfb34",
+      "id": "assetnote-parameters-2026-02-27",
+      "kept_lines": 375447,
+      "kind": "param",
+      "public": true,
+      "raw_lines": 375798,
+      "url": "https://wordlists-cdn.assetnote.io/data/automated/httparchive_parameters_top_1m_2026_02_27.txt"
+    },
+    {
+      "file": "_targets/superdrug/occ-paths.txt",
+      "file_sha256": "6effdc1ccadc79dbc851628d926fe7e6509175a2de96bb811dc0d15604819eec",
+      "id": "superdrug-occ-paths-238",
+      "kept_lines": 238,
+      "kind": "path",
+      "programme": "superdrug",
+      "public": false
+    },
+    {
+      "file": "_targets/superdrug/occ-params.txt",
+      "file_sha256": "3e5c283be2beb161b16698efe12df89d9cc26ee823262f89fe80595d881081d3",
+      "id": "superdrug-api-docs-parameters",
+      "kept_lines": 39,
+      "kind": "param",
+      "programme": "superdrug",
+      "public": false
+    },
+    {
+      "file": "_targets/shopify/ops-raw.json",
+      "file_sha256": "f7593654787127adbd681f63600865e44d9976f4f93086340ed89b9017078587",
+      "id": "shopify-admin-persisted-operations",
+      "kept_lines": 211,
+      "kind": "term",
+      "programme": "shopify",
+      "public": false
+    },
+    {
+      "file": "_targets/shopify/endpoints.txt",
+      "file_sha256": "4ff7eb8ce1a3161514ec5da83ebb8561928fe7413a40d0ef9b03b2aabe4ca2e5",
+      "id": "shopify-robots-routes",
+      "kept_lines": 74,
+      "kind": "path",
+      "programme": "shopify",
+      "public": false
+    }
+  ]
+}

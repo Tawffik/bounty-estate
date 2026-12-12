@@ -1,0 +1,427 @@
+{
+ "video": "/downloads/video-harness/out/login/login.mp4",
+ "captions": "/downloads/video-harness/out/login/captions.json",
+ "passed": true,
+ "checks_total": 83,
+ "checks_failed": 0,
+ "failures": [],
+ "segments": 5,
+ "frames_dir": "/downloads/video-harness/out/login/verify/frames",
+ "results": [
+  {
+   "check": "codec",
+   "ok": true,
+   "detail": "codec=h264"
+  },
+  {
+   "check": "pix_fmt",
+   "ok": true,
+   "detail": "pix_fmt=yuv420p"
+  },
+  {
+   "check": "resolution",
+   "ok": true,
+   "detail": "1920x1080 (need >=1920x1080)"
+  },
+  {
+   "check": "duration",
+   "ok": true,
+   "detail": "20.28s vs expected 20.28s"
+  },
+  {
+   "check": "decodes_clean",
+   "ok": true,
+   "detail": "full decode without errors"
+  },
+  {
+   "check": "cap1.start@0.25s.present",
+   "ok": true,
+   "detail": "ink=30082px in bottom 220px"
+  },
+  {
+   "check": "cap1.start@0.25s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap1.start@0.25s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.54:1"
+  },
+  {
+   "check": "cap1.start@0.25s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='A target behind a login. The Sign-in page Is served and the credentials\\ngo to /api/login.\\nsegment 1 of 5 t=00:00.2'"
+  },
+  {
+   "check": "cap1.start@0.25s.clock",
+   "ok": true,
+   "detail": "timestamp 00:00.2 vs frame at 0.25s (drift 0.0s)"
+  },
+  {
+   "check": "cap1.mid@1.93s.present",
+   "ok": true,
+   "detail": "ink=30076px in bottom 220px"
+  },
+  {
+   "check": "cap1.mid@1.93s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap1.mid@1.93s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.54:1"
+  },
+  {
+   "check": "cap1.mid@1.93s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='A target behind a login. The Sign-in page Is served and the credentials\\ngo to /api/login.\\nsegment 1 of 5 t=00:01.9'"
+  },
+  {
+   "check": "cap1.mid@1.93s.clock",
+   "ok": true,
+   "detail": "timestamp 00:01.9 vs frame at 1.93s (drift 0.0s)"
+  },
+  {
+   "check": "cap1.end@3.62s.present",
+   "ok": true,
+   "detail": "ink=30089px in bottom 220px"
+  },
+  {
+   "check": "cap1.end@3.62s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap1.end@3.62s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.54:1"
+  },
+  {
+   "check": "cap1.end@3.62s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='A target behind a login. The Sign-in page Is served and the credentials\\ngo to /api/login.\\nsegment 1 of 5 t=00:03.6'"
+  },
+  {
+   "check": "cap1.end@3.62s.clock",
+   "ok": true,
+   "detail": "timestamp 00:03.6 vs frame at 3.62s (drift 0.0s)"
+  },
+  {
+   "check": "cap2.start@4.12s.present",
+   "ok": true,
+   "detail": "ink=29742px in bottom 220px"
+  },
+  {
+   "check": "cap2.start@4.12s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap2.start@4.12s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.44:1"
+  },
+  {
+   "check": "cap2.start@4.12s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='Sign in. /api/login answers 200 and sets the sid session cookie, which\\nthe log captures.\\nsegment 2 of 5 t=00:04.1'"
+  },
+  {
+   "check": "cap2.start@4.12s.clock",
+   "ok": true,
+   "detail": "timestamp 00:04.1 vs frame at 4.12s (drift 0.0s)"
+  },
+  {
+   "check": "cap2.mid@5.21s.present",
+   "ok": true,
+   "detail": "ink=29734px in bottom 220px"
+  },
+  {
+   "check": "cap2.mid@5.21s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap2.mid@5.21s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.45:1"
+  },
+  {
+   "check": "cap2.mid@5.21s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='Sign in. /api/login answers 200 and sets the sid session cookie, which\\nthe log captures.\\nsegment 2 of 5 t=00:05.2'"
+  },
+  {
+   "check": "cap2.mid@5.21s.clock",
+   "ok": true,
+   "detail": "timestamp 00:05.2 vs frame at 5.21s (drift 0.0s)"
+  },
+  {
+   "check": "cap2.end@6.30s.present",
+   "ok": true,
+   "detail": "ink=29754px in bottom 220px"
+  },
+  {
+   "check": "cap2.end@6.30s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap2.end@6.30s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.44:1"
+  },
+  {
+   "check": "cap2.end@6.30s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='Sign in. /api/login answers 200 and sets the sid session cookie, which\\nthe log captures.\\nsegment 2 of 5 t=00:06.3'"
+  },
+  {
+   "check": "cap2.end@6.30s.clock",
+   "ok": true,
+   "detail": "timestamp 00:06.3 vs frame at 6.30s (drift 0.0s)"
+  },
+  {
+   "check": "cap3.start@6.80s.present",
+   "ok": true,
+   "detail": "ink=29002px in bottom 220px"
+  },
+  {
+   "check": "cap3.start@6.80s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap3.start@6.80s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.48:1"
+  },
+  {
+   "check": "cap3.start@6.80s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='The account page is protected: it renders only because the browser\\nsent that cookie.\\nsegment 3 of 5 t=00:06.8'"
+  },
+  {
+   "check": "cap3.start@6.80s.clock",
+   "ok": true,
+   "detail": "timestamp 00:06.8 vs frame at 6.80s (drift 0.0s)"
+  },
+  {
+   "check": "cap3.mid@7.86s.present",
+   "ok": true,
+   "detail": "ink=28966px in bottom 220px"
+  },
+  {
+   "check": "cap3.mid@7.86s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap3.mid@7.86s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.5:1"
+  },
+  {
+   "check": "cap3.mid@7.86s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='The account page is protected: it renders only because the browser\\nsent that cookie.\\nsegment 3 of 5 t=00:07.8'"
+  },
+  {
+   "check": "cap3.mid@7.86s.clock",
+   "ok": true,
+   "detail": "timestamp 00:07.8 vs frame at 7.86s (drift 0.1s)"
+  },
+  {
+   "check": "cap3.end@8.92s.present",
+   "ok": true,
+   "detail": "ink=28974px in bottom 220px"
+  },
+  {
+   "check": "cap3.end@8.92s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap3.end@8.92s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.53:1"
+  },
+  {
+   "check": "cap3.end@8.92s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='The account page is protected: it renders only because the browser\\nsent that cookie.\\nsegment 3 of 5 t=00:08.9'"
+  },
+  {
+   "check": "cap3.end@8.92s.clock",
+   "ok": true,
+   "detail": "timestamp 00:08.9 vs frame at 8.92s (drift 0.0s)"
+  },
+  {
+   "check": "cap4.start@9.42s.present",
+   "ok": true,
+   "detail": "ink=33695px in bottom 220px"
+  },
+  {
+   "check": "cap4.start@9.42s.inside",
+   "ok": true,
+   "detail": "bbox x43-1877 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap4.start@9.42s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.47:1"
+  },
+  {
+   "check": "cap4.start@9.42s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.88 | ocr='An authenticated call. /api/whoami answers 200 only with the session\\ncookie, and the log holds It.\\nsegment 4 of 5 t=00:09.4'"
+  },
+  {
+   "check": "cap4.start@9.42s.clock",
+   "ok": true,
+   "detail": "timestamp 00:09.4 vs frame at 9.42s (drift 0.0s)"
+  },
+  {
+   "check": "cap4.mid@10.70s.present",
+   "ok": true,
+   "detail": "ink=33628px in bottom 220px"
+  },
+  {
+   "check": "cap4.mid@10.70s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap4.mid@10.70s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.53:1"
+  },
+  {
+   "check": "cap4.mid@10.70s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.88 | ocr='An authenticated call. /api/whoami answers 200 only with the session\\ncookie, and the log holds It.\\nsegment 4 of 5 t=00:10.7'"
+  },
+  {
+   "check": "cap4.mid@10.70s.clock",
+   "ok": true,
+   "detail": "timestamp 00:10.7 vs frame at 10.70s (drift 0.0s)"
+  },
+  {
+   "check": "cap4.end@11.97s.present",
+   "ok": true,
+   "detail": "ink=33629px in bottom 220px"
+  },
+  {
+   "check": "cap4.end@11.97s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap4.end@11.97s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.51:1"
+  },
+  {
+   "check": "cap4.end@11.97s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.88 | ocr='An authenticated call. /api/whoami answers 200 only with the session\\ncookie, and the log holds It.\\nsegment 4 of 5 t=00:12.0'"
+  },
+  {
+   "check": "cap4.end@11.97s.clock",
+   "ok": true,
+   "detail": "timestamp 00:12.0 vs frame at 11.97s (drift 0.0s)"
+  },
+  {
+   "check": "cap5.start@12.47s.present",
+   "ok": true,
+   "detail": "ink=29415px in bottom 220px"
+  },
+  {
+   "check": "cap5.start@12.47s.inside",
+   "ok": true,
+   "detail": "bbox x43-1877 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap5.start@12.47s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.44:1"
+  },
+  {
+   "check": "cap5.start@12.47s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='The session ts written to a storage state file at the end, so the next run\\nStarts signed in.\\nsegment 5 of 5 t=00:12.4'"
+  },
+  {
+   "check": "cap5.start@12.47s.clock",
+   "ok": true,
+   "detail": "timestamp 00:12.4 vs frame at 12.47s (drift 0.1s)"
+  },
+  {
+   "check": "cap5.mid@16.25s.present",
+   "ok": true,
+   "detail": "ink=29411px in bottom 220px"
+  },
+  {
+   "check": "cap5.mid@16.25s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap5.mid@16.25s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.47:1"
+  },
+  {
+   "check": "cap5.mid@16.25s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='The session ts written to a storage state file at the end, so the next run\\nstarts signed in.\\nsegment 5 of 5 t=00:16.2'"
+  },
+  {
+   "check": "cap5.mid@16.25s.clock",
+   "ok": true,
+   "detail": "timestamp 00:16.2 vs frame at 16.25s (drift 0.1s)"
+  },
+  {
+   "check": "cap5.end@20.03s.present",
+   "ok": true,
+   "detail": "ink=29452px in bottom 220px"
+  },
+  {
+   "check": "cap5.end@20.03s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap5.end@20.03s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.45:1"
+  },
+  {
+   "check": "cap5.end@20.03s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.87 | ocr='The session ts written to a storage state file at the end, so the next run\\nStarts signed in.\\nsegment 5 of 5 t=00:20.0'"
+  },
+  {
+   "check": "cap5.end@20.03s.clock",
+   "ok": true,
+   "detail": "timestamp 00:20.0 vs frame at 20.03s (drift 0.0s)"
+  },
+  {
+   "check": "pane_main",
+   "ok": true,
+   "detail": "main pane stddev=17.0"
+  },
+  {
+   "check": "pane_secondary",
+   "ok": true,
+   "detail": "secondary pane stddev=19.4"
+  },
+  {
+   "check": "motion",
+   "ok": true,
+   "detail": "frame difference over the clip=5.24"
+  }
+ ]
+}

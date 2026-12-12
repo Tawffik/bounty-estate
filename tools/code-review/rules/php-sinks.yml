@@ -1,0 +1,56 @@
+rules:
+  - id: cr.php.request-to-include
+    languages: [php]
+    severity: ERROR
+    message: Request data reaches include/require. Local file inclusion or path traversal.
+    metadata: {cwe: "CWE-98", sink: file-include, source: superglobal}
+    patterns:
+      - pattern-either:
+          - pattern: include $V;
+          - pattern: require $V;
+          - pattern: include_once $V;
+          - pattern: require_once $V;
+      - metavariable-pattern:
+          metavariable: $V
+          patterns:
+            - pattern-either:
+                - pattern: $_GET[...]
+                - pattern: $_POST[...]
+                - pattern: $_REQUEST[...]
+                - pattern: $_COOKIE[...]
+
+  - id: cr.php.request-to-sql
+    languages: [php]
+    severity: ERROR
+    message: Request data is interpolated into a SQL string instead of bound with placeholders.
+    metadata: {cwe: "CWE-89", sink: sql, source: superglobal}
+    patterns:
+      - pattern-either:
+          - pattern: $WP->query("...$V...")
+          - pattern: $WP->get_results("...$V...")
+          - pattern: $WP->get_var("...$V...")
+          - pattern: mysqli_query($C, "...$V...")
+      - metavariable-pattern:
+          metavariable: $V
+          patterns:
+            - pattern-either:
+                - pattern: $_GET[...]
+                - pattern: $_POST[...]
+                - pattern: $_REQUEST[...]
+
+  - id: cr.php.request-echoed
+    languages: [php]
+    severity: ERROR
+    message: Request data is echoed without an escaping function. Reflected XSS.
+    metadata: {cwe: "CWE-79", sink: html-output, source: superglobal}
+    patterns:
+      - pattern-either:
+          - pattern: echo "...$V...";
+          - pattern: print "...$V...";
+      - metavariable-pattern:
+          metavariable: $V
+          patterns:
+            - pattern-either:
+                - pattern: $_GET[...]
+                - pattern: $_POST[...]
+                - pattern: $_REQUEST[...]

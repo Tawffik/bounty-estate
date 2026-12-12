@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "slug": "ably",
+  "type": "W2",
+  "type_source": "programmes/ably/scope.md",
+  "type_reason": "| Control API | control.ably.net | as above | and | Production service endpoints | main.realtime.ably.net, realtime.ably.io, rest.ably.io | as above | (programmes/ably/scope.md, page read 2026-12-09), with the policy's own test-account rule: put 'bugbountyably' in the company and use case fields so research accounts can be told apart",
+  "type_note": "METHOD-LAYER section 1 question 2 answers yes: a real user logs in to an account that owns apps, keys and channels, and the objects belong to that account, so the type is W2 and the decider is P4 at 55 percent. The Control API is run as a bounded W3 sub-lane under the mixed-target rule, because it is a documented API with machine clients and its own object model. The wildcard question answers wildcard: the scope carries *.ably.com beside named API hosts. The programme pays directly, Medium $500, High $1,000, Critical $3,000, in USD, and its sanctions list names Russia, Belarus, Iran, North Korea, Sudan, Syria and Venezuela and does not name Egypt.",
+  "decided_on": "2026-12-10",
+  "surfaces": [
+    "the Control API at control.ably.net: apps, keys, and the account that owns them",
+    "the service endpoints at rest.ably.io and realtime.ably.io: channels, messages and presence under an app key",
+    "token issuance: whether a token request signed for one app can mint a token that reaches another",
+    "ancillary *.ably.com services operated by Ably",
+    "Ably service endpoints served from customer domains via CNAME",
+    "account membership and role on the account that owns an app"
+  ],
+  "surfaces_note": "Every surface here is one the policy's own scope rows put in front of a lane. The SDK, ably-cli, ably-server and any third-party-served subdomain are excluded by name and are not surfaces; internal services on an Ably domain are excluded too, which is why the Control API and the service endpoints carry the whole attempt.",
+  "focus": [
+    "control api",
+    "app",
+    "channel",
+    "realtime",
+    "rest",
+    "cname"
+  ],
+  "focus_source": "programmes/ably/scope.md",
+  "focus_note": "The target's own vocabulary, taken from the file named: control api, app, channel, realtime, rest and CNAME all appear in that file's scope rows or its out-of-scope list, so every focus word is the programme's own word rather than a class name imported from the playbooks."
+}

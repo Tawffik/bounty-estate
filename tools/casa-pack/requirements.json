@@ -1,0 +1,948 @@
+{
+ "meta": {
+  "source": "App Defense Alliance CASA Test Guide (github.com/appdefensealliance/ASA-WG)",
+  "source_sha256": "9b7a65bd1b39ae9a22531ded2d1fa7ed24e8d30b98681ba874356c7eecd52002",
+  "extracted_at": "2026-12-06T03:15:45+02:00",
+  "count": 55
+ },
+ "requirements": [
+  {
+   "id": "1.1.1",
+   "title": "Authentication is resistant to brute force attacks",
+   "section": "Authentication",
+   "subsection": "Implement strong password security measures",
+   "asvs": "ASVS Version 4.0.3 Requirement: 2.2.1",
+   "evidence_al1": [
+    "Provide a list of any external user authentication services.",
+    "If a proprietary user authentication service is used by the application, provide a written description of the password policy",
+    "If a proprietary user authentication service is used by the application, provide a written description of any anti-automation controls in place including multi-factor controls, rate limiting, CAPTCHAs, or soft account lockouts.",
+    "If a proprietary user authentication service is used by the application, provide screenshots of the anti-automation controls in action."
+   ],
+   "test_procedure_al1": [
+    "Review list of external authentication services against ADA approved services.",
+    "Review provided evidence for adherence with the requirements"
+   ],
+   "verification": [
+    "An ADA-approved external user authentication service may be used.",
+    "If a non-ADA approved service is used, the application shall enforce at least one of the following controls: 2.1. Rate limiting such that no more than 100 failed attempts on a single account per hour shall be allowed. 2.2. CAPTCHA or other anti-automation controls on failed login attempts to limit the effectiveness of automated credential testing. 2.3. Multi-factor authentication is enforced by default for all users. 2.4. Minimum password length of 8 characters with the prohibition of weak or commonly breached passwords. 2.5. Application enforces an additional authentication check (such as email or app-based OTP) for users who attempt to login from an unfamiliar device or location, as determined by IP address, device fingerprinting, or session history."
+   ]
+  },
+  {
+   "id": "1.1.2",
+   "title": "System generated initial passwords or activation codes shall be securely randomly generated and expire after a short period.",
+   "section": "Authentication",
+   "subsection": "Implement strong password security measures",
+   "asvs": "ASVS Version 4.0.3 Requirement: 2.3.1",
+   "evidence_al1": [
+    "Provide a list of any external user authentication services.",
+    "If a proprietary user authentication service is used by the application, provide a written description of the initial password or activation code process.",
+    "If a proprietary user authentication service is used by the application, provide screenshots of the initial password or activation code process in action."
+   ],
+   "test_procedure_al1": [
+    "Review list of external authentication services against ADA approved services.",
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "An ADA-approved external user authentication service may be used.",
+    "If a non-ADA approved service is used, initial password or activation codes documentation shall include the following controls: 2.1. The initial password or codes shall be at least 6 characters long. 2.2. The initial password or codes shall contain letters and numbers. 2.3. The initial password or codes shall expire after a short period of time. (24 hours is the recommended period. However, 48 hours is the maximum period allowed.) 2.4. The initial password or codes shall not be permitted to become long term passwords."
+   ]
+  },
+  {
+   "id": "1.1.3",
+   "title": "Passwords shall be stored in a form that is resistant to offline attacks.",
+   "section": "Authentication",
+   "subsection": "Implement strong password security measures",
+   "asvs": "ASVS Version 4.0.3 Requirement: 2.4.1",
+   "evidence_al1": [
+    "Provide a list of any external user authentication services.",
+    "If a proprietary user authentication service is used by the application, provide a written description of the password storage methods including any cryptographic protections such as salts or hashing."
+   ],
+   "test_procedure_al1": [
+    "Review list of external authentication services against ADA approved services.",
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "An ADA-approved external user authentication service may be used.",
+    "If a non-ADA approved service is used, cryptographic hashing methods shall follow industry best practices. The list of approved one-way key derivation functions is detailed in NIST 800-63 B section 5.1.1.2."
+   ]
+  },
+  {
+   "id": "1.2.1",
+   "title": "Default credentials shall not be present on publicly exposed interfaces.",
+   "section": "Authentication",
+   "subsection": "Disable any default accounts for public application access interfaces",
+   "asvs": "ASVS Version 4.0.3 Requirement: 2.5.4",
+   "evidence_al1": [
+    "If any default accounts are present on publicly exposed interfaces, a confirmation that default credentials are not used shall be provided."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "Default credentials shall not be present on publicly exposed interfaces."
+   ]
+  },
+  {
+   "id": "1.3.1",
+   "title": "Out of band verifier shall expire in a reasonable timeframe.",
+   "section": "Authentication",
+   "subsection": "Out of band verifiers shall be random and not reused",
+   "asvs": "ASVS Version 4.0.3 Requirement: 2.7.2",
+   "evidence_al1": [
+    "Provide a list of any external user authentication services.",
+    "If a proprietary user authentication service is used by the application, provide a written description of the out of band verifier expiration process."
+   ],
+   "test_procedure_al1": [
+    "Review list of external authentication services against ADA approved services.",
+    "Review provided evidence for adherence with the requirements"
+   ],
+   "verification": [
+    "An ADA-approved external user authentication service may be used.",
+    "If a non-ADA approved service is used, associated out-of-band verifiers shall expire in accordance with the below timeframes:"
+   ]
+  },
+  {
+   "id": "1.3.2",
+   "title": "Out of band verifier shall only be used once.",
+   "section": "Authentication",
+   "subsection": "Out of band verifiers shall be random and not reused",
+   "asvs": "ASVS Version 4.0.3 Requirement: 2.7.3",
+   "evidence_al1": [
+    "Provide a list of any external user authentication services.",
+    "If a proprietary user authentication service is used by the application, provide a written description of the out of band expiration process."
+   ],
+   "test_procedure_al1": [
+    "Review list of external authentication services against ADA approved services.",
+    "Review provided evidence for adherence with the requirements"
+   ],
+   "verification": [
+    "An ADA-approved external user authentication service may be used.",
+    "If a non-ADA approved service is used, out of band verifier shall only be used once."
+   ]
+  },
+  {
+   "id": "1.3.3",
+   "title": "Out of band verifier shall be securely random",
+   "section": "Authentication",
+   "subsection": "Out of band verifiers shall be random and not reused",
+   "asvs": "ASVS Version 4.0.3 Requirement: 2.7.6",
+   "evidence_al1": [
+    "Provide a list of any external user authentication services.",
+    "If a proprietary user authentication service is used by the application, provide a written description of the algorithm used to generate initial authentication codes."
+   ],
+   "test_procedure_al1": [
+    "Review list of external authentication services against ADA approved services.",
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "An ADA-approved external user authentication service may be used.",
+    "Initial authentication code generation shall be securely random (generation of random numbers shall be in a way that is impossible for an attacker to predict or manipulate)."
+   ]
+  },
+  {
+   "id": "1.3.4",
+   "title": "Out of band verifier shall be resistant to brute force attacks",
+   "section": "Authentication",
+   "subsection": "Out of band verifiers shall be random and not reused",
+   "asvs": "ASVS Version 4.0.3 Requirement: 2.7.6",
+   "evidence_al1": [
+    "Provide a list of any external user authentication services.",
+    "If a proprietary user authentication service is used by the application, provide a written description of the algorithm used to generate initial authentication codes and also of any rate-limiting applied during the application’s initial authentication code validation process."
+   ],
+   "test_procedure_al1": [
+    "Review list of external authentication services against ADA approved services.",
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "An ADA-approved external user authentication service may be used.",
+    "If a non-ADA approved service is used, authentication codes shall contain at least 20 bits of entropy (typically a six digital random number is sufficient).",
+    "If a non-ADA approved service is used and the authentication secret has less than 64 bits of entropy, the application shall implement a rate-limiting mechanism."
+   ]
+  },
+  {
+   "id": "2.1.1",
+   "title": "The application shall not reveal passwords or session tokens in URL parameters. In cases where the application provides an API, the application shall prevent (or give developers an option to prevent) exposing sensitive information like API keys or session tokens within the URL query strings.",
+   "section": "Session Management",
+   "subsection": "URLs shall not expose authentication material",
+   "asvs": "ASVS Version 4.0.3 Requirement: 3.1.1",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerabilities:",
+    "Either sensitive information shall not be sent via the URL or an option shall exist to send sensitive data within the HTTP body or via Header values."
+   ]
+  },
+  {
+   "id": "2.2.1",
+   "title": "Users shall have the ability to logout of the application. Logout or session expiration shall invalidate all stateful session tokens, including refresh tokens.",
+   "section": "Session Management",
+   "subsection": "Implement Session Invalidation on Logout, User Request, and Password Change",
+   "asvs": "ASVS Version 4.0.3 Requirement: 3.3.1",
+   "evidence_al1": [
+    "Provide code snippets that show how the logout and expiration functionality is implemented and that demonstrate user session tokens are invalidated when a user logs out or the session is expired.",
+    "Provide documentation that describes how session tokens are handled on user logout and expiration."
+   ],
+   "test_procedure_al1": [
+    "Review evidence to validate logout and session expiration functions meet the specified requirements."
+   ],
+   "verification": [
+    "Server-side session invalidation shall occur upon user logout and session expiration."
+   ]
+  },
+  {
+   "id": "2.2.2",
+   "title": "The application shall provide the option (or acts by default) to terminate all other active sessions, including stateful refresh tokens, after a successful password change (including change via password reset/recovery), and that this is effective across the application, federated login (if present), and any relying parties.",
+   "section": "Session Management",
+   "subsection": "Implement Session Invalidation on Logout, User Request, and Password Change",
+   "asvs": "ASVS Version 4.0.3 Requirement: 3.3.3",
+   "evidence_al1": [
+    "Provide code snippets that show how session invalidation is handled for a user after a successful password change.",
+    "Provide documentation that describes how session invalidation is handled for a user after a successful password change."
+   ],
+   "test_procedure_al1": [
+    "Review evidence to validate session termination on password change meets the specified requirements."
+   ],
+   "verification": [
+    "User active sessions shall be terminated or an option is given to inactive active sessions on user password change."
+   ]
+  },
+  {
+   "id": "2.2.3",
+   "title": "Non-revocable stateless authentication tokens must expire within 24 hours of being issued",
+   "section": "Session Management",
+   "subsection": "Implement Session Invalidation on Logout, User Request, and Password Change",
+   "asvs": "ASVS Version 4.0.3 Requirement: 3.3.2",
+   "evidence_al1": [
+    "Provide code snippets, screenshot, or documentation that shows the time period for which stateless tokens are valid (if utilized)."
+   ],
+   "test_procedure_al1": [
+    "Review evidence to validate session expiration meets the specified requirements."
+   ],
+   "verification": [
+    "Non-revocable stateless authentication tokens shall have an expiration time within 24 hours of being issued."
+   ]
+  },
+  {
+   "id": "2.3.1",
+   "title": "Cookie-based session tokens shall have the 'Secure' attribute set.",
+   "section": "Session Management",
+   "subsection": "Implement and secure application session tokens",
+   "asvs": "ASVS Version 4.0.3 Requirement: 3.4.1",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerability:"
+   ]
+  },
+  {
+   "id": "2.3.2",
+   "title": "Cookie-based session tokens shall have the 'HttpOnly' attribute set.",
+   "section": "Session Management",
+   "subsection": "Implement and secure application session tokens",
+   "asvs": "ASVS Version 4.0.3 Requirement: 3.4.2",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerability:"
+   ]
+  },
+  {
+   "id": "2.3.3",
+   "title": "The application shall use session tokens rather than static API secrets and keys, except with legacy implementations.",
+   "section": "Session Management",
+   "subsection": "Implement and secure application session tokens",
+   "asvs": "ASVS Version 4.0.3 Requirement: 3.5.2",
+   "evidence_al1": [
+    "Provide code snippets of session token creation; showing dynamically generated tokens",
+    "Provide documentation that describes how session tokens are dynamically generated"
+   ],
+   "test_procedure_al1": [
+    "Review evidence to validate session tokens meets the specified requirements"
+   ],
+   "verification": [
+    "Session tokens shall be dynamically generated after user authentication."
+   ]
+  },
+  {
+   "id": "2.3.4",
+   "title": "Stateless session tokens shall use digital signatures, encryption, and other countermeasures to protect against tampering, enveloping, replay, null cipher, and key substitution attacks.",
+   "section": "Session Management",
+   "subsection": "Implement and secure application session tokens",
+   "asvs": "ASVS Version 4.0.3 Requirement: 3.5.3",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "2.4.1",
+   "title": "Verify the application ensures a full, valid login session or requires re-authentication or secondary verification before allowing any sensitive transactions or account modifications.",
+   "section": "Session Management",
+   "subsection": "Protect sensitive account modifications",
+   "asvs": "ASVS Version 4.0.3 Requirement: 3.7.1",
+   "evidence_al1": [
+    "Provide code snippets that shows either the user has a full login session or an account verification process is conducted before allowing user account modifications or sensitive data transaction",
+    "Provide documentation that describes either the user has a full login session or an account verification process is conducted before allowing user account modifications or sensitive data transaction"
+   ],
+   "test_procedure_al1": [
+    "Review evidence to validate user authentication meets the specified requirements"
+   ],
+   "verification": [
+    "Either the user shall have a full login session or an account verification process shall be conducted before allowing user account modifications or transaction against sensitive data."
+   ]
+  },
+  {
+   "id": "3.1.1",
+   "title": "The application shall enforce least privilege access control rules on a trusted service layer.",
+   "section": "Access Control",
+   "subsection": "Implement access control mechanisms to protect confidential data and APIs",
+   "asvs": "ASVS Version 4.0.3 Requirement: 4.1.1",
+   "evidence_al1": [
+    "Explain / Provide documentation how user authentication and authorization are implemented, what roles and permissions are defined, and how access control rules are enforced when users interact with the application.",
+    "Explain / Provide documentation that the principle of least privilege exists - users should only be able to access functions, data files, URLs, controllers, services, and other resources, for which they possess specific authorization."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence for adherence with the requirements"
+   ],
+   "verification": [
+    "Application shall enforce access control rules on a trusted service layer."
+   ]
+  },
+  {
+   "id": "3.1.2",
+   "title": "All user and data attributes and policy information used by access controls shall not be able to be manipulated by end users unless specifically authorized.",
+   "section": "Access Control",
+   "subsection": "Implement access control mechanisms to protect confidential data and APIs",
+   "asvs": "ASVS Version 4.0.3 Requirement: 4.1.2",
+   "evidence_al1": [
+    "Explain / Provide documentation how user authentication and authorization are implemented, what roles and permissions are defined, and how access control rules are enforced when users interact with the application.",
+    "Explain / Provide documentation that the principle of least privilege exists - users should only be able to access functions, data files, URLs, controllers, services, and other resources, for which they possess specific authorization."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "User and data attributes and policy information used by access controls shall not be manipulated by the end user."
+   ]
+  },
+  {
+   "id": "3.1.3",
+   "title": "Access controls shall fail securely including when an exception occurs.",
+   "section": "Access Control",
+   "subsection": "Implement access control mechanisms to protect confidential data and APIs",
+   "asvs": "ASVS Version 4.0.3 Requirement: 4.1.5",
+   "evidence_al1": [
+    "Explain / Provide documentation how user authentication and authorization are implemented, what roles and permissions are defined, and how access control rules are enforced when users interact with the application.",
+    "Explain / Provide documentation that the principle of least privilege exists - users should only be able to access functions, data files, URLs, controllers, services, and other resources, for which they possess specific authorization."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "Access controls shall fail securely."
+   ]
+  },
+  {
+   "id": "3.1.4",
+   "title": "Sensitive resources shall be protected against Insecure Direct Object Reference (IDOR) attacks targeting creation, reading, updating and deletion of records, such as creating or updating someone else's record, viewing everyone's records, or deleting all records.",
+   "section": "Access Control",
+   "subsection": "Implement access control mechanisms to protect confidential data and APIs",
+   "asvs": "ASVS Version 4.0.3 Requirement: 4.2.1",
+   "evidence_al1": [
+    "Provide a list of APIs in which portions of the API/URL or parameters may be passed from the user into the application.",
+    "Provide a written description how the APIs are protected from Insecure Direct Object Reference attacks."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "A process shall be in place to mitigate Insecure Direct Object Reference attacks."
+   ]
+  },
+  {
+   "id": "3.1.5",
+   "title": "The application or framework shall enforce a strong anti-CSRF mechanism to protect authenticated functionality, and effective anti-automation or anti-CSRF protects unauthenticated functionality.",
+   "section": "Access Control",
+   "subsection": "Implement access control mechanisms to protect confidential data and APIs",
+   "asvs": "ASVS Version 4.0.3 Requirement: 4.2.2",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "3.1.6",
+   "title": "Directory browsing shall be disabled unless deliberately desired.",
+   "section": "Access Control",
+   "subsection": "Implement access control mechanisms to protect confidential data and APIs",
+   "asvs": "ASVS Version 4.0.3 Requirement: 4.3.2",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerability:"
+   ]
+  },
+  {
+   "id": "3.2.1",
+   "title": "Application shall implement only secure and recommended OAuth 2.0 flows, such as the Authorization Code Flow or the Authorization Code Flow with PKCE, while avoiding the use of deprecated flows like the Implicit Flow or the Resource Owner Password Credentials Flow.",
+   "section": "Access Control",
+   "subsection": "Implement secure OAuth integrations to protect user data and prevent unauthorized access",
+   "asvs": "ASVS Version 4.0.3 Requirement:",
+   "evidence_al1": [
+    "If the application uses an OAuth 2.0 integration, provide a written description along with relevant evidence (screenshots, source code, or other documentation) detailing which OAuth 2.0 flow is used."
+   ],
+   "test_procedure_al1": [
+    "Review evidence to verify which OAuth 2.0 flows are used by the application."
+   ],
+   "verification": [
+    "Documentation shall not indicate the use of a deprecated OAuth flow, including the Implicit Flow or the Resource Owner Password Credentials Flow."
+   ]
+  },
+  {
+   "id": "3.2.2",
+   "title": "Application shall securely validate the redirect_uri and state parameters during the OAuth 2.0 authorization process to prevent open redirect and CSRF vulnerabilities.",
+   "section": "Access Control",
+   "subsection": "Implement secure OAuth integrations to protect user data and prevent unauthorized access",
+   "asvs": "ASVS Version 4.0.3 Requirement:",
+   "evidence_al1": [
+    "If the application uses an OAuth 2.0 integration, provide a written description along with relevant evidence (screenshots, source code, or other documentation) detailing how the application uses the state and redirect_uri parameters to prevent common OAuth vulnerabilities."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence to verify the application's usage of the redirect_uri and state parameters."
+   ],
+   "verification": [
+    "Application shall securely utilize state and redirect_uri validation to prevent against open redirect and CSRF vulnerabilities."
+   ]
+  },
+  {
+   "id": "3.3.1",
+   "title": "Application administrative interfaces shall use appropriate multi-factor authentication to prevent unauthorized use.",
+   "section": "Access Control",
+   "subsection": "Application exposed administrative interfaces shall use appropriate multi-factor authentication.",
+   "asvs": "ASVS Version 4.0.3 Requirement: 4.3.1",
+   "evidence_al1": [
+    "Provide evidence demonstrating that any application exposed administrative interfaces enforce multi-factor authentication for all accounts."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "Multi-factor authentication shall be enforced for all administrative accounts."
+   ]
+  },
+  {
+   "id": "4.1.1",
+   "title": "Application shall enforce the use of TLS for all connections and default to TLS 1.2+. In cases where support for legacy clients is necessary, TLS 1.0 and 1.1 may be supported if mitigations are implemented to minimize the risk of downgrade attacks and known TLS exploits. Regardless of the TLS version in use, the application shall default to secure cipher suites and reject those with known vulnerabilities.",
+   "section": "Communications",
+   "subsection": "Protect confidential data through strong cryptography",
+   "asvs": "ASVS Version 4.0.3 Requirement: 9.1.1, 9.1.2, 9.1.3",
+   "evidence_al1": [
+    "Execute a Qualys SSL Labs scan for the application and provide a PDF export of the test results demonstrating that application meets the aforementioned TLS requirements. In most cases, this should result in a B or higher score."
+   ],
+   "test_procedure_al1": [
+    "Review PDF export from Qualys SSL Labs scan."
+   ],
+   "verification": [
+    "Application shall meet the TLS configuration defined in NIST SP.800-52r2."
+   ]
+  },
+  {
+   "id": "4.1.2",
+   "title": "Connections to and from the server shall use trusted TLS certificates. Where internally generated or self-signed certificates are used, the server must be configured to only trust specific internal CAs and specific self-signed certificates. All others should be rejected.",
+   "section": "Communications",
+   "subsection": "Protect confidential data through strong cryptography",
+   "asvs": "ASVS Version 4.0.3 Requirement: 9.2.1",
+   "evidence_al1": [
+    "Execute a Qualys SSL Labs scan for the application and provide a PDF export of the test results demonstrating that application meets the aforementioned TLS requirements. In most cases, this should result in a B or higher score."
+   ],
+   "test_procedure_al1": [
+    "Review PDF export from Qualys SSL Labs scan."
+   ],
+   "verification": [
+    "Application shall meet the TLS certification requirements defined in NIST SP.800-52r2."
+   ]
+  },
+  {
+   "id": "4.1.3",
+   "title": "No instances of weak cryptography which meaningfully impact the confidentiality or integrity of data.",
+   "section": "Communications",
+   "subsection": "Protect confidential data through strong cryptography",
+   "asvs": "ASVS Version 4.0.3 Requirement: 6.2.5",
+   "evidence_al1": [
+    "Describe any situations in which your application uses the following cryptographic operations: Encryption or decryption Hashing MAC or HMAC",
+    "For each of these operations, briefly describe how your application performs the cryptographic operation including: Chosen cryptographic algorithms Key size and mechanism of generation IV size and mechanism of generation (if applicable) Key management (storage, rotation, and expiration)"
+   ],
+   "test_procedure_al1": [
+    "Review evidence to validate cryptographic operations."
+   ],
+   "verification": [
+    "Developer evidence demonstrates that strong cryptography shall be implemented according to industry best practices."
+   ]
+  },
+  {
+   "id": "4.1.4",
+   "title": "All cryptographic modules shall fail securely, and errors are handled in a way that does not enable Padding Oracle attacks.",
+   "section": "Communications",
+   "subsection": "Protect confidential data through strong cryptography",
+   "asvs": "ASVS Version 4.0.3 Requirement: 6.2.1",
+   "evidence_al1": [
+    "Describe how your application handles cryptographic failures for the previously identified crypto operations. Provide detailed evidence such as source code, screenshots, or other relevant sources that showcase how the application handles cryptographic failures."
+   ],
+   "test_procedure_al1": [
+    "Review the provided evidence to identify potential Padding Oracle scenarios as described in WSTG-CRYP-02."
+   ],
+   "verification": [
+    "Errors or other output resulting from cryptographic failures shall not disclose sensitive information about the operation’s state or reveal any details that could be exploited as a side channel. User-facing error messages shall be vague and consistent regardless of the failure type."
+   ]
+  },
+  {
+   "id": "5.1.1",
+   "title": "Protect against HTTP parameter pollution.",
+   "section": "Data Validation and Sanitization",
+   "subsection": "Implement validation & input sanitation",
+   "asvs": "ASVS Version 4.0.3 Requirement: 5.1.1",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "5.1.2",
+   "title": "URL redirects and forwards are limited to allowlisted URLs or a warning is displayed when redirecting to untrusted content.",
+   "section": "Data Validation and Sanitization",
+   "subsection": "Implement validation & input sanitation",
+   "asvs": "ASVS Version 4.0.3 Requirement: 5.1.5",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "5.1.3",
+   "title": "Avoid the use of eval() or other dynamic code execution features. When there is no alternative, any user input is sanitized and sandboxed before being executed.",
+   "section": "Data Validation and Sanitization",
+   "subsection": "Implement validation & input sanitation",
+   "asvs": "ASVS Version 4.0.3 Requirement: 5.2.4",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "5.1.4",
+   "title": "Protect against template injection attacks by ensuring that any user input being included is sanitized or sandboxed.",
+   "section": "Data Validation and Sanitization",
+   "subsection": "Implement validation & input sanitation",
+   "asvs": "ASVS Version 4.0.3 Requirement: 5.2.5",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "5.1.5",
+   "title": "Prevent Server-Side Request Forgery (SSRF)",
+   "section": "Data Validation and Sanitization",
+   "subsection": "Implement validation & input sanitation",
+   "asvs": "ASVS Version 4.0.3 Requirement: 5.2.6",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "5.1.6",
+   "title": "Protect against XPath or XML injection attacks",
+   "section": "Data Validation and Sanitization",
+   "subsection": "Implement validation & input sanitation",
+   "asvs": "ASVS Version 4.0.3 Requirement: 5.3.10",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "5.1.7",
+   "title": "Context-aware output escaping or sanitization protects against reflected, stored, and DOM based XSS.",
+   "section": "Data Validation and Sanitization",
+   "subsection": "Implement validation & input sanitation",
+   "asvs": "ASVS Version 4.0.3 Requirement: 5.3.3",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [],
+   "verification": [
+    "Burp Suite scan shall not identify any of the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "5.1.8",
+   "title": "Protect against database injection attacks",
+   "section": "Data Validation and Sanitization",
+   "subsection": "Implement validation & input sanitation",
+   "asvs": "ASVS Version 4.0.3 Requirement: 5.3.4",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [],
+   "verification": [
+    "Burp Suite scan shall not identify any of the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "5.1.9",
+   "title": "Protect against OS command injections",
+   "section": "Data Validation and Sanitization",
+   "subsection": "Implement validation & input sanitation",
+   "asvs": "ASVS Version 4.0.3 Requirement: 5.3.8",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify any of the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "5.1.10",
+   "title": "Protect against local file inclusion or remote file inclusion attacks",
+   "section": "Data Validation and Sanitization",
+   "subsection": "Implement validation & input sanitation",
+   "asvs": "ASVS Version 4.0.3 Requirement: 5.3.9",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify any of the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "5.2.1",
+   "title": "Protect against malicious file uploads by limiting uploads to expected file types and preventing direct execution of uploaded content.",
+   "section": "Data Validation and Sanitization",
+   "subsection": "Securely handle untrusted files",
+   "asvs": "ASVS Version 4.0.3 Requirement: 12.2.1",
+   "evidence_al1": [
+    "Identify any situations in which the application accepts user file uploads. Describe how the application securely validates file type and prevents file execution. Provide detailed evidence such as source code, screenshots, or other relevant sources."
+   ],
+   "test_procedure_al1": [
+    "Review the provided evidence to validate that application appropriately enforces file upload restrictions."
+   ],
+   "verification": [
+    "Application shall enforce appropriate file type restrictions on file uploads."
+   ]
+  },
+  {
+   "id": "6.1.1",
+   "title": "The application only uses software components without known exploitable vulnerabilities.",
+   "section": "Configuration",
+   "subsection": "Keep all components up to date",
+   "asvs": "ASVS Version 4.0.3 Requirement: 14.2.1",
+   "evidence_al1": [
+    "Provide output of a dependency scan of application and 3P libraries using OWASP dependency check or other ADA approved scanning tools."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "The application shall not use any 3P libraries at a version vulnerable to a CVE with a severity >= CVSS 7.0. The application does not invoke the vulnerable 3P library code, or The 3P library has not yet made an update available. This is acceptable only if the 3P library has a regular patch process."
+   ]
+  },
+  {
+   "id": "6.2.1",
+   "title": "Disable debug modes in production environments",
+   "section": "Configuration",
+   "subsection": "Disable debug modes in production environments",
+   "asvs": "ASVS Version 4.0.3 Requirement: 14.3.2",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "6.3.1",
+   "title": "The origin header shall not be used for authentication of access control decisions",
+   "section": "Configuration",
+   "subsection": "The origin header shall not be used for authentication of access control decisions",
+   "asvs": "ASVS Version 4.0.3 Requirement: 14.5.2",
+   "evidence_al1": [
+    "Testing results from a scan completed using the [ADA's Dynamic Application Security Testing Guidance](#dynamic-application-security-testing-dast-guidance). Scanning may be performed by the developer or by an authorized testing lab."
+   ],
+   "test_procedure_al1": [
+    "Execute authenticated Burp Suite scan on the target application using the ADA scan configuration."
+   ],
+   "verification": [
+    "Burp Suite scan shall not identify the following vulnerabilities:"
+   ]
+  },
+  {
+   "id": "6.4.1",
+   "title": "The application shall not be susceptible to subdomain takeovers.",
+   "section": "Configuration",
+   "subsection": "Protect application from subdomain takeover",
+   "asvs": "ASVS Version 4.0.3 Requirement: 10.3.3",
+   "evidence_al1": [
+    "Provide evidence of DNS configuration for the target domain and subdomains, confirming that either all subdomains are explicitly defined and point to IP addresses or other domains controlled by your organization; or where the record points to a third party owned domain, confirm that the subdomain record isn't configured to point to a non-existing or non-active resource/external service/endpoint."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "Appropriate controls to limit subdomain takeovers shall be implemented."
+   ]
+  },
+  {
+   "id": "6.5.1",
+   "title": "The application shall not log credentials or payment details. Session tokens shall only be stored in logs in an irreversible, hashed form.",
+   "section": "Configuration",
+   "subsection": "Do not log credentials or payment details",
+   "asvs": "ASVS Version 4.0.3 Requirement: 7.1.1",
+   "evidence_al1": [
+    "Provide a written description highlighting the protections to prevent logging of credentials or payment details.",
+    "Provide a sample from a log captured during a login process.",
+    "Provide a sample from a log captured during a payment process. (If applicable)"
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence for adherence with the requirements"
+   ],
+   "verification": [
+    "Application shall not not log credentials or payment details.",
+    "Samples from log files shall not not contain credentials or payment details."
+   ]
+  },
+  {
+   "id": "6.6.1",
+   "title": "Browser storage is securely cleared during logout",
+   "section": "Configuration",
+   "subsection": "Securely clear client storage during logout",
+   "asvs": "ASVS Version 4.0.3 Requirement: 8.2.3",
+   "evidence_al1": [
+    "Provide a written description of what (if any) confidential data or authentication material is stored in the browser after user logout."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "Confidential data and authentication material stored in browser storage shall be deleted when the user logs out."
+   ]
+  },
+  {
+   "id": "6.7.1",
+   "title": "The application shall securely store access tokens, API keys, and other server-side secrets.",
+   "section": "Configuration",
+   "subsection": "Securely store server-side secrets",
+   "asvs": "ASVS Version 4.0.3 Requirement: 6.4.1",
+   "evidence_al1": [
+    "Provide a written description along with relevant evidence (source code, screenshots, architecture diagrams, etc.) describing your approach to secrets management for any access tokens, API keys, or other server-side secrets used by the application."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence for adherence with the requirements."
+   ],
+   "verification": [
+    "An appropriate access control policy for server-side secrets shall be documented.",
+    "Secrets shall be stored using a cryptographically secure approach.",
+    "Access to secrets shall be logged or monitored."
+   ]
+  },
+  {
+   "id": "7.1.1",
+   "title": "Webhook communications shall be transmitted exclusively over HTTPS using TLS 1.2 or higher.",
+   "section": "Webhook Security",
+   "subsection": "Enforce transport security for webhook communications",
+   "asvs": "Standard Webhooks Specification; Snyk Webhook Security Best Practices",
+   "evidence_al1": [
+    "Provide a written statement confirming whether the application sends or receives webhooks. If the application does not use webhooks, this section is not applicable.",
+    "If the application is a webhook provider: provide evidence that webhook delivery is configured to require HTTPS endpoints only (e.g., configuration screenshots showing HTTP endpoints are rejected, or code snippets showing URL validation logic).",
+    "If the application is a webhook consumer: provide evidence that the webhook receiving endpoint enforces HTTPS (e.g., server configuration, load balancer settings, or deployment evidence showing the endpoint is only accessible via HTTPS)."
+   ],
+   "test_procedure_al1": [
+    "Review provided evidence to confirm that webhook endpoints use HTTPS exclusively.",
+    "If the developer states that webhooks are not used, accept the statement and mark as Not Applicable."
+   ],
+   "verification": [
+    "Applications that do not use webhooks are exempt from this requirement.",
+    "Webhook providers shall refuse to deliver webhooks to `http://` endpoints.",
+    "Webhook consumer endpoints shall only be accessible over HTTPS with TLS 1.2 or higher."
+   ]
+  },
+  {
+   "id": "7.1.2",
+   "title": "Webhook providers shall verify endpoint ownership before delivering events.",
+   "section": "Webhook Security",
+   "subsection": "Enforce transport security for webhook communications",
+   "asvs": "W3C WebSub Recommendation §5.3 (Hub Verifies Intent of the Subscriber); GitHub Webhook Validation",
+   "evidence_al1": [
+    "If the application is a webhook provider: provide a written description of the endpoint ownership verification mechanism used before delivering webhook events. This may include a challenge-response handshake (e.g., sending a verification token to the callback URL that must be echoed back), manual verification of endpoint ownership, or equivalent controls.",
+    "If the application is a webhook consumer only: this spec is not applicable."
+   ],
+   "test_procedure_al1": [
+    "Review the described endpoint ownership verification mechanism for adequacy."
+   ],
+   "verification": [
+    "Webhook consumer-only applications are exempt from this requirement.",
+    "Webhook providers shall verify that the subscriber controls the callback URL before delivering events, using a challenge-response mechanism or equivalent control."
+   ]
+  },
+  {
+   "id": "7.2.1",
+   "title": "Webhook payloads shall be authenticated using HMAC-SHA256 (or stronger) cryptographic signature verification.",
+   "section": "Webhook Security",
+   "subsection": "Authenticate and verify webhook payload integrity",
+   "asvs": "Standard Webhooks Specification; Stripe Webhook Signatures; GitHub Webhook Validation",
+   "evidence_al1": [
+    "If the application is a webhook provider: provide a written description of the payload signing mechanism, including the algorithm used (e.g., HMAC-SHA256), the header name used to transmit the signature, and how signing secrets are provisioned per endpoint.",
+    "If the application is a webhook consumer: provide a written description and code snippets showing how incoming webhook signatures are verified, including the algorithm used and how the raw request body is used for verification (not a parsed/re-serialized version)."
+   ],
+   "test_procedure_al1": [
+    "Review the provided signing/verification mechanism for correctness.",
+    "Confirm that HMAC-SHA256 or a stronger algorithm (e.g., HMAC-SHA512, Ed25519, RSA) is used.",
+    "Confirm that the signature is computed over the raw request body."
+   ],
+   "verification": [
+    "Webhook payloads shall be signed using HMAC-SHA256 or a stronger cryptographic algorithm.",
+    "Webhook consumers shall verify signatures against the raw request body before processing.",
+    "Requests with missing, invalid, or mismatched signatures shall be rejected."
+   ]
+  },
+  {
+   "id": "7.2.2",
+   "title": "Signature verification shall use timing-safe comparison functions.",
+   "section": "Webhook Security",
+   "subsection": "Authenticate and verify webhook payload integrity",
+   "asvs": "GitHub Webhook Validation; OWASP Cryptographic Failures",
+   "evidence_al1": [
+    "Provide code snippets showing the signature comparison implementation. The comparison must use a constant-time / timing-safe function (e.g., `hmac.compare_digest()` in Python, `crypto.timingSafeEqual()` in Node.js, `hash_equals()` in PHP, or equivalent)."
+   ],
+   "test_procedure_al1": [
+    "Review the code snippet to confirm that a timing-safe comparison function is used for signature verification.",
+    "Verify that standard string equality operators (e.g., `==`, `===`, `strcmp`) are not used for signature comparison."
+   ],
+   "verification": [
+    "Signature comparison shall use a constant-time / timing-safe function to prevent timing side-channel attacks."
+   ]
+  },
+  {
+   "id": "7.2.3",
+   "title": "Webhook payloads shall include replay protection via signed timestamps.",
+   "section": "Webhook Security",
+   "subsection": "Authenticate and verify webhook payload integrity",
+   "asvs": "Standard Webhooks Specification; Stripe Webhook Signatures",
+   "evidence_al1": [
+    "If the application is a webhook provider: describe how the timestamp is included in the signature base string and transmitted to the consumer (e.g., the timestamp is prepended to the payload before HMAC computation and sent in a header).",
+    "If the application is a webhook consumer: provide code snippets showing (a) that the timestamp is extracted from the webhook request, (b) that the timestamp is validated against a tolerance window, and (c) that the timestamp is part of the data over which the signature is verified (i.e., the timestamp is included in the HMAC input, not verified independently)."
+   ],
+   "test_procedure_al1": [
+    "Review the provided evidence to confirm that the timestamp is part of the signed payload (not a standalone header that can be modified independently).",
+    "Confirm that a reasonable tolerance window is enforced (industry standard is 5 minutes)."
+   ],
+   "verification": [
+    "The webhook timestamp shall be included in the signature base string (i.e., covered by the HMAC computation).",
+    "Webhook consumers shall reject payloads with timestamps outside a defined tolerance window (recommended: 5 minutes).",
+    "Modification of the timestamp without a corresponding valid signature shall cause rejection."
+   ]
+  },
+  {
+   "id": "7.3.1",
+   "title": "Webhook providers shall implement SSRF mitigations for user-supplied callback URLs.",
+   "section": "Webhook Security",
+   "subsection": "Protect webhook integrations against abuse",
+   "asvs": "OWASP Server-Side Request Forgery Prevention Cheat Sheet",
+   "evidence_al1": [
+    "If the application is a webhook provider that accepts user-supplied callback URLs: provide a written description of the SSRF mitigations in place, including how private/internal IP ranges are blocked (e.g., `127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.169.254`).",
+    "If the application does not accept user-supplied callback URLs (e.g., URLs are configured by administrators only, or the application is a webhook consumer only): provide a written statement and this spec is not applicable."
+   ],
+   "test_procedure_al1": [
+    "Review the described SSRF mitigations for completeness (coverage of RFC 1918 ranges, loopback, link-local, and cloud metadata addresses)."
+   ],
+   "verification": [
+    "Applications that do not accept user-supplied callback URLs are exempt from this requirement.",
+    "Webhook providers shall block delivery to private/internal IP ranges, loopback addresses, and cloud metadata endpoints.",
+    "Complements requirement 5.1.5 (general SSRF prevention)."
+   ]
+  },
+  {
+   "id": "7.3.2",
+   "title": "Webhook signing secrets shall not be hardcoded in source code or stored in version control.",
+   "section": "Webhook Security",
+   "subsection": "Protect webhook integrations against abuse",
+   "asvs": "Standard Webhooks Specification; Svix Common Webhook Signature Failure Modes",
+   "evidence_al1": [
+    "Provide a written description of how webhook signing secrets are provisioned, stored, and managed. This should confirm that secrets are stored using an appropriate secrets management approach (e.g., environment variables, secrets manager, key vault) and are not committed to source code repositories.",
+    "If applicable, confirm that each webhook consumer endpoint receives a unique signing secret (i.e., secrets are not shared across multiple consumer endpoints)."
+   ],
+   "test_procedure_al1": [
+    "Review the provided secrets management description for adherence with requirement 6.7.1.",
+    "Confirm that the described approach does not involve hardcoding secrets in application source code."
+   ],
+   "verification": [
+    "Webhook signing secrets shall be stored using a secure secrets management approach consistent with requirement 6.7.1.",
+    "Secrets shall not be hardcoded in source code or committed to version control.",
+    "Each webhook consumer endpoint should receive a unique signing secret to limit the blast radius of compromise."
+   ]
+  }
+ ]
+}

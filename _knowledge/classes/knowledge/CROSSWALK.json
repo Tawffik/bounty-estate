@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "written": "2026-12-09",
+  "what": "The join between the stack names `_knowledge/classes/knowledge/INDEX.md` cites in its `Our stack rows` cells (`hybris-occ`, `hybris-platform`, `wordpress`, `mattermost`, `meddbase`) and the target directories under `_knowledge/targets/` (`wordpress-plugins`, `mattermost`, `okx`, `aiven`, `superdrug`). Neither side named the other as data before this file. `scripts/knowledge-return.py` reads it to turn a programme's `primitive:` into the stack library that holds the row.",
+  "sources": [
+    "_knowledge/README.md, section `Which programme reads which stack` - the prose table this formalises",
+    "_knowledge/targets/README.md - the target directories and the programmes behind them",
+    "programmes/superdrug/SYSTEM-MAP.md - `Programme: A.S. Watson, Intigriti`, which is why `aswatson` reads the same target as `superdrug`",
+    "_knowledge/<stack>/PRIMITIVES.md - the library files the `library` paths below name"
+  ],
+  "axes": {
+    "stack": "a bare number, 1-42 and 71-88, in `_knowledge/<stack>/PRIMITIVES.md`",
+    "class": "a `C<n>` id in `_knowledge/classes/PRIMITIVES.md`; it resolves without this file, because the class axis has one library. The range is not repeated here: the axis states its own rows, nothing regenerates this sentence, and a typed range went stale on 2026-12-09 when C66 to C68 were added and this file still read C1-C65"
+  },
+  "stacks": {
+    "hybris-occ": {
+      "library": "_knowledge/hybris-occ/PRIMITIVES.md",
+      "targets": ["superdrug"],
+      "programmes": ["superdrug", "aswatson"]
+    },
+    "hybris-platform": {
+      "library": "_knowledge/hybris-platform/PRIMITIVES.md",
+      "targets": ["superdrug"],
+      "programmes": ["superdrug", "aswatson"]
+    },
+    "asm": {
+      "library": "_knowledge/asm/PRIMITIVES.md",
+      "targets": ["superdrug"],
+      "programmes": ["superdrug", "aswatson"]
+    },
+    "spartacus": {
+      "library": "_knowledge/spartacus/PRIMITIVES.md",
+      "targets": ["superdrug"],
+      "programmes": ["superdrug", "aswatson"]
+    },
+    "meddbase": {
+      "library": "_knowledge/clinical/meddbase/PRIMITIVES.md",
+      "targets": ["superdrug"],
+      "programmes": ["superdrug", "aswatson"]
+    },
+    "zava": {
+      "library": "_knowledge/clinical/zava/PRIMITIVES.md",
+      "targets": ["superdrug"],
+      "programmes": ["superdrug", "aswatson"]
+    },
+    "healthera": {
+      "library": "_knowledge/clinical/healthera/PRIMITIVES.md",
+      "targets": ["superdrug"],
+      "programmes": ["superdrug", "aswatson"]
+    },
+    "healthhero": {
+      "library": "_knowledge/clinical/healthhero/PRIMITIVES.md",
+      "targets": ["superdrug"],
+      "programmes": ["superdrug", "aswatson"]
+    },
+    "wordpress": {
+      "library": "_knowledge/wordpress/PRIMITIVES.md",
+      "targets": ["wordpress-plugins"],
+      "programmes": ["wordpress-plugins"]
+    },
+    "mattermost": {
+      "library": "_knowledge/mattermost/PRIMITIVES.md",
+      "targets": ["mattermost"],
+      "programmes": ["mattermost"]
+    }
+  },
+  "targets": {
+    "superdrug": {
+      "stacks": ["hybris-occ", "hybris-platform", "asm", "spartacus", "meddbase", "zava", "healthera", "healthhero"],
+      "programmes": ["superdrug", "aswatson"],
+      "one_to_one": false,
+      "many_note": "Eight stacks read this one target: the commerce estate (hybris-occ, hybris-platform, asm, spartacus) and the clinical vendors behind it (meddbase, zava, healthera, healthhero). So a stack name does not identify a target, and a primitive number does not identify a stack: the number is looked up in the programme's stack libraries, and a number that appears in none of them is refused rather than assigned to one."
+    },
+    "wordpress-plugins": {
+      "stacks": ["wordpress"],
+      "programmes": ["wordpress-plugins"],
+      "one_to_one": true
+    },
+    "mattermost": {
+      "stacks": ["mattermost"],
+      "programmes": ["mattermost"],
+      "one_to_one": true
+    },
+    "okx": {
+      "stacks": [],
+      "programmes": ["okx"],
+      "one_to_one": false,
+      "why": "No stack row is recorded for this target. `_knowledge/README.md`'s programme table does not name it and no `_knowledge/<stack>/PRIMITIVES.md` covers it, so a stack-axis number cited on an okx attempt resolves to nothing. That is a refusal and a finding, not a pair to invent."
+    },
+    "aiven": {
+      "stacks": [],
+      "programmes": ["aiven"],
+      "one_to_one": false,
+      "why": "The Aiven programme has no `SYSTEM-MAP.md` and no stack library of its own (`programmes/aiven/attempts/2026-12-07-valkey-migration-host.md` records the missing map as debt). Its one attempt cites the class axis (`C61`), which resolves without this crosswalk. A stack-axis number cited here would resolve to nothing."
+    }
+  },
+  "programmes": {
+    "aswatson": {
+      "target": "superdrug",
+      "stacks": ["hybris-occ", "hybris-platform", "asm", "spartacus", "meddbase", "zava", "healthera", "healthhero"],
+      "note": "The same engagement as `programmes/superdrug` (`programmes/superdrug/SYSTEM-MAP.md`: `Programme: A.S. Watson, Intigriti`). It holds lanes and evidence and no attempts, so nothing resolves through it today; the entry is here so an attempt written there resolves to the target it belongs to instead of to nothing."
+    },
+    "hubstaff": {
+      "target": null,
+      "stacks": [],
+      "note": "No `_knowledge/targets/hubstaff/` and no stack library. Its one attempt cites `C21` on the class axis, which resolves without a target. A stack-axis number cited here would be refused."
+    },
+    "shopify": {
+      "target": null,
+      "stacks": [],
+      "note": "No `_knowledge/targets/shopify/` and no stack library. Its one attempt cites `primitive: none - ...`, which is refused as not a row."
+    }
+  }
+}

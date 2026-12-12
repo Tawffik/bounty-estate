@@ -1,0 +1,57 @@
+{
+ "video_duration": 12.32,
+ "offset": -1.678,
+ "band": {
+  "y": 896,
+  "h": 184,
+  "pad_x": 64,
+  "max_width": 1792
+ },
+ "segments": [
+  {
+   "index": 1,
+   "step_index": 0,
+   "caption": "The browser loads an HTTPS target through the proxy. Chrome accepts mitmproxy's certificate and nothing else.",
+   "lines": [
+    "The browser loads an HTTPS target through the proxy. Chrome accepts",
+    "mitmproxy's certificate and nothing else."
+   ],
+   "font_size": 44,
+   "text_width_px": 1772.0,
+   "text_file": "/downloads/video-harness/out/https/caps/cap_01.txt",
+   "t_start": 0.0,
+   "t_end": 3.969,
+   "duration": 3.969
+  },
+  {
+   "index": 2,
+   "step_index": 1,
+   "caption": "Check status over TLS. The capture pane shows the decrypted 200 for /api/status, which plain TLS would hide.",
+   "lines": [
+    "Check status over TLS. The capture pane shows the decrypted 200 for",
+    "/api/status, which plain TLS would hide."
+   ],
+   "font_size": 44,
+   "text_width_px": 1745.7,
+   "text_file": "/downloads/video-harness/out/https/caps/cap_02.txt",
+   "t_start": 3.969,
+   "t_end": 6.692,
+   "duration": 2.723
+  },
+  {
+   "index": 3,
+   "step_index": 2,
+   "caption": "Save the note over TLS. The POST body is in the log, so the evidence is the request itself, not a picture of it.",
+   "lines": [
+    "Save the note over TLS. The POST body is in the log, so the evidence is",
+    "the request itself, not a picture of it."
+   ],
+   "font_size": 44,
+   "text_width_px": 1771.1,
+   "text_file": "/downloads/video-harness/out/https/caps/cap_03.txt",
+   "t_start": 6.692,
+   "t_end": 12.32,
+   "duration": 5.628
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "video": "/downloads/video-harness/out/https/https.mp4",
+ "captions": "/downloads/video-harness/out/https/captions.json",
+ "passed": true,
+ "checks_total": 53,
+ "checks_failed": 0,
+ "failures": [],
+ "segments": 3,
+ "frames_dir": "/downloads/video-harness/out/https/verify/frames",
+ "results": [
+  {
+   "check": "codec",
+   "ok": true,
+   "detail": "codec=h264"
+  },
+  {
+   "check": "pix_fmt",
+   "ok": true,
+   "detail": "pix_fmt=yuv420p"
+  },
+  {
+   "check": "resolution",
+   "ok": true,
+   "detail": "1920x1080 (need >=1920x1080)"
+  },
+  {
+   "check": "duration",
+   "ok": true,
+   "detail": "12.32s vs expected 12.32s"
+  },
+  {
+   "check": "decodes_clean",
+   "ok": true,
+   "detail": "full decode without errors"
+  },
+  {
+   "check": "cap1.start@0.25s.present",
+   "ok": true,
+   "detail": "ink=38754px in bottom 220px"
+  },
+  {
+   "check": "cap1.start@0.25s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap1.start@0.25s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.63:1"
+  },
+  {
+   "check": "cap1.start@0.25s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.90 | ocr=\"The browser loads an HTTPS target through the proxy. Chrome accepts\\nmitmproxy's certificate and nothing else.\\nsegment 1 of 3 t=00:00.2\""
+  },
+  {
+   "check": "cap1.start@0.25s.clock",
+   "ok": true,
+   "detail": "timestamp 00:00.2 vs frame at 0.25s (drift 0.0s)"
+  },
+  {
+   "check": "cap1.mid@1.98s.present",
+   "ok": true,
+   "detail": "ink=38746px in bottom 220px"
+  },
+  {
+   "check": "cap1.mid@1.98s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap1.mid@1.98s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.6:1"
+  },
+  {
+   "check": "cap1.mid@1.98s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.90 | ocr=\"The browser loads an HTTPS target through the proxy. Chrome accepts\\nmitmproxy's certificate and nothing else.\\nsegment 1 of 3 t=00:02.0\""
+  },
+  {
+   "check": "cap1.mid@1.98s.clock",
+   "ok": true,
+   "detail": "timestamp 00:02.0 vs frame at 1.98s (drift 0.0s)"
+  },
+  {
+   "check": "cap1.end@3.72s.present",
+   "ok": true,
+   "detail": "ink=38708px in bottom 220px"
+  },
+  {
+   "check": "cap1.end@3.72s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap1.end@3.72s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.65:1"
+  },
+  {
+   "check": "cap1.end@3.72s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.90 | ocr=\"The browser loads an HTTPS target through the proxy. Chrome accepts\\nmitmproxy's certificate and nothing else.\\nsegment 1 of 3 t=00:03.7\""
+  },
+  {
+   "check": "cap1.end@3.72s.clock",
+   "ok": true,
+   "detail": "timestamp 00:03.7 vs frame at 3.72s (drift 0.0s)"
+  },
+  {
+   "check": "cap2.start@4.22s.present",
+   "ok": true,
+   "detail": "ink=37294px in bottom 220px"
+  },
+  {
+   "check": "cap2.start@4.22s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap2.start@4.22s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.59:1"
+  },
+  {
+   "check": "cap2.start@4.22s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.89 | ocr='Check status over TLS. The capture pane shows the decrypted 200 for\\n/api/status, which plain TLS would hide.\\nsegment 2 of 3 t=00:04.2'"
+  },
+  {
+   "check": "cap2.start@4.22s.clock",
+   "ok": true,
+   "detail": "timestamp 00:04.2 vs frame at 4.22s (drift 0.0s)"
+  },
+  {
+   "check": "cap2.mid@5.33s.present",
+   "ok": true,
+   "detail": "ink=37286px in bottom 220px"
+  },
+  {
+   "check": "cap2.mid@5.33s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap2.mid@5.33s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.59:1"
+  },
+  {
+   "check": "cap2.mid@5.33s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.89 | ocr='Check status over TLS. The capture pane shows the decrypted 200 for\\n/api/status, which plain TLS would hide.\\nsegment 2 of 3 t=00:05.3'"
+  },
+  {
+   "check": "cap2.mid@5.33s.clock",
+   "ok": true,
+   "detail": "timestamp 00:05.3 vs frame at 5.33s (drift 0.0s)"
+  },
+  {
+   "check": "cap2.end@6.44s.present",
+   "ok": true,
+   "detail": "ink=37311px in bottom 220px"
+  },
+  {
+   "check": "cap2.end@6.44s.inside",
+   "ok": true,
+   "detail": "bbox x43-1877 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap2.end@6.44s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.59:1"
+  },
+  {
+   "check": "cap2.end@6.44s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.89 | ocr='Check status over TLS. The capture pane shows the decrypted 200 for\\n/api/status, which plain TLS would hide.\\nsegment 2 of 3 t=00:06.4'"
+  },
+  {
+   "check": "cap2.end@6.44s.clock",
+   "ok": true,
+   "detail": "timestamp 00:06.4 vs frame at 6.44s (drift 0.0s)"
+  },
+  {
+   "check": "cap3.start@6.94s.present",
+   "ok": true,
+   "detail": "ink=35395px in bottom 220px"
+  },
+  {
+   "check": "cap3.start@6.94s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap3.start@6.94s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.57:1"
+  },
+  {
+   "check": "cap3.start@6.94s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.90 | ocr='Save the note over TLS. The POST body is in the log, so the evidence is\\nthe request itself, not a picture of It.\\nsegment 3 of 3 t=00:06.9'"
+  },
+  {
+   "check": "cap3.start@6.94s.clock",
+   "ok": true,
+   "detail": "timestamp 00:06.9 vs frame at 6.94s (drift 0.0s)"
+  },
+  {
+   "check": "cap3.mid@9.51s.present",
+   "ok": true,
+   "detail": "ink=35355px in bottom 220px"
+  },
+  {
+   "check": "cap3.mid@9.51s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap3.mid@9.51s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.62:1"
+  },
+  {
+   "check": "cap3.mid@9.51s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.90 | ocr='Save the note over TLS. The POST body is in the log, so the evidence is\\nthe request itself, not a picture of It.\\nsegment 3 of 3 t=00:09.5'"
+  },
+  {
+   "check": "cap3.mid@9.51s.clock",
+   "ok": true,
+   "detail": "timestamp 00:09.5 vs frame at 9.51s (drift 0.0s)"
+  },
+  {
+   "check": "cap3.end@12.07s.present",
+   "ok": true,
+   "detail": "ink=35325px in bottom 220px"
+  },
+  {
+   "check": "cap3.end@12.07s.inside",
+   "ok": true,
+   "detail": "bbox x43-1876 y912-1044 in 1920x1080"
+  },
+  {
+   "check": "cap3.end@12.07s.legible",
+   "ok": true,
+   "detail": "glyph_h=43px contrast=16.62:1"
+  },
+  {
+   "check": "cap3.end@12.07s.text",
+   "ok": true,
+   "detail": "word_coverage=1.00 ratio=0.90 | ocr='Save the note over TLS. The POST body is in the log, so the evidence is\\nthe request itself, not a picture of It.\\nsegment 3 of 3 t=00:12.0'"
+  },
+  {
+   "check": "cap3.end@12.07s.clock",
+   "ok": true,
+   "detail": "timestamp 00:12.0 vs frame at 12.07s (drift 0.1s)"
+  },
+  {
+   "check": "pane_main",
+   "ok": true,
+   "detail": "main pane stddev=19.8"
+  },
+  {
+   "check": "pane_secondary",
+   "ok": true,
+   "detail": "secondary pane stddev=15.6"
+  },
+  {
+   "check": "motion",
+   "ok": true,
+   "detail": "frame difference over the clip=5.16"
+  }
+ ]
+}

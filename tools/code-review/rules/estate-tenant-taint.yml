@@ -1,0 +1,45 @@
+# estate.tenant-id-from-body - structural enclosure rule.
+#
+# History: this file held a semgrep TAINT rule (estate.tenant-id-from-body-taint) written as a
+# "rewrite" of estate.tenant-id-from-body. Measured 2026-12-10 against the paired seed it was
+# built for, it caught the planted tenant at fixtures/go/vuln.go:20 AND fired on the clean
+# control fixtures/go/clean.go:21, where session.IsMemberOf(req.OrgID) guards the lookup.
+# The cause is structural, not a missing pattern: its source was `$V.$FIELD`, so every
+# occurrence of req.OrgID is a fresh source, and a sanitizer on one occurrence cannot clear the
+# next one. Semgrep taint mode has no path sensitivity, so no sanitizer list can express
+# "guarded by an enclosing check". The taint version was retired for that reason.
+#
+# What this rule does instead: it reports a tenant/org identifier read from the request reaching
+# a lookup, and suppresses the report when a membership check encloses the lookup. That is a
+# syntactic enclosure test, not dataflow. Its known gaps are listed under LIMITS.
+rules:
+  - id: estate.tenant-id-from-body
+    languages: [go]
+    severity: ERROR
+    message: >-
+      A tenant identifier taken straight from the request reaches a lookup with no membership
+      check enclosing it. A tenant finding has to be certain before it goes into a report, so
+      this rule reports only where no session.IsMemberOf / GetTeamMember guard encloses the call.
+    metadata:
+      cwe: "CWE-639"
+      finding: make-com/cross-org-refusal
+      control: must be zero hits on fixtures/go/clean.go
+      proof: 2026-12-10 - fixtures/go/vuln.go:20 reported, fixtures/go/clean.go silent,
+        guard-bypass control (/tmp/rv/bypass.go, sink outside the guarded block) reported
+      limits: >-
+        not path-sensitive. A guard written as an early return (if !IsMemberOf { return }) is not
+        modelled; a guard in a different form (middleware, helper wrapper) is not modelled; a
+        lookup whose argument is not a field of the request struct is not modelled.
+    patterns:
+      - pattern: $REPO.$M($REQ.$FIELD)
+      - metavariable-regex:
+          metavariable: $FIELD
+          regex: (?i)^(org|tenant|account|workspace|team)_?id$
+      - pattern-not-inside: |
+          if session.IsMemberOf(...) {
+            ...
+          }
+      - pattern-not-inside: |
+          if $APP.GetTeamMember(...) {
+            ...
+          }

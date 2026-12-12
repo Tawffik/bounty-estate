@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "slug": "doctolib",
+  "type": "W2",
+  "type_source": "programmes/doctolib/scope.md",
+  "type_reason": "| Web application, asset value Medium | www.doctolib.(fr, de, it) | Low EUR 0, Medium EUR 0, High EUR 4,000, Critical EUR 20,000 | (programmes/doctolib/scope.md, read 2026-12-09), and the programme page's own account language: the appointment / patient messaging are linked to the online account of the caregiver but not yet to the one of the relative (page, read 2026-12-10)",
+  "type_note": "METHOD-LAYER section 1 question 2 answers yes: a real user logs in to a product with roles and objects that belong to somebody, on both sides (patient and practitioner), so the type is W2 and the decider is P4 at 55 percent. The wildcard question answers wildcard: the page carries its own row for *.doctolib.(fr|de|it|com|net) at asset value Low beside named hosts at Medium. The money is a Critical on a Medium-value asset at EUR 20,000, and the programme grades by the data typology reached, not by CVSS alone: Type 4 is appointments data and access to it is Critical (page, 2026-12-10). Low and Medium CVSS pay EUR 0 at every asset value.",
+  "decided_on": "2026-12-10",
+  "surfaces": [
+    "appointment objects: booking, list, detail, cancel and reschedule, booked against the programme's named fake doctor",
+    "patient messaging threads and the documents attached to a thread or an appointment",
+    "the medical data synchronization flow: offline and relative appointments and messages being linked to an account",
+    "practitioner-side objects reachable from a free Pro account verified without a right-to-practice document",
+    "the Siilo messenger: organisations, teams and messages, a free feature the page keeps in scope",
+    "sibling representations of one object: JSON, export, .ics or PDF, and the mobile app endpoints"
+  ],
+  "surfaces_note": "Every surface here is one the page's own scope rows or hint block puts in front of a lane: www and pro at Medium value, *.siilo.com at Medium value with its free identity-verified features explicitly in scope, and the sync flow described in the page's HINTS block as the process that links an object to an account. The sibling-representation row is the method's second door on W2, not a new surface.",
+  "focus": [
+    "appointment",
+    "patient messaging",
+    "synchronization",
+    "relative",
+    "siilo",
+    "document"
+  ],
+  "focus_source": "the Doctolib programme page, https://yeswehack.com/programs/doctolib-public-bug-bounty-program, read 2026-12-10",
+  "focus_note": "The target's own vocabulary, taken from the page read on the date named: appointment and patient messaging are its words for the objects, synchronization and relative are its words for the flow that binds an object to an account, siilo is the in-scope Medium-value product, and document is what the messaging and appointment objects carry. programmes/doctolib/scope.md was read 2026-12-09 and does not yet carry the HINTS block, so the page is the source for four of these six words."
+}

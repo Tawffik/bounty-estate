@@ -1,0 +1,57 @@
+{
+ "video_duration": 12.48,
+ "offset": -1.69,
+ "band": {
+  "y": 896,
+  "h": 184,
+  "pad_x": 64,
+  "max_width": 1792
+ },
+ "segments": [
+  {
+   "index": 1,
+   "step_index": 0,
+   "caption": "This run loads the saved session state before the first step. No login: the browser is already signed in.",
+   "lines": [
+    "This run loads the saved session state before the first step. No login:",
+    "the browser is already signed in."
+   ],
+   "font_size": 44,
+   "text_width_px": 1723.5,
+   "text_file": "/downloads/video-harness/out/resume/caps/cap_01.txt",
+   "t_start": 0.0,
+   "t_end": 3.859,
+   "duration": 3.859
+  },
+  {
+   "index": 2,
+   "step_index": 1,
+   "caption": "The protected page opened on the first navigation, because the cookie came from the saved state.",
+   "lines": [
+    "The protected page opened on the first navigation, because the cookie",
+    "came from the saved state."
+   ],
+   "font_size": 44,
+   "text_width_px": 1766.9,
+   "text_file": "/downloads/video-harness/out/resume/caps/cap_02.txt",
+   "t_start": 3.859,
+   "t_end": 6.484,
+   "duration": 2.625
+  },
+  {
+   "index": 3,
+   "step_index": 2,
+   "caption": "The authenticated call answers with the user. The log holds the cookie-bearing request and its response.",
+   "lines": [
+    "The authenticated call answers with the user. The log holds the",
+    "cookie-bearing request and its response."
+   ],
+   "font_size": 44,
+   "text_width_px": 1579.0,
+   "text_file": "/downloads/video-harness/out/resume/caps/cap_03.txt",
+   "t_start": 6.484,
+   "t_end": 12.48,
+   "duration": 5.996
+  }
+ ]
+}

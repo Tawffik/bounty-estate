@@ -1,0 +1,386 @@
+{
+  "schema": 2,
+  "slug": "gitlab",
+  "name": "GitLab",
+  "type": "source-first, one tenant",
+  "type_question": 1,
+  "type_source": "programmes/SHORTLIST.md line 55 and line 93, 2026-12-09",
+  "type_reason": "SHORTLIST scores it 7 (1/2/2/2): pays 1 (subscriptions and compute credits only), tenant 2 (GitLab.com holds more than one customer's data on one instance), integrations 2 (OAuth apps and CI/CD), band 2 (Critical $20,000-$35,000). The shape differs from the Swisscom profile's: the hypothesis lives in the open-core source at a pinned commit, and the second data set comes from the source's own permission model rather than from a second account.",
+  "type_note": "SHORTLIST carries no W1/W2 vocabulary; it scores four axes 0-2 and its row is quoted above rather than relabelled. The same row carries a Block: 'closed by his rule (this file, 2026-12-09)'. The lane's GitLab records predate that line (assets.md 2026-12-03 and 2026-12-04, READINESS.md 2026-12-05) and the instruction to profile GitLab came after it. Reopening is his decision; it is recorded in gates and conflicts and not resolved here.",
+  "decided_on": "2026-12-10",
+  "programme": {
+    "page": "https://hackerone.com/gitlab",
+    "portal": "HackerOne; registration and a Signal score are required to submit",
+    "rules": "the programme's own policy page, read in a browser on 2026-12-05; the repo's scope.md was read on 2026-12-01",
+    "payout": "cash bounty since Feb 2016, by HackerOne",
+    "operator": "GitLab Inc.; the open core is in scope as source"
+  },
+  "scope_line": "19 in-scope assets on the repo's scope.md (read 2026-12-01), and 44 rows on the live page (2026-12-05), 19 in scope and 25 out of scope.",
+  "lists": [
+    {
+      "name": "in-scope",
+      "url": "https://hackerone.com/gitlab",
+      "date": "2026-12-05",
+      "count": 19
+    },
+    {
+      "name": "out-of-scope",
+      "url": "https://hackerone.com/gitlab",
+      "date": "2026-12-05",
+      "count": 25
+    }
+  ],
+  "assets": [
+    {
+      "entity": "GitLab Inc.",
+      "kind": "web and API on gitlab.com, plus the open core as source",
+      "count": 19,
+      "source": "programmes/gitlab/scope.md, read 2026-12-01; the live page on 2026-12-05 lists 44 rows with 25 out of scope (READINESS.md live-page note)"
+    }
+  ],
+  "numbers": {
+    "Payout bands": "Low $100-$750; Medium $1,000-$2,500; High $5,000-$15,000; Critical $20,000-$35,000",
+    "90-day averages": "$602 / $1,385 / $10,589 / $29,685 (live page, 2026-12-05; the repo's scope.md carries $615 / $1,264 / $11,020 / $29,460 for the same bands)",
+    "Paid to date": "$7,873,959 total, $682,582 in the last 90 days, 5,091 reports received in 90 days (live page, 2026-12-05)",
+    "Speed": "first response 1 hour; time to bounty 2 months 1 week; time to resolution 2 months 2 weeks (live page, 2026-12-05)",
+    "Entry bar": "Signal 1.0+ over the past year; below that, reports go in as trials"
+  },
+  "boundary": "A read-only clone of the open core at pinned commits, a local GitLab instance this lane installs itself, and the two test accounts that already exist on gitlab.com. No other user's data, no probing of other tenants, and no request on gitlab.com until a local reproduction exists and he has said yes.",
+  "control": "One file, two paths. A user with no access to the owning project reads one Maven package file through the normal group endpoint, which filters by the caller's access (finder_helper.rb:36-60), and through the virtual registry's local upstream, which the source read says does not. If the first refuses and the second serves, the missing check is the finding; if both refuse, the file is not reachable and the hypothesis closes. Without the first read, a 200 on the second proves nothing.",
+  "nodes": [
+    {
+      "id": "N1",
+      "what": "the production instance, reached with two test accounts created for this programme",
+      "shape": "SaaS, multi-tenant: every group and project on one instance",
+      "addresses": "gitlab.com",
+      "measured": "one reproduction on 2026-12-03 against a group with the Maven virtual registry (beta, Ultimate); no other user's data was read (assets.md, 'Live surface touched')"
+    },
+    {
+      "id": "N2",
+      "what": "the authorization layer of the open core: app/policies, Ability.allowed?, GraphQL authorize, API authorize!",
+      "shape": "Ruby monolith, source in scope, read-only clone",
+      "addresses": "gitlab-org/gitlab master aa0af5db",
+      "measured": "read 2026-12-03: 9 GraphQL mutations with no authorize in the class body (all clean), the Maven virtual registry serve path, the Duo Workflows MCP config service (LEADS.md L1 and L2)"
+    },
+    {
+      "id": "N3",
+      "what": "the FOSS half, where EE-only checks are absent by construction",
+      "shape": "source",
+      "addresses": "gitlab-foss master b0fb38bb",
+      "measured": "read 2026-12-03; EE lookups not scoped to current_user"
+    },
+    {
+      "id": "N4",
+      "what": "the agent and its Kubernetes internal API",
+      "shape": "source",
+      "addresses": "gitlab-agent 16bf61ed0",
+      "measured": "read 2026-12-04: API::Internal::Kubernetes namespaces, cluster_agent_token_from_authorization_token"
+    },
+    {
+      "id": "N5",
+      "what": "the month's new-feature surface",
+      "shape": "release diff, 4 parts",
+      "addresses": "GitLab 19.5.5 to 19.5.6",
+      "measured": "read 2026-12-04; this is where the disclosed list says new IDORs appear (ML models 2528293 in 2024, status checks 1372216 in 2022)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "N1",
+      "to": "N2",
+      "what": "a request reaches a resolver, API endpoint or service, and the only thing between it and the object is Ability.allowed? or authorize",
+      "measured": "absent on the Maven local-upstream serve path: ee/app/services/virtual_registries/upstreams/local/check_service.rb:12-15 maps the upstream to a finder class and never passes current_user"
+    },
+    {
+      "id": "E2",
+      "from": "E1",
+      "to": "N2",
+      "what": "the finder decides which projects' package files exist for this request",
+      "measured": "app/finders/packages/maven/groups_and_projects_package_files_finder.rb:13 takes path, project_ids and group_ids only; :56-58 Project.by_any_overlap_with_traversal_ids with no visibility and no access filter"
+    },
+    {
+      "id": "E3",
+      "from": "E2",
+      "to": "N1",
+      "what": "the permission is checked once when the upstream is attached, and every later read is served from it",
+      "measured": "local/upstreams/base_service.rb:52-68 checks read_package or read_package_within_public_registries at attach; no recheck at serve"
+    },
+    {
+      "id": "E4",
+      "from": "N1",
+      "to": "N2",
+      "what": "a state change (blocked, deactivated, removed, expired) removes access only if the token or session path re-reads the user's state",
+      "measured": "not measured here; the disclosed list carries four paid reports on this edge (497047 $1,500; 1285226 $950; 1192460 $1,370; 310185)"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "An attacker who owns a Premium top-level group with the Maven virtual registry can attach a public group as a local upstream and download Maven packages out of that group's private projects, because the serve path never checks the requester's access to the owning project.",
+      "edge": "E1, E2, E3",
+      "cheapest": "one Premium group, one local upstream, one GET of a package file path",
+      "kill": "if the same GET as a non-member returns 404 through the virtual registry, or if any finder in the chain filters by current_user, H1 closes",
+      "outcomes": [
+        "non-member 200 on the virtual registry while the normal endpoint 404s - a finding, with both responses in the attempt file",
+        "both 404 - H1 closes as a measured negative",
+        "the instance will not serve the Maven registry - unmeasured, the licence gate is named"
+      ]
+    },
+    {
+      "id": "H2",
+      "statement": "Any AI Catalog item version's tool ids are readable by id through the Duo Workflows MCP config service, including another organisation's private agent, because the version lookup has no read_ai_catalog_item check while its sibling lookup does.",
+      "edge": "E1",
+      "cheapest": "one POST to the direct_access endpoint with an integer ai_catalog_item_version_id",
+      "kill": "if read_ai_catalog_item is enforced upstream of mcp_config_service.rb:146, or a foreign id returns 404, H2 closes",
+      "outcomes": [
+        "a foreign id returns its tool names - a Low finding",
+        "404 - H2 closes",
+        "the mcp_client flag is off on the instance - unmeasured, the flag is recorded"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "A blocked or deactivated user keeps Git or API access through a CI/CD or OAuth token minted before the state change.",
+      "edge": "E4",
+      "cheapest": "one token minted before the block, used after it",
+      "kill": "if every token resolution path re-reads the user's state, the class has no surface on this target and H3 closes",
+      "outcomes": [
+        "the token still authenticates after the block - the class is open, and the four disclosed precedents are the duplicate risk",
+        "401 after the block - H3 closes",
+        "state is only checked at sign-in - the class narrows to session lifetime, not tokens"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "The control: the normal Maven group endpoint refuses a non-member",
+      "lane": "local-repro",
+      "out": "programmes/gitlab/attempts/2026-12-10-gitlab-control.md",
+      "draws": "E2, H1",
+      "class": "IDOR and admin panels",
+      "model": "N2, E2",
+      "where": "a local GitLab instance with Premium and the Maven registry",
+      "ground": "app/finders/concerns/packages/finder_helper.rb:36-60 projects_visible_to_reporters, which is the check the virtual path does not use",
+      "kill": "if a user with no access to the project gets a 200 on the normal Maven group endpoint, the package file is not access-controlled at all and H1 is not the missing check",
+      "outcomes": [
+        "404 for the non-member - the normal path is a control and step 2 can mean something",
+        "200 for the non-member - the file is public, H1 closes and any finding is a different one",
+        "the instance will not serve the Maven registry - unmeasured, and the licence gate is named"
+      ],
+      "note": "no request leaves the local instance",
+      "ground_kind": "static reading"
+    },
+    {
+      "n": 2,
+      "title": "The same file through the virtual registry's local upstream",
+      "lane": "local-repro",
+      "out": "programmes/gitlab/attempts/2026-12-10-gitlab-local-upstream.md",
+      "draws": "E1, E3, H1",
+      "class": "IDOR and admin panels",
+      "model": "N2, E1, E3",
+      "where": "the same local instance and the same two users",
+      "ground": "check_service.rb:12-15 and :73-78; finder :56-58; handle_file_request_service.rb:201-207",
+      "kill": "if the non-member gets a 404 through the virtual registry too, the check exists somewhere in the chain and H1 closes",
+      "outcomes": [
+        "200 with the file body while step 1 returned 404 - the missing check is the finding, and both responses go in the attempt file",
+        "404 - H1 closes as a measured negative",
+        "a 500 or a feature error - unmeasured, the error body goes in the attempt file"
+      ],
+      "ground_kind": "static reading"
+    },
+    {
+      "n": 3,
+      "title": "The attach-time check, and what it lets through",
+      "lane": "local-repro",
+      "out": "programmes/gitlab/attempts/2026-12-10-gitlab-attach-gate.md",
+      "draws": "E3, H1",
+      "class": "IDOR and admin panels",
+      "model": "N2, E3",
+      "where": "the local instance, three users: the attacker, a member of the owning group, and an outsider",
+      "ground": "local/upstreams/base_service.rb:52-68 and app/policies/packages/policies/group_policy.rb:15-22",
+      "kill": "if read_package_within_public_registries refuses a public group whose project is private, the attach gate is stricter than the source read says and H1 narrows to access revoked after attach",
+      "outcomes": [
+        "a public group attaches with a private project under it - the pre-condition is measured",
+        "the attach refuses - H1 narrows to the revoked-access case, which is a separate finding",
+        "no such group exists on the instance - build one, and say so in the attempt file"
+      ],
+      "ground_kind": "static reading"
+    },
+    {
+      "n": 4,
+      "title": "The duplicate read, before any report is written",
+      "lane": "dupe-check",
+      "out": "programmes/gitlab/attempts/2026-12-10-gitlab-dupe.md",
+      "draws": "H1, H2, H3",
+      "class": "IDOR and admin panels",
+      "model": "N5",
+      "where": "the disclosed-report index, the public security release posts and the public vulnerability-labelled issues",
+      "ground": "notes/gitlab-authz-reading.md: 258 disclosed reports in the third-party index, fetched 2026-12-01; the programme discloses 90 days after fix",
+      "kill": "a disclosed or fixed report on the virtual registry serve path with the same root cause closes H1 as a duplicate and stops the lane before a report is written",
+      "outcomes": [
+        "no match in the index or the release posts - the lane continues",
+        "a match - H1 closes as a duplicate, with the report id in the attempt file",
+        "the index cannot be searched for this shape - the report waits and the gap is named"
+      ],
+      "ground_kind": "record"
+    },
+    {
+      "n": 5,
+      "title": "H2: the catalog item version read by id",
+      "lane": "local-repro",
+      "out": "programmes/gitlab/attempts/2026-12-10-gitlab-catalog-version.md",
+      "draws": "E1, H2",
+      "class": "IDOR and admin panels",
+      "model": "N2, E1",
+      "where": "a local instance with the mcp_client flag on",
+      "ground": "ee/app/services/ai/duo_workflows/mcp_config_service.rb:146-150 against the sibling check at :356-362; ee/lib/api/ai/duo_workflows/workflows.rb:951",
+      "kill": "if the request path enforces read_ai_catalog_item before mcp_config_service:146, or a foreign id returns 404, H2 closes",
+      "outcomes": [
+        "another organisation's private agent's tool ids come back - a Low finding",
+        "404 - H2 closes",
+        "the flags are off on the instance - unmeasured, the flag names are recorded"
+      ],
+      "note": "never on gitlab.com: the lane's own note forbids it",
+      "ground_kind": "static reading"
+    },
+    {
+      "n": 6,
+      "title": "H3: the token that outlives the state change",
+      "lane": "source-read",
+      "out": "programmes/gitlab/attempts/2026-12-10-gitlab-token-lifecycle.md",
+      "draws": "E4, H3",
+      "class": "Account token lifecycle",
+      "model": "N2, E4",
+      "where": "the source at aa0af5db, then the local instance",
+      "ground": "the four paid disclosed reports on this edge: 497047, 1285226, 1192460, 310185",
+      "kill": "if every token resolution path re-reads the user's state, the class has no surface on this target and H3 closes",
+      "outcomes": [
+        "a token minted before a block still authenticates after it - the class is open, and the disclosed precedents are the duplicate risk",
+        "401 after the block - H3 closes",
+        "state is only checked at sign-in - the class narrows to session lifetime"
+      ],
+      "ground_kind": "published case"
+    },
+    {
+      "n": 7,
+      "title": "Production confirmation, last and gated",
+      "lane": "live-confirm",
+      "out": "programmes/gitlab/attempts/2026-12-10-gitlab-production.md",
+      "draws": "N1, gates",
+      "class": "IDOR and admin panels",
+      "model": "N1",
+      "where": "gitlab.com, with the test account, and only the shape that reproduced locally",
+      "ground": "assets.md records one reproduction on 2026-12-03; the programme requires a reproduction artefact from an instance we control",
+      "kill": "without the local reproduction from steps 1 to 3 and his word, no request goes to gitlab.com",
+      "outcomes": [
+        "his word and a local reproduction - one confirmation request, recorded",
+        "no word - the step stays a hypothesis and is not run",
+        "the Signal bar is not met - the report goes in as a trial and the step records it"
+      ],
+      "ground_kind": "record"
+    }
+  ],
+  "chains": [
+    {
+      "id": "CH-1",
+      "what": "attach a public group as a local upstream, then read a private project's package file through it",
+      "links": "two links: the attach that passes the public-group check, and the serve that never asks about the owning project",
+      "status": "hypothesis",
+      "missing": "one GET that returns a private project's file to a non-member",
+      "steps": "1, 2, 3"
+    },
+    {
+      "id": "CH-2",
+      "what": "a state change that does not revoke a token, then a write with the surviving token",
+      "links": "a token minted before the block, and a request after it",
+      "status": "hypothesis",
+      "missing": "a token that survives the state change",
+      "steps": "6, 7"
+    }
+  ],
+  "class_fit": [
+    {
+      "class": "IDOR and admin panels",
+      "surface": "Yes - N2: the serve path and the finders that stand in for the policy check",
+      "scope": "Yes - source is in scope, and the object is a package file in a private project",
+      "pay": "743953 Critical $20,000 (import exposes private objects, 2022); 1148364 High $5,580 (token for a targeted user, 2025)",
+      "verdict": "Run. Steps 1, 2, 3, 4"
+    },
+    {
+      "class": "Account token lifecycle",
+      "surface": "Yes - N2: token resolution, and the disclosed list carries four paid reports on this edge",
+      "scope": "Yes",
+      "pay": "497047 $1,500; 1285226 $950; 1192460 $1,370",
+      "verdict": "Run after H1. Step 6"
+    },
+    {
+      "class": "Business logic",
+      "surface": "Partly - N2: import, copy and move features carry objects across permission boundaries",
+      "scope": "Yes",
+      "pay": "689314 $12,000; 1086781 $1,370",
+      "verdict": "Run. Step 4 only, the duplicate read"
+    },
+    {
+      "class": "Unauthenticated reads on routes the front end hides",
+      "surface": "No - gitlab.com is not a name-per-tenant estate; the anonymous edge is the sign-in page",
+      "scope": "not applicable",
+      "pay": "not in the register",
+      "verdict": "no surface: gitlab.com is not a name-per-tenant estate, and the anonymous edge is the sign-in page"
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "`programmes/gitlab/scope.md` says 19 assets. The live page read on 2026-12-05 lists 44 rows: 19 in scope and 25 out of scope. The repo's count is right about the in-scope half and silent about the exclusions, which is why `EXCLUSIONS.md` sits beside it.",
+      "sides": "scope.md (2026-12-01) vs READINESS.md live-page note (2026-12-05)"
+    },
+    {
+      "what": "`READINESS.md` closes with 'Live GitLab.com is not touched', and `assets.md` records two accounts on gitlab.com and one reproduction on 2026-12-03. Two files in one folder disagree about whether production was touched. assets.md is the one that dates the request and scopes it to a group of our own; step 7 keeps production closed until the local reproduction exists.",
+      "sides": "READINESS.md section on the GDK plan vs assets.md 'Live surface touched'"
+    },
+    {
+      "what": "`programmes/SHORTLIST.md` line 55 carries a Block on this programme: 'closed by his rule (this file, 2026-12-09)'. The lane's records predate it and the instruction to profile GitLab came after it. Nothing in this plan resolves which governs; reopening is his decision.",
+      "sides": "SHORTLIST.md line 55 vs the assignment to profile GitLab on 2026-12-10"
+    }
+  ],
+  "gates": [
+    {
+      "name": "entry bar",
+      "state": "Signal 1.0+ over the past year is required to submit; below that a report goes in as a trial",
+      "source": "READINESS.md section 1, live page 2026-12-05"
+    },
+    {
+      "name": "reproduction artefact",
+      "state": "every report needs a reproduction artefact from an instance we control; a report without one closes N/A, and a bug reproducible only in GDK is out of scope",
+      "source": "READINESS.md live-page note; notes/gitlab-authz-reading.md, policy page fetched 2026-12-01"
+    },
+    {
+      "name": "Premium, flag and setting for H1",
+      "state": "needs a Premium licence, the maven_virtual_registry flag on the group, and VirtualRegistries::Setting enabled; a free trial may need a card or KYC, which is his decision",
+      "source": "notes/source-read/LEADS.md L2, 'Open items'"
+    },
+    {
+      "name": "test accounts",
+      "state": "gitlab.com work uses the accounts behind the @wearehackerone.com alias; no other user's data is read",
+      "source": "assets.md; programmes/gitlab/scope.md"
+    },
+    {
+      "name": "no production testing before a local reproduction",
+      "state": "L1 is not to be tested on gitlab.com at all; H1 reaches production only after the local instance reproduces it and he has said yes",
+      "source": "notes/source-read/LEADS.md L1; notes/gitlab-authz-reading.md"
+    }
+  ],
+  "rules_quoted": [
+    {
+      "quote": "local-only bugs (only reproducible in GDK) are out of scope",
+      "source": "notes/gitlab-authz-reading.md, from the programme's policy page, fetched 2026-12-01"
+    },
+    {
+      "quote": "project ID enumeration, existence checks, info visible to legitimate members, branch/feature-flag/version names",
+      "source": "same, the programme's out-of-scope list"
+    }
+  ],
+  "shares": "- **One instance, three steps.** Steps 1 to 3 run on one local instance in one session; if it will not host the Maven virtual registry, they close together.\n- **One licence decision.** Steps 1 to 4 and the H1 half of step 7 wait on the same Premium licence answer from him.\n- **One duplicate read.** Steps 4 and 6 both end in the same disclosed index and the same security release posts.",
+  "not_claimed": "- It does not claim the Maven virtual registry is enabled on gitlab.com: that is unmeasured, and LEADS.md says so.\n- It does not claim a public group with a private project holding Maven packages exists on gitlab.com: no live probing was done or allowed.\n- It does not claim H1 is a finding: it is source-proven and not live-tested.\n- It does not claim the disclosed index is complete: it is a third-party list of 258 reports, fetched 2026-12-01."
+}

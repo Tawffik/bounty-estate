@@ -1,0 +1,461 @@
+{
+  "schema": 2,
+  "slug": "temu",
+  "name": "Temu",
+  "type": "multi-tenant, three account types, nothing measured",
+  "type_question": 1,
+  "type_source": "programmes/SHORTLIST.md line 56 and line 94, 2026-12-09",
+  "type_reason": "SHORTLIST scores it 7 (2/2/1/2): pays 2 (orders and refunds, seller settlements, ad billing), tenant 2 (buyers, sellers and advertisers in one system), integrations 1 (a partner portal, but no OAuth asset), band 2 (Critical $12,000-$25,000, Medium 90-day average $2,327). The three account types are the reason it scores where it does, and none of the three exists in this estate yet.",
+  "type_note": "This profile carries no measurement of any of the six assets. That is its honest state and the plan says so in every step that rests on one. The two things that have been observed are bounded and are named as such: an unsigned auth request answers 403 error 40003, and /api/passport/utk/utk_token/query answers 200 unauthenticated with a device token that carries no session (recon/AUTH_SURFACE.md, 2026-11-23). Everything else in that file is a hypothesis recovered from JavaScript.",
+  "decided_on": "2026-12-10",
+  "programme": {
+    "page": "https://hackerone.com/temu",
+    "portal": "HackerOne; the scope table is drawn client-side and had to be read in a browser",
+    "rules": "policy last updated 2025-01-22 and rewards summary 2024-08-03, scope last updated 2026-09-28, both read 2026-12-09",
+    "payout": "cash bounty, CVSS 3.0 severity with the final amount set by Temu after impact review",
+    "operator": "Temu"
+  },
+  "scope_line": "Six assets, every one in scope, bounty eligible and maximum severity Critical (the programme's own counter reads 'Assets In Scope 6').",
+  "lists": [
+    {
+      "name": "in-scope",
+      "url": "https://hackerone.com/temu/policy_scopes",
+      "date": "2026-12-09",
+      "count": 6
+    }
+  ],
+  "assets": [
+    {
+      "entity": "Temu",
+      "kind": "domains and mobile apps",
+      "count": 6,
+      "source": "programmes/temu/scope.md, the browser read of the scope page on 2026-12-09"
+    }
+  ],
+  "numbers": {
+    "Payout bands": "Critical $12,000-$25,000; High $5,000-$10,000; Medium $1,000-$4,500 with a 90-day average of $2,327; Low $500-$800 (the policy page, read 2026-12-09)",
+    "Paid to date": "$82,760 in total, average range $800-$1,361, top range $5,000-$7,895 (the programme's stats block, 2026-12-09)",
+    "Resolved reports per asset": "www.temu.com 22 (59%), seller.temu.com 8 (22%), com.einnovation.temu 5 (14%), 1641486558 1 (3%), partner.temu.com 0, ads.temu.com 0 (the scope page, 2026-12-09)"
+  },
+  "boundary": "Nothing. No account exists, no lane has run against the programme, and no request has been made to any of the six assets. The plan below is the sequence that would produce the first measurement, not a record of one.",
+  "control": "One object, two buyers, one minute. The caller's own identifier as the control in the position the route takes, the second buyer's identifier in exactly the same position, and the re-read from the caller's own list route. Without a second identity the control does not exist, so the first two steps create the two identities before any object route is touched.",
+  "nodes": [
+    {
+      "id": "N1",
+      "what": "the buyer storefront",
+      "shape": "web, one domain, mobile apps alongside",
+      "addresses": "www.temu.com",
+      "measured": "nothing; 22 of 37 resolved reports on this programme name this asset (scope page, 2026-12-09)"
+    },
+    {
+      "id": "N2",
+      "what": "the seller portal, where the settlement money sits",
+      "shape": "web, seller accounts",
+      "addresses": "seller.temu.com",
+      "measured": "nothing; whether a self-signed-up seller needs a business licence is unresolved, and that answer decides whether this asset is reachable at all (STATE.md section 4)"
+    },
+    {
+      "id": "N3",
+      "what": "the partner portal, the newest row in the scope table",
+      "shape": "web, partner accounts",
+      "addresses": "partner.temu.com",
+      "measured": "nothing; the scope page shows 0 resolved reports and a last update of 2026-09-28"
+    },
+    {
+      "id": "N4",
+      "what": "the ad console",
+      "shape": "web, advertiser accounts",
+      "addresses": "ads.temu.com",
+      "measured": "nothing; 0 resolved reports on the scope page"
+    },
+    {
+      "id": "N5",
+      "what": "the mobile apps",
+      "shape": "Android package and an iOS numeric app id",
+      "addresses": "com.einnovation.temu (Play Store), 1641486558 (App Store)",
+      "measured": "nothing; 5 and 1 resolved reports respectively (scope page, 2026-12-09)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "N1",
+      "to": "N5",
+      "what": "every authenticated request carries a signature the client computes",
+      "measured": "an unsigned auth request answers 403 error 40003, on the login, verify_risk_login and switch/mall endpoints (recon/AUTH_SURFACE.md bounded checks, 2026-11-23)"
+    },
+    {
+      "id": "E2",
+      "from": "N1",
+      "to": "N1",
+      "what": "the session is an AccessToken plus an anti-content header, and the device token is separate from it",
+      "measured": "/api/passport/utk/utk_token/query answers 200 unauthenticated and returns a device token with no session attached (same file, same date)"
+    },
+    {
+      "id": "E3",
+      "from": "N1",
+      "to": "N3",
+      "what": "a switch ticket may carry a session from one account to another",
+      "measured": "nothing: /api/bg/pawpaw/auth/switch/mall, /auth/generate/switch/ticket and /auth/history_account/query were recovered from JavaScript, not tested"
+    },
+    {
+      "id": "E4",
+      "from": "N2",
+      "to": "N4",
+      "what": "seller settlement and ad billing objects, reachable from two different consoles",
+      "measured": "nothing"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "An authenticated buyer can read another buyer's account object by identifier on the account info route.",
+      "edge": "E1, E2",
+      "cheapest": "two buyer sessions and one GET of /api/bg/pepino/account/info/get with the other's identifier",
+      "kill": "if the route takes no caller-supplied identifier at all, the object arm cannot exist on it and the row closes before a second identity is spent",
+      "outcomes": [
+        "the other buyer's object comes back - a finding with both bodies",
+        "refused with the app's own wording - closed as a negative with its control",
+        "the route cannot be captured with a signed request - unmeasured, and the signature work is named as the blocker"
+      ]
+    },
+    {
+      "id": "H2",
+      "statement": "The switch-ticket flow carries a session between accounts without re-authentication.",
+      "edge": "E3",
+      "cheapest": "one ticket generated for our own second account, presented by the first",
+      "kill": "if the ticket is bound to the account that generated it, the flow has no cross-account surface and the row closes",
+      "outcomes": [
+        "the ticket lands the first session in the second account - account takeover, and the programme pays High to Critical for it",
+        "the ticket is refused as not bound - closed",
+        "the endpoint cannot be reached with a signed request - unmeasured"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "A seller object (settlement, order or payout) is readable across sellers.",
+      "edge": "E4",
+      "cheapest": "one seller account and one order object belonging to another",
+      "kill": "a self-signed-up seller needs a business licence, in which case seller.temu.com is out of reach for this estate and the hypothesis closes as unavailable",
+      "outcomes": [
+        "the other seller's object comes back - a finding on the asset where the money is",
+        "refused - closed with its control",
+        "no seller account can be created without a licence - unavailable, recorded as unavailable"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "The buyer account, created by him with the programme alias and held in the vault",
+      "lane": "owner",
+      "out": "programmes/temu/attempts/2026-12-10-buyer-account.md",
+      "draws": "gates, H1",
+      "class": "IDOR and admin panels",
+      "model": "N1",
+      "where": "www.temu.com registration, with the @wearehackerone.com alias",
+      "ground": "STATE.md section 6 item 1: nothing authenticated can be tested without it",
+      "kill": "no account means no authenticated request, and every step after this one is unmeasured until it exists",
+      "outcomes": [
+        "the account exists and is in the vault - steps 2 to 4 unblock",
+        "registration needs a phone number the estate does not hold - the row records the exact requirement as the blocker",
+        "registration is refused for the alias - unmeasured, and the programme's own rule is re-read before anything else"
+      ],
+      "note": "his decision, not a lane's: it is an account on a third-party service",
+      "ground_kind": "record"
+    },
+    {
+      "n": 2,
+      "title": "Capture the app's own account call, and replace the JS hypotheses with a measured line",
+      "lane": "live",
+      "out": "programmes/temu/attempts/2026-12-10-auth-call.md",
+      "draws": "E1, E2, H1",
+      "class": "IDOR and admin panels",
+      "model": "N1",
+      "where": "one browser lease, the signed request read off the page's own traffic",
+      "ground": "recon/AUTH_SURFACE.md: 80 endpoints recovered from JavaScript on 2026-11-23, none verified; the two bounded observations are the 403 error 40003 and the device token",
+      "kill": "if the account call cannot be replayed outside the page, no scripted arm is possible and the plan narrows to what the browser can do by hand",
+      "outcomes": [
+        "the call replays with its anti-content header - the measured surface replaces the hypothesis file",
+        "the call only works inside the page - the browser is the only transport, and every later step says so",
+        "the call answers 403 error 40003 - the signature is not reproduced, unmeasured with the exact refusal recorded"
+      ],
+      "ground_kind": "static reading"
+    },
+    {
+      "n": 3,
+      "title": "The second buyer identity",
+      "lane": "owner",
+      "out": "programmes/temu/attempts/2026-12-10-second-identity.md",
+      "draws": "H1",
+      "class": "IDOR and admin panels",
+      "model": "N1",
+      "where": "the same registration surface",
+      "ground": "the skill's caller arm needs two identities in the same system; without one the object arm has no control",
+      "kill": "one identity cannot demonstrate an object-level boundary, so the object arm stays unrun rather than reported as a negative",
+      "outcomes": [
+        "a second buyer exists - the object arm is runnable",
+        "only one account can be created - the arm is unavailable and every row says unavailable",
+        "the second account needs a second phone - the requirement is recorded as the blocker"
+      ],
+      "ground_kind": "record"
+    },
+    {
+      "n": 4,
+      "title": "The object arm on the account info read",
+      "lane": "live",
+      "out": "programmes/temu/attempts/2026-12-10-object-arm.md",
+      "draws": "E1, E2, H1",
+      "class": "IDOR and admin panels",
+      "model": "N1",
+      "where": "one session, three requests inside a minute",
+      "ground": "playbooks/idor-object-level.md Part 2: own identifier as control, the second identity's identifier in the same position, then the re-read from the caller's own list",
+      "kill": "a refusal that arrives before the object is resolved means no object was looked up, and the row closes without a finding",
+      "outcomes": [
+        "the second buyer's object comes back - a finding, both bodies recorded",
+        "refused after resolution in the app's own wording - a negative with its control",
+        "refused before resolution - the route is not object-keyed and the row closes"
+      ],
+      "ground_kind": "record"
+    },
+    {
+      "n": 5,
+      "title": "The seller licence question, before the seller portal",
+      "lane": "owner",
+      "out": "programmes/temu/attempts/2026-12-10-seller-licence.md",
+      "draws": "N2, H3",
+      "class": "IDOR and admin panels",
+      "model": "N2",
+      "where": "seller.temu.com onboarding, read-only",
+      "ground": "STATE.md section 4: if a self-signed-up seller needs a business licence, seller.temu.com is out, and that is where the settlement money is",
+      "kill": "a licence requirement closes the seller surface for this estate, and no step may assume it is reachable",
+      "outcomes": [
+        "onboarding needs no licence - the seller surface is in reach and step 6 is planned",
+        "a licence is required - the asset is unavailable and the row says so in those words",
+        "the requirement cannot be read without starting an application - unmeasured, and the application is not started without his word"
+      ],
+      "ground_kind": "record"
+    },
+    {
+      "n": 6,
+      "title": "The partner portal, the newest asset with no resolved reports",
+      "lane": "live",
+      "out": "programmes/temu/attempts/2026-12-10-partner-portal.md",
+      "draws": "N3, E3",
+      "class": "IDOR and admin panels",
+      "model": "N3",
+      "where": "partner.temu.com, unauthenticated and then with one account",
+      "ground": "the scope page shows 0 resolved reports and a last update of 2026-09-28, so nothing here has been tested by anyone who filed",
+      "kill": "an unauthenticated read that returns nothing and a login wall means the asset has no reachable surface without a partner account, and the row closes as unavailable",
+      "outcomes": [
+        "a route answers without a credential - a real surface and the first measurement on this asset",
+        "everything answers a login wall - the asset needs a partner account and the row says which",
+        "the host does not resolve or the edge refuses - unmeasured at the edge, recorded as such"
+      ],
+      "ground_kind": "record"
+    },
+    {
+      "n": 7,
+      "title": "The duplicate read before any report",
+      "lane": "dupe-check",
+      "out": "programmes/temu/attempts/2026-12-10-dupe.md",
+      "draws": "H1, H2, H3",
+      "class": "IDOR and admin panels",
+      "model": "N1",
+      "where": "the programme's resolved reports, its disclosures and the public write-ups for these six assets",
+      "ground": "STATE.md section 2: the sheets name findings of their own and none has had a duplicate check",
+      "kill": "a resolved report with the same root cause closes the row as a duplicate before a report is written",
+      "outcomes": [
+        "no match - the row continues",
+        "a match - closed as a duplicate with the id recorded",
+        "the programme's resolved reports cannot be read for this shape - the report waits and the gap is named"
+      ],
+      "ground_kind": "record"
+    }
+  ],
+  "chains": [
+    {
+      "id": "CH-1",
+      "what": "two buyers, one object route, one 200 carrying the other's data",
+      "links": "two identities, one signed request, one identifier swap",
+      "status": "hypothesis",
+      "missing": "both identities and the signed request",
+      "steps": "1, 2, 3, 4"
+    },
+    {
+      "id": "CH-2",
+      "what": "a switch ticket that lands one session in another account",
+      "links": "the ticket endpoint, then the second session",
+      "status": "hypothesis",
+      "missing": "a measured ticket flow, which is a JavaScript recovery today",
+      "steps": "2, 3"
+    }
+  ],
+  "paying_boundary": {
+    "unit": "The seller tenant - a merchant's own store on `seller.temu.com`, the in-scope asset whose objects belong to somebody else",
+    "far_side_reachable": "No. A second tenant is an onboarded merchant account; the settlement money sits behind that onboarding, so the pair a cross-tenant test needs cannot be built by a researcher",
+    "second_costs": "A seller account through onboarding, and the programme's own record leaves open whether a self-signed-up seller needs a business licence",
+    "source": "programmes/temu/STATE.md section 4, programmes/temu/PIPELINE.md (the seller portal named as the entry point), and the gate lane's 2026-12-10 reading of the programme page"
+  },
+  "class_fit": [
+    {
+      "class": "IDOR and admin panels",
+      "surface": "unmeasured - the account info route and the seller objects are named in recovered JavaScript, not tested",
+      "scope": "Yes - all six assets are Critical and eligible",
+      "pay": "Critical $12,000-$25,000; Medium 90-day average $2,327",
+      "verdict": "unreachable - the programme pays across the seller tenant and the far side of it is an onboarded merchant account, so the pair a crossing needs cannot be built by a researcher",
+      "boundary": "crosses: the seller tenant",
+      "source": "programmes/temu/STATE.md section 4; the gate lane's 2026-12-10 reading",
+      "verdict_note": "replaces the plan lane's `Run. Steps 1 to 4` of 2026-12-10, which was written before the paying boundary was known: the class crosses the seller tenant and no second tenant can be built, so the run is unmeasurable rather than negative. Steps 1 to 4 stay in PLAN.md as the shape of the work for the day a second tenant exists"
+    },
+    {
+      "class": "Account takeover",
+      "surface": "unmeasured - the login, risk and switch flows were recovered from JavaScript on 2026-11-23 and none is verified",
+      "scope": "Yes",
+      "pay": "High $5,000-$10,000 to Critical $12,000-$25,000",
+      "verdict": "unmeasured: step 2 decides whether any of these flows can be exercised at all",
+      "boundary": "none"
+    },
+    {
+      "class": "Business logic",
+      "surface": "unmeasured - seller settlement and ad billing are in scope and no console has been reached",
+      "scope": "Yes",
+      "pay": "Critical $12,000-$25,000",
+      "verdict": "unreachable - the same boundary as authorisation: the value that moves sits behind the seller onboarding, so the second side of the transfer cannot be built",
+      "boundary": "crosses: the seller tenant",
+      "verdict_note": "replaces the plan lane's `Run after step 5, which decides whether the seller side is reachable` of 2026-12-10. Step 5 is the check that would reopen it: if the seller side turns out to be reachable without onboarding, this verdict is wrong and the plan's steps are already the work"
+    },
+    {
+      "class": "Vertical role escalation",
+      "surface": "unmeasured - buyer, seller and partner are separate account types and no boundary between them has been tested",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Injection: SQL, command, template, expression",
+      "surface": "Not established - no parameter has been read",
+      "scope": "Yes",
+      "boundary": "none",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Server-side request forgery and URL fetch",
+      "surface": "Not established - no URL parameter has been read",
+      "scope": "Yes",
+      "boundary": "none",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Path, matcher and normalisation confusion",
+      "surface": "Partly - the storefront routes on `www.temu.com`",
+      "scope": "Yes",
+      "boundary": "none",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Cache key, cache poisoning, stale object reuse",
+      "surface": "Not established - no cacheable response carrying a reflected value has been read",
+      "scope": "Yes",
+      "boundary": "none",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "File write, upload and archive extraction",
+      "surface": "Partly - the record holds an upload signature lead from the 2026-12-06 recon pass",
+      "scope": "Yes",
+      "boundary": "none",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Cross-site scripting and escaping guarantees",
+      "surface": "Yes - the storefront renders merchant-supplied content",
+      "scope": "No",
+      "boundary": "none",
+      "verdict": "excluded - reflected XSS and DOM XSS are both listed out of scope on the programme page",
+      "why": "both are named in the programme's own out-of-scope list",
+      "source": "programmes/temu/READINESS.md section 3"
+    },
+    {
+      "class": "Race conditions and TOCTOU",
+      "surface": "Not established - no state-changing call has been read",
+      "scope": "Yes",
+      "boundary": "none",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Unauthenticated data, configuration and endpoint disclosure",
+      "surface": "Not established - nothing has been read anonymously beyond the scope page",
+      "scope": "Yes",
+      "boundary": "none",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Supply chain, build pipeline and dependency trust",
+      "surface": "Not established",
+      "scope": "Yes",
+      "boundary": "none",
+      "verdict": "unmeasured"
+    },
+    {
+      "class": "Cryptography, secrets and credential handling",
+      "surface": "Not established",
+      "scope": "Yes",
+      "boundary": "none",
+      "verdict": "unmeasured"
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "STATE.md used to say 'tier: recon-only' and that the scope and rules had not been read. Both were false when written: scope.md carries six assets, the bands and the rules, read 2026-12-09. STATE.md carries the correction itself.",
+      "sides": "programmes/temu/STATE.md before and after 2026-12-10"
+    },
+    {
+      "what": "recon/AUTH_SURFACE.md presents an 80-endpoint map and a set of attack hypotheses recovered from JavaScript on 2026-11-23 as though they were surface. Two bounded checks sit beside them. The map is a reading of the client, not a measurement of the server, and this plan treats every row in it as unmeasured.",
+      "sides": "programmes/temu/recon/AUTH_SURFACE.md vs its own 'Bounded checks done (no creds)' section"
+    },
+    {
+      "what": "STATE.md section 2 says the sheets name findings of their own, and that none has been opened as a candidate, gated or duplicate-checked. Those are two different states of the same words, and nothing in the folder resolves which.",
+      "sides": "programmes/temu/STATE.md section 2 against _shared/recon-board/WEB2_VULN_MATRIX.md and CONFIRMED_BUGS_POC.md"
+    }
+  ],
+  "gates": [
+    {
+      "name": "the programme alias",
+      "state": "accounts are created with the @wearehackerone.com alias, as the programme expects",
+      "source": "programmes/temu/STATE.md section 6 item 1"
+    },
+    {
+      "name": "the signature",
+      "state": "authenticated calls carry anti-content and _bee headers; an unsigned request answers 403 error 40003, so a browser lease may be the only transport",
+      "source": "recon/AUTH_SURFACE.md, 2026-11-23"
+    },
+    {
+      "name": "no automated signup or credential attack",
+      "state": "the auth surface needs OTP plus CAPTCHA plus bot management; automated signup or credential attack against a live third party is out of bounds",
+      "source": "same"
+    },
+    {
+      "name": "the seller licence",
+      "state": "if a self-signed-up seller needs a business licence, seller.temu.com is out, and that is where the settlement money is",
+      "source": "programmes/temu/STATE.md section 4"
+    },
+    {
+      "name": "the scope authority",
+      "state": "BugBountyCI/scope/authoritative_scope.yaml covers some of these hosts and carries its own provenance caveat: its labels were copied from legacy files, not re-verified",
+      "source": "programmes/temu/STATE.md section 4"
+    }
+  ],
+  "rules_quoted": [
+    {
+      "quote": "assets in scope: 6; every one in scope, bounty eligible, maximum severity Critical",
+      "source": "the scope page, read 2026-12-09"
+    },
+    {
+      "quote": "do not attempt automated signup or credential attack on a live third party",
+      "source": "recon/AUTH_SURFACE.md, the lane's own bound, 2026-11-23"
+    }
+  ],
+  "shares": "- **One account, then everything.** Steps 2 to 4 and 6 are all unmeasured until step 1 exists; they close together if it does not.\n- **One licence answer.** Steps 5 and 6 wait on the same question, and it is his to answer.\n- **One signature.** Steps 2 and 4 need the same measured request; if the anti-content header cannot be reproduced, both narrow to hand-driven browser work.",
+  "not_claimed": "- It does not claim any of the six assets has been tested: none has, and the plan's steps are the first measurements rather than a record.\n- It does not claim the 80-endpoint map is surface: it is a reading of the client, and every row of it is unmeasured here.\n- It does not claim a seller account is reachable: the licence question is open and it decides the asset where the money is.\n- It does not claim the recon sheets' findings are findings: none has been opened as a candidate, gated or duplicate-checked."
+}

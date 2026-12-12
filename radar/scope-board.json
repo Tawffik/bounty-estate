@@ -1,0 +1,4601 @@
+{
+ "board": "programmes the scope dumps hold, ordered for a first testable surface",
+ "counts": {
+  "access_held": 0,
+  "access_missing": 190,
+  "joined_to_estate": 7,
+  "pays": 107,
+  "programme_status_public": 50,
+  "programme_status_unknown": 0,
+  "rows": 190,
+  "sources_blocked": 2,
+  "sources_live": 2
+ },
+ "generated_by": "radar/scope_board.py",
+ "queue": [
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Source Code",
+   "handle": null,
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "?",
+    "value": 230000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 100
+   },
+   "name": "Swiss Post - E-Voting",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:1c13b7e86f893f26ad61a048a84df60da0f69bfad8055d5eac2db5419b5f76e3",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Crown Jewel Heist",
+   "handle": null,
+   "in_scope_count": 12,
+   "max_bounty": {
+    "currency": "?",
+    "value": 50000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 0
+   },
+   "name": "Kiteworks Public Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:b1255131c06a72d0e6053f2d0e9a5d749efc98997936e5d0409df1e478c57070",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": "doctolib",
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.doctolib.(fr|de|it)",
+   "handle": null,
+   "in_scope_count": 9,
+   "max_bounty": {
+    "currency": "?",
+    "value": 50000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 0
+   },
+   "name": "Doctolib",
+   "out_of_scope_count": 26,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:e3d74363d95d379eb11aae1f464dd0db86743204e4b308a2004d059cbbf23500",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "<your-own-1password-account>.1password.com",
+   "handle": "1passwordbugbountyprogram",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 30000
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 50
+   },
+   "name": "1Password Bug Bounty Program",
+   "out_of_scope_count": 4,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:6b5092017d0b8cb1a6fe4779f4b2041dfceb32899c537ca3d220204a19708f08",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/onepassword/1passwordbugbountyprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Firmware: Mali Command Stream Frontend (CSF) Firmware",
+   "handle": "arm",
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 20000
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 500
+   },
+   "name": "Arm",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:2d4e3e8021b1909a201d395cc0dfeec047a2a28c3e92c4285481a5304d55278b",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/arm/arm/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "api.digital.delen.be ",
+   "handle": "privatebankdelen",
+   "in_scope_count": 19,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 15000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 100
+   },
+   "name": "Delen Private Bank",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:9822827611d69984ac90c678c1c14db60ec6206dc847880b096e770ffe5c1444",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/delenprivatebank/privatebankdelen/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "payment.backend-capital.com",
+   "handle": "capitalcom",
+   "in_scope_count": 12,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 15000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Capital.com",
+   "out_of_scope_count": 7,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:02a5c1ba7545c89e9dce86d4232240d15ddc12d3dbd190ea044ebcf0104e514d",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/capitalcom/capitalcom/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Functions dealing with vehicle access and immobilizer",
+   "handle": "bmwgroup-automotive",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 15000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 100
+   },
+   "name": "BMW Group Automotive",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:4fb79a053af7c1cf08db22ac0a5edb6258d28069cc55354b965fe47ad80da4ad",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/bmw/bmwgroup-automotive/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://yeswehack.com",
+   "handle": null,
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "?",
+    "value": 15000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "YesWeHack",
+   "out_of_scope_count": 2,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:869f3aace0685142ac7596374492b1e15ce4d759244972b4c5c29e7db5154954",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": "intigriti",
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.pwn.intigriti.rocks",
+   "handle": "intigriti",
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 13337
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "intigriti",
+   "out_of_scope_count": 16,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:c04ecd12c3d906da04018607c17d2f3cacff1b7794a8004b0b269247c1bae803",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/intigriti/intigriti/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": "ovhcloud",
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "api.ovh.com",
+   "handle": null,
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "?",
+    "value": 12500
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "OVHcloud",
+   "out_of_scope_count": 3,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:ed728fc535d3ffce9e476fa8a95394c62fc881f4996d9e442f1708a320832104",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "api.dropbox.com",
+   "handle": "dropbox",
+   "in_scope_count": 26,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 10000
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 100
+   },
+   "name": "Dropbox Bug Bounty",
+   "out_of_scope_count": 13,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:aec9b70d7e9e3a0e475e311dcc1de1f54fa5f02410ea48d291096c8c0ec08537",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dropbox/dropbox/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.digitalocean.com",
+   "handle": "digitalocean",
+   "in_scope_count": 20,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 10000
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 50
+   },
+   "name": "DigitalOcean",
+   "out_of_scope_count": 40,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:13c4eb5ff9b57ffbdb3449bd7386d8a4d834709c784d5ffaedf886e8a2fb6812",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/digitalocean/digitalocean/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://www.teamviewer.com/en/products/teamviewer/",
+   "handle": null,
+   "in_scope_count": 9,
+   "max_bounty": {
+    "currency": "?",
+    "value": 10000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 100
+   },
+   "name": "TeamViewer - Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:95afd03fc0874bd12860beb5092717b9772047b0505a8ee6a28d3f9d0ab4ce91",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.watsons.com.hk",
+   "handle": "watsons",
+   "in_scope_count": 123,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 8500
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 10
+   },
+   "name": "Watsons",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:872dd98a826d6c0a8982ecd0623638aa91654b1da21bae70087fda1e47771611",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/aswatson/watsons/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": "marionnaud",
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.marionnaud.fr",
+   "handle": "marionnaud",
+   "in_scope_count": 77,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 8500
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 10
+   },
+   "name": "Marionnaud",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:ac1a3ba4000203ce075236923521b8987116ff5816dff271c64457eb92efb965",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/aswatson/marionnaud/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.kruidvat.nl",
+   "handle": "kruidvat",
+   "in_scope_count": 50,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 8500
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 10
+   },
+   "name": "Kruidvat",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:5bec336421766bc6df7f15c69d04aaffd848e0805ef6643f01fb227e9bf44804",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/aswatson/kruidvat/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": "iciparisxl",
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.iciparisxl.nl",
+   "handle": "iciparisxl",
+   "in_scope_count": 37,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 8500
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 10
+   },
+   "name": "ICI PARIS XL",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:701f127f8d96f57b35eac0176b6e66a73b860d995b9fd9ea73e4bed531311946",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/aswatson/iciparisxl/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": "superdrug",
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.superdrug.com",
+   "handle": "superdrug",
+   "in_scope_count": 28,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 8500
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 10
+   },
+   "name": "Superdrug",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:5110f253823cf828dc45894a9595ae455da48168f78b78272802825a1ae3e63a",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/aswatson/superdrug/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": "theperfumeshop",
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.theperfumeshop.com",
+   "handle": "theperfumeshop",
+   "in_scope_count": 10,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 8500
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 10
+   },
+   "name": "The Perfume Shop",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:63dcab3cc5c22dffd6377a3246f864232672ffc03f867ebc8d94cabfd3f94767",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/aswatson/theperfumeshop/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.monespacesante.fr",
+   "handle": null,
+   "in_scope_count": 43,
+   "max_bounty": {
+    "currency": "?",
+    "value": 8000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Mon Espace Sant\u00e9 (MES)",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:cdff36511de9d72472881c3fa82113d639d7c961d9f03b88a3649204fe64a454",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "login.infomaniak.com",
+   "handle": null,
+   "in_scope_count": 58,
+   "max_bounty": {
+    "currency": "?",
+    "value": 7000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 100
+   },
+   "name": "Infomaniak Bug Bounty program",
+   "out_of_scope_count": 17,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:e03237377698fc41e0d65035bd2907eb2b00d7bef70db195ef54d2f07be52b40",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": " Mobile Apps",
+   "handle": "sbbglobal",
+   "in_scope_count": 13,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 6666
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "SBB - Swiss Federal Railways",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:a6b93cc3a4fbab158fef3c39ee5967d5dbb615bfdb8b939c8dbc5f4fe13f2b6f",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/sbb/sbbglobal/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "winkels.torfs.be",
+   "handle": "torfs",
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 6500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "Torfs",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:36bf7decc3eb799be97f4bd15c2ff8cba0667a087c29bfff16e9f6eef0f5ac82",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/torfs/torfs/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "telenor.se",
+   "handle": null,
+   "in_scope_count": 20,
+   "max_bounty": {
+    "currency": "?",
+    "value": 6000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Telenor Sweden Public Bug Bounty Program",
+   "out_of_scope_count": 27,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:b37a2034bf9771194e2cc7bd7ddeee1f6bd079e25472288df223c1d5dcc366f2",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.bmw-motorrad.de",
+   "handle": "bmwgroup",
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 6000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 150
+   },
+   "name": "BMW Group",
+   "out_of_scope_count": 2,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:314bee33f545ef4c8f57b398ae678ed2700c28debab1958be597b3b6aca6e750",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/bmw/bmwgroup/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "SimScale API",
+   "handle": "simscale",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 6000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 250
+   },
+   "name": "SimScale",
+   "out_of_scope_count": 2,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:0f116ceee3168ded2a0b6207733ab4349bd9d5ecdb1ce8538bd72837df1470cd",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/simscale/simscale/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.gamma.nl/*",
+   "handle": "intergamma",
+   "in_scope_count": 33,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 5500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 50
+   },
+   "name": "Intergamma",
+   "out_of_scope_count": 15,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:d7b2c51acd938c6c1a2a999c5aba7d2f42cad2bc0aca6fd07c8da5edbaf23277",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/intergamma/intergamma/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://over.fluvius.be",
+   "handle": "fluvius",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 5500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 100
+   },
+   "name": "Fluvius",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:968952497404a9bc3b3a6b67321ed24ae5b9a15bce2db9e94af5f38e7a14f7c4",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/fluvius/fluvius/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://github.com/buildonspark/spark",
+   "handle": "lightsparkpublicbugbounty",
+   "in_scope_count": 22,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Lightspark Public Bug Bounty",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:251ed3fc52f31b511638d3a28b254e4c549d2272c9773196862fb1c112d45257",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/lightspark/lightsparkpublicbugbounty/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.app.personio-dev.com",
+   "handle": "personio",
+   "in_scope_count": 14,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 50
+   },
+   "name": "Personio",
+   "out_of_scope_count": 6,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:c7230d7d25da5c648878d501bdd5addc1efa853db822372383c53ca96eb1f4dd",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/personio/personio/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://vendors.paddle.com",
+   "handle": null,
+   "in_scope_count": 12,
+   "max_bounty": {
+    "currency": "?",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Paddle.com Public Bug Bounty Program",
+   "out_of_scope_count": 3,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:a3b302e4618224eb0690b8ffdba9fbb8b24d855c1f09092a44a76f4dc547489e",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://play.google.com/store/apps/details?id=com.paymaya",
+   "handle": null,
+   "in_scope_count": 9,
+   "max_bounty": {
+    "currency": "?",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Maya - Public Bug Bounty Program",
+   "out_of_scope_count": 3,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:386c6699660d76d217ece29a991a8def8caf571c3faa1bbd1a120ea1a8a71ee9",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://business.rivian.com/api",
+   "handle": "rivianbugbounty",
+   "in_scope_count": 9,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 100
+   },
+   "name": "Rivian Bug Bounty",
+   "out_of_scope_count": 9,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:b8d5242b7981d04b558e7db688b5cdb512602864c78d01c24dd4f6e229fb7287",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/rivian/rivianbugbounty/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "(*.post.ch:80|*.post.ch:443) AND 194.41.128.0/17",
+   "handle": null,
+   "in_scope_count": 9,
+   "max_bounty": {
+    "currency": "?",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Swiss Post",
+   "out_of_scope_count": 6,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:491e806398df5a35273d78b5f2f594711ed2e893f2adba9d2787dbc1534a5698",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://cockpit-eu-west-2.outscale.com/",
+   "handle": null,
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "?",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "3DS OUTSCALE",
+   "out_of_scope_count": 11,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:8b0f04782cb520d17da10528e21d2d531a311cafc6c2033d0838141d2895b04f",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://portal.exoscale.com/",
+   "handle": "excoscalebugbounty",
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 50
+   },
+   "name": "Exoscale Bug Bounty",
+   "out_of_scope_count": 6,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:e30c8baddb9867a5c2aff3ac46108f8a041c7244bd4387a851358a039eb9dde7",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/exoscale/excoscalebugbounty/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://[it | fr | us | sg | \u2026].louisvuitton.com",
+   "handle": null,
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "?",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Louis Vuitton Malletier - Public Bug Bounty Program",
+   "out_of_scope_count": 2,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:90524b2fc72bed3f6385ced24357089e7f12da3a0012f12d459d95106fb68e8e",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://www.onedoc.ch",
+   "handle": null,
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "?",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "OneDoc",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:159c114c9c1e3a9a324b7996439206a5494e0d0ca5f4bfcda5c89fe4ea3c2fba",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://apps.apple.com/cz/app/my%C5%A1koda/id1632202810",
+   "handle": "skodaautoprivatebugbountyprogram",
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 200
+   },
+   "name": "Skoda Auto Bug Bounty Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:131ed75a8a9648b951d90fe371d975634d0af55122283a7d5d781957e20fd0c9",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/skodaauto/skodaautoprivatebugbountyprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Core Assets In-Scope Products (for the full list please visit https://en.security.tencent.com/index.php/policy)",
+   "handle": null,
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "?",
+    "value": 5000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 8
+   },
+   "name": "Tencent Bug Bounty Program",
+   "out_of_scope_count": 6,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:ea1c8151a59f2a797251e7a3c467eb241b10f5a0ec0eb8d218c01f38c51ba30f",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://platform.nexo.com/api/1/create_recurring_payment",
+   "handle": "nexo",
+   "in_scope_count": 18,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 4800
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 125
+   },
+   "name": "Nexo",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:24240affeff1166898585d376dd57f20941e2b479e6c0ce91fd3fe6a2b86c982",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/nexo/nexo/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "188.118.8.0/25",
+   "handle": "portofantwerp",
+   "in_scope_count": 49,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 4500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 50
+   },
+   "name": "Port of Antwerp-Bruges",
+   "out_of_scope_count": 9,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:decc56bb1ac14d899ec08363df6359720edab50554d55d8ed172db9b7b832d92",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/portofantwerp/portofantwerp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Backend/Non-Game",
+   "handle": "innogames",
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 4500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 50
+   },
+   "name": "InnoGames",
+   "out_of_scope_count": 9,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:51aaa8e5dada6bae270a2551dba057ec72a746f0912794ea47992cca4e95f516",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/innogames/innogames/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://www.mediamarkt.de",
+   "handle": null,
+   "in_scope_count": 31,
+   "max_bounty": {
+    "currency": "?",
+    "value": 4000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 100
+   },
+   "name": "MediaMarktSaturn Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:075eccf6da071bb72760ee3a100f1b0369a243aeb6fad4186d3e98bbbd1e18c9",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Device: JBL Bar 500MK2",
+   "handle": null,
+   "in_scope_count": 25,
+   "max_bounty": {
+    "currency": "?",
+    "value": 4000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 100
+   },
+   "name": "Harman International Lifestyle Products & Services",
+   "out_of_scope_count": 2,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:92945c631e1edd4e676600f711e97677e489075f5f4859bd83f16c78f7605ef6",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.atg.se",
+   "handle": null,
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "?",
+    "value": 4000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 0
+   },
+   "name": "ATG Public Bug Bounty Program",
+   "out_of_scope_count": 9,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:c8d9acd54bbe80f1af957ae185779fd730e8d33aad027ba4ac3fe06c4c3765c0",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.cloudways.com",
+   "handle": "cloudways",
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 4000
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 50
+   },
+   "name": "Cloudways by DigitalOcean",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:823b3226dda2456d8553f056841fae8543f1087a7498477d154627822657cd9d",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/digitalocean/cloudways/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.allegro.cz.allegrosandbox.pl",
+   "handle": "allegrobugbounty",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 4000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 100
+   },
+   "name": "Allegro",
+   "out_of_scope_count": 5,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:6b01e8410d7eab1c08a8da6eafd6ad208b2f2e657313f273d1af72f2dda43b48",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/allegro/allegrobugbounty/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "service.fing.com",
+   "handle": "fing",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 3500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 50
+   },
+   "name": "Fing Bug Bounty Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:ac5f029744680f84c600beae9fbfe9075fc9a276513f93a612fe91d07126ebb1",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/lansweeper/fing/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://auth2.pdq.com/",
+   "handle": "pdqcomprivate",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 3500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 50
+   },
+   "name": "PDQ bug bounty program",
+   "out_of_scope_count": 5,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:953b72f243fec8b4ab0ac66e3d9a58182f7c303c79ada59402077ab5493f47d0",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/pdq/pdqcomprivate/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.vinci.com",
+   "handle": null,
+   "in_scope_count": 19,
+   "max_bounty": {
+    "currency": "?",
+    "value": 3000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "VINCI SA - Public program",
+   "out_of_scope_count": 7,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:8eb800b66e42cd4e9cb2c1480bb84b4dd37479446c9b1a2d715d85257143014f",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://app.datadome.co",
+   "handle": null,
+   "in_scope_count": 8,
+   "max_bounty": {
+    "currency": "?",
+    "value": 3000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "DataDome Bug Bounty",
+   "out_of_scope_count": 2,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:b2a6c198d4dd8a7aa18ae79f8c336b86cf3cb8045d4ae29fa8810af6be764c0a",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://play.google.com/store/apps/details?id=com.boursorama.android.clients",
+   "handle": null,
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "?",
+    "value": 3000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "BoursoBank Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:1be7e752cf3a082f3a0c73d3c6ea4461ae4c9454ba318ffc8ba0f5f7aef408d2",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://edge.blablacar.(fr|de|co.uk|in|es|mx|be|hr|hu|it|nl|pl|com.br|pt|ro|ru|com|tr|com.ua))",
+   "handle": null,
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "?",
+    "value": 3000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Bug Bounty Program - BlaBlaCar",
+   "out_of_scope_count": 3,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:c599f3cf97a69dafc13870b85a8439bec886ea1d92a6b584b0cb9b1c24c68bb0",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://play.google.com/store/apps/details?id=id.dana&hl=en",
+   "handle": null,
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "?",
+    "value": 3000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 0
+   },
+   "name": "DANA Bug Bounty Program",
+   "out_of_scope_count": 9,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:6f55a3941536a647db3cf7ccb16fcd97efedfcfc808c2cb08bcc7ed897aadc76",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.vidaxl.(at|be|bg|ch|co.uk.com|com.au|com.ua|com|cz|de|dk|ee|es|fi|fr|gr|ie|is|it|hr|hu|lt|lv|no|nl|pl|pt|ro|se|si|sk|uk|ae|ca|jp)",
+   "handle": null,
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "?",
+    "value": 3000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "vidaXL Services - Open Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:670600399099581f3dee74db5765b5baa08523e919c19d2f221cb2065d678a71",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.grwtrading.com",
+   "handle": null,
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "?",
+    "value": 3000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "GRW Trading FZE - Open Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:52a0db20b5060d019b946e5e9e665a184536bea29badd9a6494cc5c947f99fa8",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://toom.de",
+   "handle": null,
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "?",
+    "value": 3000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "toom Baumarkt GmbH - Webshop",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:069c38432a1be2a717951614aa4821c975e04e31db089c5ad3ebbd45b3ac7a3b",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "app.aikido.dev",
+   "handle": "aikido",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 3000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Aikido Security: Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:f2183ba25a89be25d19a4b35244dfda54d9ba06fc4fb2de3171a5d6b9bb1c79e",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/aikido/aikido/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "login.cm.com",
+   "handle": "cmcom",
+   "in_scope_count": 20,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2625
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 5
+   },
+   "name": "CM.com",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:0a97b22c8c6254e9d71d522ef3fcdc18401e0fc189273c21cf040d415ac12829",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/cmcom/cmcom/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://www.jbl.com",
+   "handle": null,
+   "in_scope_count": 67,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2500
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "HARMAN International - Web Applications",
+   "out_of_scope_count": 7,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:b054b3dba93d7685c055abb8d8b6f0ea7f8e157d5cea77b5c8ab989474a48df0",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "newsos.com",
+   "handle": "nmt",
+   "in_scope_count": 41,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 15
+   },
+   "name": "Axel Springer National Media & Tech",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:298015aaf883998e1071746c13e45e433b3b1b5a212e02ebcc54bb404f672c95",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/axelspringerse/nmt/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.expressvpn.com",
+   "handle": null,
+   "in_scope_count": 31,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2500
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "ExpressVPN - Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:510cb46d94fbbea59ca202ea09db221a659e6351cb2171335f87b84ff1863632",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "cas.tomorrowland.com",
+   "handle": "tomorrowland",
+   "in_scope_count": 22,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Tomorrowland",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:9444ce7c173ef3cf92e82111fb1e1e0038d8879de21f7fcd149568f0e3122597",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/tomorrowland/tomorrowland/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-09T17:34:32+02:00",
+   "first_asset": "https://app.getflywheel.com",
+   "handle": "wpenginebugbounty",
+   "in_scope_count": 18,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "WP Engine Bug Bounty",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:0eeeb9af4fde22032af9d7f1e4a148690c413fbd572813e810ff5d415be16f69",
+   "status": "open",
+   "target_count": 18,
+   "url": "https://app.intigriti.com/programs/wpengine/wpenginebugbounty/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://www.otto.de",
+   "handle": null,
+   "in_scope_count": 10,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2500
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "OTTO.DE Bug Bounty",
+   "out_of_scope_count": 17,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:6828853c99237860445b69f8cc9628072bb0b8902101374f4b92d3d56a26016e",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "be.nexuzhealth.mobile.cpv",
+   "handle": "nexuzhealth",
+   "in_scope_count": 8,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 50
+   },
+   "name": "Nexuzhealth",
+   "out_of_scope_count": 7,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:00684034d78b63fd27f5cfc6b2756733076addf91a280a862197e5beca29099c",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/nexuzhealth/nexuzhealth/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://apps.apple.com/fr/app/decathlon-shopping/id1168607403",
+   "handle": null,
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2500
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "DECATHLON",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:6e1b617588af2fced67be2dd71a380762138892ce88982b0117f5bcb6b755b89",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "hln.be/inloggen",
+   "handle": "hetlaatstenieuws",
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2200
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "Het Laatste Nieuws",
+   "out_of_scope_count": 3,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:fadfe42b4e7969b2f35a32a77ff0284928390d5bc5d94e69fc3d8541a3c7321f",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dpgm/hetlaatstenieuws/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "myaccount.parool.nl",
+   "handle": "hetparool",
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2200
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "Het Parool",
+   "out_of_scope_count": 7,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:13c595e7f0746633b8b1e5a9371bcd15ab41e5c0f61082d1e132385c55666311",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dpgm/hetparool/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "humo.be/registreren",
+   "handle": "humo",
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2200
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "Humo",
+   "out_of_scope_count": 6,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:ce3bc77801d92936f19976a90caf45a5d5bb2d67be87c3c9cb92899703227060",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dpgm/humo/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "myaccount.trouw.nl",
+   "handle": "trouw",
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2200
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "Trouw",
+   "out_of_scope_count": 7,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:ad268c3c2f9337f12f69e7184b0d8b14f19464946b0836b609ac5975aa35bc9a",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dpgm/trouw/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "myaccount.vtm.be",
+   "handle": "vtmgo",
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2200
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "VTM GO",
+   "out_of_scope_count": 7,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:ca0510d252f9d3430c4bbcaa0e3ecaee032ac232d7a4cd5c7f52f21dc6eab287",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dpgm/vtmgo/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "myaccount.ad.nl",
+   "handle": "algemeendagblad",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2200
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "Algemeen Dagblad",
+   "out_of_scope_count": 2,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:78cb757d01e75ca0d1ee3f14e20699d4ba6696c273987e10b8953fb70749abab",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dpgm/algemeendagblad/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "myaccount.demorgen.be",
+   "handle": "demorgen",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2200
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "De Morgen",
+   "out_of_scope_count": 7,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:a2d4448621130accbde87e0c82776449a5349be4663d591f401646a4aaf41318",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dpgm/demorgen/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "myaccount.volkskrant.nl",
+   "handle": "devolkskrant",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2200
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "De Volkskrant",
+   "out_of_scope_count": 2,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:537724c9e1a340bc50018e7d7458e8379e93e693b6960835f8570fb31599cd25",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dpgm/devolkskrant/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.tweakblogs.net",
+   "handle": "tweakers",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2200
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 50
+   },
+   "name": "Tweakers",
+   "out_of_scope_count": 2,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:9ddc03df6f8bc6e5ed85027da7070c2564cded7697c1f669204204af2c0d9fb1",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dpgm/tweakers/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.libelle.nl",
+   "handle": "libelle",
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2200
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "Libelle",
+   "out_of_scope_count": 6,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:7534ba4ebc5b7e11932386f554ffce1366fb823290c55cd81ae404c9bb8340c9",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dpgm/libelle/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "ywh.zcb.fr",
+   "handle": null,
+   "in_scope_count": 20,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "ZECIBLE PUBLIC BUG BOUNTY PROGRAM",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:c9cf306320980dac6ae3c2ff7e26a49b9d828a4bfdce716fdce12ec565dc48e4",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "api.swapcard.com",
+   "handle": null,
+   "in_scope_count": 12,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Swapcard",
+   "out_of_scope_count": 12,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:5021f62fc70d70320accff8eb7cbf9a4b5b7a829084946d74d9499eb9ee1cd19",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://www.dmp.fr",
+   "handle": null,
+   "in_scope_count": 10,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Dossier Medical Partag\u00e9 Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:cae069439c99007b173f8b4391a0714a4bd74389b7028ab23ff734dc1f6d1235",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://access.ripe.net",
+   "handle": "ripencc",
+   "in_scope_count": 10,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "RIPE NCC",
+   "out_of_scope_count": 13,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:2ae35d531e7e27c19a2c5aa1b5c254e34d8979821ee32ad15f052587d06b3a5d",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/ripencc/ripencc/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "API's",
+   "handle": "vrtnv",
+   "in_scope_count": 10,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 100
+   },
+   "name": "VRT",
+   "out_of_scope_count": 3,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:581e8d7895bcb8fc0e0541fc5bd0cd58297140b35783e7a98ac1691d074b2d45",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/vrtnv/vrtnv/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://www.bookbeat.com",
+   "handle": null,
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "BookBeat",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:acb3990e4eaca573d988868797f4cf8c364d918f68a3228af81944f7203219b1",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://api.moneyboxapp.com",
+   "handle": null,
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Moneybox Bug Bounty",
+   "out_of_scope_count": 2,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:d7ba8613e927f092163cbc4fe55ea8e41cc03e105be84dfb2240008373d968f3",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-09T17:53:32+02:00",
+   "first_asset": "staging.api.danalock.com",
+   "handle": "saltohomesolutions",
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 5
+   },
+   "name": "Salto Home Solutions",
+   "out_of_scope_count": 2,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:31d8927a6ff5c5fd301e0f877ea16e2035d70700c57fe102070d0261cbc989a1",
+   "status": "open",
+   "target_count": 6,
+   "url": "https://app.intigriti.com/programs/saltosystems/saltohomesolutions/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "hub.vznkul.be/* ",
+   "handle": "ehealthhub&meta-hubvznkul",
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "eHealth Hub VZN KUL",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:111af7eee4ff680f897bb13a9b4a2e613f7f93893a62769a39cd17bfd1aa3155",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/uz%20leuven/ehealthhub%26meta-hubvznkul/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://my.sogexia.com",
+   "handle": null,
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 100
+   },
+   "name": "Sogexia",
+   "out_of_scope_count": 5,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:341f9d3d7de9adf16de6d6340ef8494fe80365209f2bf5e06b4594d57839d61c",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://associatie.kuleuven.be/inschrijvingen/oli_login_50000050",
+   "handle": "onlineinschrijvingenbetalingstoepassing",
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Online enrollment for students Bug Bounty Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:0fd241554634ffd8c01471318e4b1894b738c45bb0b5e78d915935fee46949a6",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/kuleuven/onlineinschrijvingenbetalingstoepassing/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.cyber.gouv.qc.ca",
+   "handle": null,
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Programme de prime aux bogues du Gouvernement du Qu\u00e9bec",
+   "out_of_scope_count": 4,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:f71e79ca3f87627b1c1ba2393d6a40334f3b346a3228538450b25c8bcc754328",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://thueringer-foerderportal.eu",
+   "handle": null,
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "?",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Th\u00fcringer Aufbaubank Bug Bounty Program",
+   "out_of_scope_count": 2,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:7b82dff448d2cb24dd6169b7537b1aae7d88d5aee917c53f4ab960a376456b32",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://www.kuleuven.be/sapredir/huisvesting",
+   "handle": "huisvesting",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 2000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Housing Application (huisvestingsapp) Bug Bounty Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:ce9f3fbed39a313be77104cc2d10ff81b0a15edb81628d7c7d842d2720ae9a65",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/kuleuven/huisvesting/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.vfsglobal.(com|co.uk|ca)",
+   "handle": null,
+   "in_scope_count": 26,
+   "max_bounty": {
+    "currency": "?",
+    "value": 1500
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 5
+   },
+   "name": "VFS Global Bug Bounty Program",
+   "out_of_scope_count": 18,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:da82c687c88d497d3164decce173e5ae4bcc9ff4ebc51b1123b74cf1f0573c13",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.onsexprime.fr",
+   "handle": null,
+   "in_scope_count": 8,
+   "max_bounty": {
+    "currency": "?",
+    "value": 1500
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Sant\u00e9 Publique France Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:78c4bac4ea5f3992cb6ad84fb376733a36cead63c858f99a9218d16649e55a42",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "my.eurid.eu",
+   "handle": "eurid",
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 1500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 50
+   },
+   "name": "EURid",
+   "out_of_scope_count": 3,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:07b16ac9e4a11ec14858422366a8e9629731507f57f94b8afd642417631ad1cb",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/eurid/eurid/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://www.ooredoo.qa",
+   "handle": null,
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "?",
+    "value": 1500
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Ooredoo QPSC - Customer Portal Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:8f7110053a530f3788adb0e4d51497e94e2f9a69557413ba3e3c7ffcc58ff31d",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.cyberghostvpn.com",
+   "handle": null,
+   "in_scope_count": 12,
+   "max_bounty": {
+    "currency": "?",
+    "value": 1250
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "CyberGhost - Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:9c7e88b7a377a1b6815452e55332e3a5e7b57308613a848c2b562c64c59c2670",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.privateinternetaccess.com",
+   "handle": null,
+   "in_scope_count": 12,
+   "max_bounty": {
+    "currency": "?",
+    "value": 1250
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 50
+   },
+   "name": "Private Internet Access - Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:c7944c27e717b4d3a355bb86098d7d5a14c6af23c8e177632d3998627169549c",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://app.easy4ipcloud.com",
+   "handle": null,
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "?",
+    "value": 1200
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 10
+   },
+   "name": "IMOU Public Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:f2cd1ff9efa0e952f116d54a146145823874acb05f41b973d9b971158ace2448",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://billingserver.pinelabs.com",
+   "handle": null,
+   "in_scope_count": 22,
+   "max_bounty": {
+    "currency": "?",
+    "value": 1000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 0
+   },
+   "name": "Pine Labs Bug Bounty Program",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:bc114f2cea86ada1a5eced4c40eb3c92eea9c4bdd11ed6ff7d41f4cc4c6239cb",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Social Deal IOS APP",
+   "handle": "socialdeal",
+   "in_scope_count": 8,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 1000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "Social Deal",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:260738e790e6c667b33e49e7a78ac4aa767b40e1f58f8fca27fcf8ec0b1e5151",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/socialdeal/socialdeal/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://bounty-nodejs.datashield.co",
+   "handle": null,
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "?",
+    "value": 1000
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 200
+   },
+   "name": "DataDome Bot Bounty",
+   "out_of_scope_count": 4,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:03c1a3373c99f9c579bbc3664a6331ee74569bee42df2cd77ce57efb7a273056",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "idp-url.nexuzhealth.be",
+   "handle": "nexuzhealthwebpacs",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 1000
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Nexuzhealth Web PACS",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:7920dbc832e809e6853c2d32279e8931b2828f337c9ca7f17b52ee3108cafdf8",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/uz%20leuven/nexuzhealthwebpacs/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://docs.google.com/spreadsheets/d/1CzscF67guNFMy-L_v79ng2mW36dQWb2rQSbK540j-ys/edit?gid=1208823298#gid=1208823298",
+   "handle": "dstnybugbounty",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 770
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Dstny",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:bb50a091bb671cf67a8e6c3d9aced2d7ddb78718a59bf44ac61f0322815dd292",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dstny/dstnybugbounty/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.dpgmedia.be",
+   "handle": "dpgmedia",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 500
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 25
+   },
+   "name": "DPG Media",
+   "out_of_scope_count": 5,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:622374f34763ba157477a27b6ca07e8c07679f3f04adf4fbd7ce09331b364074",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dpgm/dpgmedia/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Hardware found on https://www.ezviz.com/category/security-wifi-cameras",
+   "handle": null,
+   "in_scope_count": 13,
+   "max_bounty": {
+    "currency": "?",
+    "value": 420
+   },
+   "min_bounty": {
+    "currency": "?",
+    "value": 1
+   },
+   "name": "Ezviz - Bug Bounty Program",
+   "out_of_scope_count": 3,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:09be1d427b86a430ac92fe07adefda0c0fabf7f43edec3b9b1718f98bbddbca1",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Brand Sites",
+   "handle": "coca-cola",
+   "in_scope_count": 153,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "The Coca-Cola Company Vulnerability Disclosure Program",
+   "out_of_scope_count": 8,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:0f49b97140881193a269239de8a33e82aceacc26774cc7f6f505e2f8c3a044bd",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/tccc/coca-cola/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "mytvhequipment.com",
+   "handle": "matecovdp",
+   "in_scope_count": 89,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Mateco VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:cc75b133ce1d23cf963bf0eaabed17c73761b8bb887c36ece9676faca9833fe9",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/mateco/matecovdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "31.31.128.0/24",
+   "handle": "responsiblevulnerabilitydisclosureprogram",
+   "in_scope_count": 82,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Citymesh Responsible Vulnerability Disclosure Program",
+   "out_of_scope_count": 17,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:b3ede48e1a81904e9f3e92412833a60cc73fb68b8cbabe9985727011a8ebb245",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/citymesh/responsiblevulnerabilitydisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://datalabs.esa.int/",
+   "handle": "europeanspaceagencyvdp",
+   "in_scope_count": 58,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "European Space Agency (ESA) VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:82455cff88e72eeecff09056564f81fa85665327a4aebf533cdb51c246f4f8e3",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/europeanspaceagency/europeanspaceagencyvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Kron - Sparing og pensjon - iOS",
+   "handle": "storebrand-rd",
+   "in_scope_count": 53,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Storebrand Responsible Disclosure",
+   "out_of_scope_count": 3,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:f5c8563c6e23cf075bae2eb44f1674d0dbd0a7635b759a45e404e1ed4f33ab9c",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/spp-storebrand/storebrand-rd/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Mobile apps owned by Atolls companies",
+   "handle": "atollsvdp",
+   "in_scope_count": 37,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Atolls Vulnerability Disclosure Program (VDP)",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:55c207bbca3b331037c94d506f1a683c6000adf71f5b76f98cd94ab3ee5c0ae2",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/atolls/atollsvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.borgwarner.com",
+   "handle": "borgwarnervdp",
+   "in_scope_count": 32,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "BorgWarner Vulnerability Disclosure Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:2ba1d30630250d63b79eb71164dfd09e9720e01c3f5b8874a2dc632adfc81c5c",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/borgwarner/borgwarnervdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.wpm-payment.co.uk",
+   "handle": "flywirevulnerabilitydiscloseprogram",
+   "in_scope_count": 32,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Flywire Vulnerability Disclose Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:7532bec426684831e18c3b0a09335a91c19ff247b2e39a5faa2626e134056511",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/flywire/flywirevulnerabilitydiscloseprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.alphagary.com",
+   "handle": "orbiavdp",
+   "in_scope_count": 31,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Orbia Responsible Disclosure",
+   "out_of_scope_count": 3,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:96beb7503c2b794fb77a73e8559ab9033e805d6ac70d3e8f36ae0f1a74fb34d6",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/orbia/orbiavdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.reserveamerica.com",
+   "handle": "aspiravdp",
+   "in_scope_count": 30,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Aspira VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:0ee4e8796bdf115194c325f833ef0421fa53a405e5c0ee6f53fe1be14fb082fb",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/aspira/aspiravdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.cognitec-systems.de",
+   "handle": "saltovulnerabilitydisclosure",
+   "in_scope_count": 30,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Salto Vulnerability Disclosure ",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:9391c010946e4ec1bd20e938c74aa82ad0ab71cbc6d1c74c6a37d5481236ab19",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/saltosystems/saltovulnerabilitydisclosure/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.bpost2.be",
+   "handle": "dummy",
+   "in_scope_count": 20,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Bpost",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:932dd671494652598a1f6d82b8d7436d48e70e3e58cdd873170be0e123193433",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/bpost/dummy/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.tekioncloud.co.uk",
+   "handle": "tekionvdp",
+   "in_scope_count": 17,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Tekion VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:84ee7e176af5b4f8b7e07dd8dea89487b9fe40228e8a5ec4a19fe04512647cf6",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/tekion/tekionvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.itscope.com",
+   "handle": "exactvulnerabilitydisclosureprogram",
+   "in_scope_count": 16,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Exact Vulnerability Disclosure Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:3a387eee136b56feb043bd333e72b5b0f5db19c4d64cc22921f8bc48f8363823",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/exact/exactvulnerabilitydisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "All Toast's Android Apps",
+   "handle": "toastvdp",
+   "in_scope_count": 15,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Toast VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:2661ba970a45d6891cdef31fb2e53cfce8a72befe0223d4e276c511d9852db33",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/toast/toastvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*. advancedcustomfields.com",
+   "handle": "wpengine",
+   "in_scope_count": 15,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "WP Engine VDP",
+   "out_of_scope_count": 2,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:177fa414c87e7af8de0a5743105f5179a1fa18039b6bf7723929558054bf7d5a",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/wpengine/wpengine/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://github.com/grafana/grafana",
+   "handle": "grafanalabsvdp",
+   "in_scope_count": 11,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Grafana Labs - Vulnerability Disclosure Program (VDP)",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:a236d595fc895265a133926ab2a757492e49e1c17a992cc7fe9636942220316b",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/grafanalabs/grafanalabsvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.truelayer.com",
+   "handle": "truelayervdp",
+   "in_scope_count": 11,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "TrueLayer VDP",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:d80b2bb4e2707bcb1a506d16c3738acfd12bb1bc662b862ef5531b51beeb34c7",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/truelayer/truelayervdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": " *.rivian.com",
+   "handle": "rivianvdp",
+   "in_scope_count": 10,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Rivian Vulnerability Disclosure Program",
+   "out_of_scope_count": 9,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:5390533ce0af3a0d4f8933fe6f7d3cf4ec23163a53e7b5d877147a5e2ca1d8e3",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/rivian/rivianvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.zabka.pl",
+   "handle": "zabkagroup-vdp",
+   "in_scope_count": 10,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Zabka Group Vulnerability Disclosure Program",
+   "out_of_scope_count": 6,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:9748f443ae7b386752a1088d69881254b79dd876e3466932fbfa7bedcdbbc010",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/zabkapolska/zabkagroup-vdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.buhlergroup.com",
+   "handle": "buhlergroupvdp",
+   "in_scope_count": 9,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "B\u00fchler Group VDP",
+   "out_of_scope_count": 13,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:b9654ddba77bb21302bd18f2f2174f1e4309202727ceccb5c5b09cea4ab242e2",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/buhlergroup/buhlergroupvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.staatsloterij.nederlandseloterij.nl",
+   "handle": "dutchlotteryvdp",
+   "in_scope_count": 9,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Dutch Lottery VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:7a874a50dacaa5d13e039162409387f54db7da2d231755483f5bfe594d1efe99",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/nederlandseloterij/dutchlotteryvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://dietuer.arbonia.com/",
+   "handle": "arboniavdpprogram",
+   "in_scope_count": 8,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Arbonia VDP program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:53a21fa3cb32d29a9939f96819b65d5d6b50b8312a96dbd5bfc02d0e5ee5aacd",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/arbonia/arboniavdpprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.canadapost.ca",
+   "handle": "innovapost",
+   "in_scope_count": 8,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Canada Post - Responsible Disclosure Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:a77621b8800bb5e1cab5a16f2f799bd4d2d4a5ad607c558a93e72a1631a267b3",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/innovapost/innovapost/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://*.mybring.com",
+   "handle": "vdp",
+   "in_scope_count": 8,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Posten Bring Responsible Disclosure",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:35f22a0f9eec4a333dd0990988403ef9edfa1e7f1c566a270c0e0bf2fb8fd28f",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/postenbringas/vdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.deutschepost.de",
+   "handle": "dhlvdp",
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "DHL Group Vulnerability Disclosure Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:cba3eef3d6c7276817246a6c60cf0a640d1c94336534aeb14d800452e99b8240",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dhlgroup/dhlvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.digi.pt",
+   "handle": "digi-vdp",
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "DIGI Responsible Disclosure Program",
+   "out_of_scope_count": 3,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:eaf00e54abe4a692936d18f7f67673ac9a021019788f3df62c3b5fecd6b3867f",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/digi/digi-vdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://apps.apple.com/us/app/donorbox-live/id1668808097",
+   "handle": "donorboxvdp",
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Donorbox Vulnerability Disclosure Project",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:333cb18e3b2fec9257155ce0dc9611338cf7cadf67d39359ceb8babbe48d3034",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/donorbox/donorboxvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.liferay.com",
+   "handle": "liferay-vdp",
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Liferay VDP",
+   "out_of_scope_count": 2,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:abdb4105fd29f5e3cfbe10dd5b86afccc310e663e1fa60dc4a5a966b57f7c060",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/liferay/liferay-vdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "http://uat-www.startpeople.be/",
+   "handle": "rgfbe-vdp",
+   "in_scope_count": 7,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "RGF BE - VDP",
+   "out_of_scope_count": 13,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:d005b31669b70272d24492b57958fca9cf2fe5096a9fada237afc11250ada321",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/rgfstaffing/rgfbe-vdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.dashlane.com",
+   "handle": "dashlanevulnerabilitydisclosureprogram",
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Dashlane Vulnerability Disclosure Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:3ce4a787d798c1cecf7dae1b70d6dc474902f7a6b9a59be093761bfc5c7aba45",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dashlane/dashlanevulnerabilitydisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "github.com/Kilo-Org/cloud (source code)",
+   "handle": "kilocodevulnerabilitydisclosureprogram",
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "KiloCode Vulnerability Disclosure Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:57206d01f51d17a7ef6d039caf704cb2acb8549d7648d83c6756a08c09f5249c",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/anacondainc/kilocodevulnerabilitydisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.kiwa.com",
+   "handle": "kiwavdp",
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Kiwa Vulnerability Disclosure Program",
+   "out_of_scope_count": 3,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:17cce311f3483abe4c25bda34452562441efa19ca0bfbc28a6aaab299516a4bf",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/kiwa/kiwavdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.ouraring.com",
+   "handle": "ouravulnerabilitydisclosureprogram",
+   "in_scope_count": 6,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "OURA Vulnerability Disclosure Program",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:3478a972b9cafdc8199d2043b00fc930e6f42c7b434a60e63a1f4e5215309b31",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/ourahealthoy/ouravulnerabilitydisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.attentia.be",
+   "handle": "attentiavdp",
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Attentia VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:ca805796829464dde93caae46e19ecf0eab782fd4eff23f8cd38c45b75d2905a",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/attentia/attentiavdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "1483903423",
+   "handle": "bitvavovdp",
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Bitvavo VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:4c65fafd83d21b267dc84005f2af2e63643c50e160d5c94b391121ff3fe4e533",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/bitvavo/bitvavovdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "myCoke - iOS",
+   "handle": "cokeonenorthamerica",
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Coke One North America",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:f67f7f7b733a707417874b8f1a6e5977f51179f5bea489b8418073d9f81d4128",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/tccc/cokeonenorthamerica/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://hstconboarding.peoplecert.org/",
+   "handle": "peoplecert",
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "PeopleCert VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:64bc07ca6342a8baacc1c122944d1a337acf7ae8f1053ad066552b44e2dc5440",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/peoplecert/peoplecert/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.speakap.com",
+   "handle": "speakapresponsibledisclosure",
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Speakap Responsible Disclosure",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:0c7070c89949dc083a23e221b6054db7d7ebcfd84fc288395f14d478153ceed7",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/speakap/speakapresponsibledisclosure/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.tempo-team.*",
+   "handle": "tempo-team",
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Tempo-Team ",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:fabb65152042ac842e6860f969cf2fef99c5b656336585573bd66a19a2057c25",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/randstad/tempo-team/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.vlerick.com",
+   "handle": "vlerickbusinessschool",
+   "in_scope_count": 5,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Vlerick Business School",
+   "out_of_scope_count": 7,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:5a73b44b29df9ec73210addf0c13596cdaa55b37ad7cc7ac42a8ed893eb27319",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/vlerickbusinessschool/vlerickbusinessschool/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "all",
+   "handle": "adacvulnerabilitydisclosureprogram",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "ADAC Vulnerability Disclosure Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:b46fe9b45a2df9bb9d0fe3b241c668462cd50919ffe4b1dcb74f8946382f4c59",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/adac/adacvulnerabilitydisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://surfenzonderzorgen.safeonweb.be",
+   "handle": "cybersecuritycoalition",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Cyber Security Coalition",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:a597f561bb62ca28d7a4849230ce73e3c0495b0e545bebc041ac13b1b348e663",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/cybersecuritycoalition/cybersecuritycoalition/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.gulp.ch",
+   "handle": "gulp",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "GULP",
+   "out_of_scope_count": 2,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:4944d8e3f3adc7b076187bddd9826df06bdd4b395e8fe8b41a21c204068fe5d3",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/randstad/gulp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Software",
+   "handle": "intelvulnerabilitydisclosureprogram",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Intel\u00ae Vulnerability Disclosure Program ",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:90d79779718cae8c07a1204084ac3df96debaf8b3f1a2d60800cd3eb7182d384",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/intel/intelvulnerabilitydisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.latchapp.com",
+   "handle": "ivovulnerabilitydisclosureprogram",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Ivo: AI VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:2fd172d44b823a7d2d4cc0a04befe593d54f18a70e32408788783ea05bb86967",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/ivoai/ivovulnerabilitydisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Trading Scope",
+   "handle": "qcvdp",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "QC VDP",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:469a17ddc2a9c4095e7abca19fd932fd9f61d133c1fee177de80d8afed0f484b",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/quadcode/qcvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.randstad.*",
+   "handle": "randstad",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Randstad",
+   "out_of_scope_count": 5,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:e671ee5edd4dfbc608ac487bf2c9d3ea6ba164d0160c3e29bf58624d46a98e4a",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/randstad/randstad/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "ReadID",
+   "handle": "signicatresponsibledisclosure",
+   "in_scope_count": 4,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Signicat Responsible Disclosure",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:be036b46778d32551a36c147b474e1452913874e3852e3582517584e49f851d2",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/signicat/signicatresponsibledisclosure/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.kuleuven.be",
+   "handle": "kuleuvenrdp",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "KU Leuven Vulnerability Disclosure Program (VDP)",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:b9d454a090a8d865d6745d5948a2fb2cf7fa3fa4d15328fc42e7596c2fda9746",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/kuleuven/kuleuvenrdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.inboundrelease.com",
+   "handle": "nxtportvdp",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "NxtPort VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:4cb25ab935767d53adbc539978d87e6a7f89e4b34d37df92146a25136618ed9e",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/portofantwerp/nxtportvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://verify.proof.com",
+   "handle": "proofvdp",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Proof.com VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:a1bf11bc47f2ad8e1903737c93b011d67f5de338368ac5cf18210f7a92e9cd02",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/proof/proofvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "app.qualified-dev.com",
+   "handle": "qualifiedresponsibledisclosureprogram",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Qualified Responsible Disclosure Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:ccd1a981afb5ba3f2466ca98d6f5871210004be49c877b728648c2df7eb8f62f",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/qualified/qualifiedresponsibledisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.app.spacelift.dev",
+   "handle": "spaceliftvdp",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Spacelift VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:30653343ff56195b4d4ea75a7f30388a481e8a3917fba8ff86f3a1217d94c792",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/spacelift/spaceliftvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.telegraph.co.uk",
+   "handle": "thetelegraphvdp",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "The Telegraph VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:a5abb07a63bd91f267692ae1feac21bdae49da06deb358bdf71f52754b6b7094",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/axelspringerse/thetelegraphvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.water-link.be",
+   "handle": "water-linkvdp",
+   "in_scope_count": 3,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Water-Link VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:f1047c6252ab2b4575b51b41ed6a784d577e86d9877d97403b00e287cb93c444",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/waterlink/water-linkvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.driessen.nl/*",
+   "handle": "driessenvdp",
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Driessen Vulnerability Disclosure Program",
+   "out_of_scope_count": 2,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:909802c272d4e768a1b146cc92808f048d7c7f205649cb64979854ca62dfd7f3",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/driessengroep/driessenvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.gov.sg",
+   "handle": null,
+   "in_scope_count": 2,
+   "max_bounty": null,
+   "min_bounty": null,
+   "name": "GovTech - Vulnerability Disclosure Programme",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:62674a2e818ffa17b4af38591e59d7fd4b4a38d6b0dfc2ee7a15b8636e88777a",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://app.hex.tech",
+   "handle": "hex",
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Hex Vulnerability Disclosure Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:2e5169bcb79af00d22b9481a7890af072c7c33c5564b4f7febb1dfcdd19b62e6",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/hex/hex/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://gist.github.com/RedBullSecurity/3eb88debcb01759eccf65ec2b799b340",
+   "handle": "redbull",
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Red Bull",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:1891c6b55390a0d3b4115ceb0dbb48e5e616ceea8b89f3741e058bc1506c08db",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/redbull/redbull/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Game Titles",
+   "handle": "ubisoftvdp",
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Ubisoft Responsible Disclosure Program",
+   "out_of_scope_count": 4,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:0afc39adff95fe691360d03593afe033d80d4c0ed13f1beddf5ff1cb5d0a84f9",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/ubisoft/ubisoftvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "131.152.0.0/16",
+   "handle": "universityofbaselvdp",
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "University of Basel VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:71060b181abf6fa56cc53a5d8f04c6c92713a604c2eb7bf1723634f571d0487f",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/universityofbasel/universityofbaselvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.unispital.ch ",
+   "handle": "usz-vdp",
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Universit\u00e4tsspital Z\u00fcrich VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:cae0b621b3c59c6df61409ce7b56d357aedbbe6bfbc5da72843d2ed146cc018e",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/universitatsspitalzurich/usz-vdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.wartsila.com",
+   "handle": "wartsila-vdp",
+   "in_scope_count": 2,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "W\u00e4rtsil\u00e4 Vulnerability Disclosure Program",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:7d28c95e4b2f66e2759eb73374d2690f8a23400785e33b1af607696a112fc5c4",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/wartsila/wartsila-vdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.axelspringer.com",
+   "handle": "axelspringersevulnerabilitydisclosureprogram",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Axel Springer SE Vulnerability Disclosure Program",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:7bafccc9c52beb2216af2da32138d3ba661ff61ff4aa2db392b5f270cc0a473c",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/axelspringerse/axelspringersevulnerabilitydisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.bmc.nl",
+   "handle": "bmc",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "BMC",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:e65fcd72329c92521a2ad1d7eb3d7a9141ac40fc94aa072177329e4e9e01d55c",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/randstad/bmc/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://justonweb.be/fines/",
+   "handle": "crossborderfines",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Cross Border Fines",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:3cc89af179630283843caa7d4c727847b3328d51bf24ae7e18454ea5602f5406",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/bpost/crossborderfines/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "All assets owned by or attributable to Dropbox",
+   "handle": "dropbox-vdp",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "Dropbox Vulnerability Disclosure Program ",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:4a280eaaae446a9a2dc5582eaa4561b9202fbf2d4fd42e6a7ba3901f4e8f48a4",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/dropbox/dropbox-vdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://www.hrs.com",
+   "handle": "hrsgroupvdp",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "HRS Group VDP",
+   "out_of_scope_count": 3,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:fa1a95931b9d19a7c9d267c1697ed4d935fcb1dec614d65ddb3f9c58591a5079",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/hrsgroup/hrsgroupvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.houseofhr.com/*",
+   "handle": "houseofhrvulnerabilitydisclosureprogram",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "House of HR Vulnerability Disclosure Program",
+   "out_of_scope_count": 4,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:b6f05a06bbaefdea91ad013a4117de1560dbd3cfb3a9534d71c7586a9fb3cc42",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/houseofhr/houseofhrvulnerabilitydisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Any ING (sub)domain",
+   "handle": "ing-responsible-disclosure",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "ING Responsible Disclosure",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:37b04ff97a7e7fcdc5018aa6cb249b9c908856b71f4ebbdcc204b6c627ef5cfb",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/ing/ing-responsible-disclosure/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Magnific",
+   "handle": "freepikcompany",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "MAGNIFIC VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:3df5dbbe0ba73a4ac390b86ddd48db13b00b2f77e67b92f20cef94d8b7580b50",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/freepik/freepikcompany/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "All NVIDIA assets are in scope! Including NVIDIA.com",
+   "handle": "nvidiavdp",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "NVIDIA Vulnerability Disclosure Program",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:728f8f7951b1fc591f02cec7fa2c7a6492e5011eb352f84e19c183e0fa344f63",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/nvidia/nvidiavdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.nestle.com",
+   "handle": "nestl\u00e9vdp",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Nestl\u00e9 VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:022343a4e12766b6a8c3b97498f6e33cf48990ce63612a7c6515174b12869e98",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/nestl%C3%A9/nestl%C3%A9vdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "All assets related to nexuzhealth ",
+   "handle": "nexuzhealthvdp",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Nexuzhealth VDP",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:5da0dfb36ff756f36ab102542c31a8e6752874f6cb8270ebf4bbb84ba199d763",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/nexuzhealth/nexuzhealthvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "All domains of Revolut",
+   "handle": "revolutvdp",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "GBP",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "GBP",
+    "value": 0
+   },
+   "name": "Revolut VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:7bb29a8de2a5ca6f838aa84f7dfe9a0d360aec779fbd431ec5fc0349118e2762",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/revolut/revolutvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "Any product available on https://www.solarwinds.com/products",
+   "handle": "solarwindsvdp",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "USD",
+    "value": 0
+   },
+   "name": "SolarWinds VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:e39f3f479d467072455ca6206111a4cb7c710d4c24af71c9fbd3dfdeca2d3045",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/solarwinds/solarwindsvdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "www.showpad.com",
+   "handle": "vdp",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "VDP",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:4f08c497446144fc46797d69e56220ad2aa3ba009011a5f8852cbb5002170747",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/showpad/vdp/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "all",
+   "handle": "VismaResponsibleDisclosure",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Visma Responsible Disclosure",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:5af786dc3ded22d3ad9743fda8cfb3f51f63c2d6f14cfd3045b88902c5003b77",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/visma/VismaResponsibleDisclosure/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "All Voi assets",
+   "handle": "voivulnerabilitydisclosureprogram",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Voi Vulnerability Disclosure Program",
+   "out_of_scope_count": 1,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:fbc51bf9c085ab3c23b9683af4d4077ea174d78c58816bc81fbbcaf894a6cce0",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/voi/voivulnerabilitydisclosureprogram/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "*.yacht.nl",
+   "handle": "yacht",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "Yacht",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:f3648e4a8f34cfdb3f4c43f348935a335e7644ac88207b4391883ec83fc7a648",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/randstad/yacht/detail"
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://dojo-yeswehack.com/challenge-of-the-month/dojo-56",
+   "handle": null,
+   "in_scope_count": 1,
+   "max_bounty": null,
+   "min_bounty": null,
+   "name": "YesWeHack Dojo",
+   "out_of_scope_count": 1,
+   "platform": "yeswehack",
+   "programme_status": "public",
+   "record_hash": "sha256:09410fd1eb01da971e7548b3def8017d77ab4a57f226837f626cb46ff8a61ece",
+   "status": "public",
+   "target_count": 2,
+   "url": null
+  },
+  {
+   "access": "missing",
+   "estate_slug": null,
+   "fetched_at": "2026-12-08T18:54:20+02:00",
+   "first_asset": "https://etracker.bpost.cloud/pro",
+   "handle": "e-tracker",
+   "in_scope_count": 1,
+   "max_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "min_bounty": {
+    "currency": "EUR",
+    "value": 0
+   },
+   "name": "e-tracker",
+   "out_of_scope_count": 0,
+   "platform": "intigriti",
+   "programme_status": "open",
+   "record_hash": "sha256:b2ce9c02ffe2744005b6e25fe56b3cd67ddc07de45e759588fa841a0f539b06b",
+   "status": "open",
+   "target_count": 2,
+   "url": "https://www.intigriti.com/programs/bpost/e-tracker/detail"
+  }
+ ],
+ "sources": [
+  {
+   "platform": "hackerone",
+   "reason": "no snapshot under _ingest/scopes/hackerone/ - registered in _ingest/sources.json with 0 records",
+   "records": 0,
+   "source_id": "scope:hackerone",
+   "stamp": null,
+   "status": "blocked"
+  },
+  {
+   "platform": "bugcrowd",
+   "reason": "no snapshot under _ingest/scopes/bugcrowd/ - registered in _ingest/sources.json with 0 records",
+   "records": 0,
+   "source_id": "scope:bugcrowd",
+   "stamp": null,
+   "status": "blocked"
+  },
+  {
+   "path": "./_ingest/scopes/intigriti/20261209T1753.jsonl",
+   "platform": "intigriti",
+   "records": 140,
+   "sha256": "460bcf04b8190a82d61cc88d9bfde55fb8e97bef4023f8a7302c6874c71f49a5",
+   "source_id": "scope:intigriti",
+   "stamp": "20261209T1753",
+   "status": "live"
+  },
+  {
+   "path": "./_ingest/scopes/yeswehack/20261208T1654.jsonl",
+   "platform": "yeswehack",
+   "records": 50,
+   "sha256": "55ea43b4ebc4c86718ad1aab62b541dec4652733fc783ff7c3926ff5d2e4f08e",
+   "source_id": "scope:yeswehack",
+   "stamp": "20261208T1654",
+   "status": "live"
+  }
+ ]
+}

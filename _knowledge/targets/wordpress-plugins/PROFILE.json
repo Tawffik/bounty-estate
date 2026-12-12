@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "slug": "wordpress-plugins",
+  "type": "W4",
+  "type_question": 4,
+  "type_source": "programmes/wordpress-plugins/scope.md",
+  "type_reason": "WordPress plugins, in the 25k+ active-install band for the primary route.",
+  "type_note": "The in-scope thing is a plugin shipped to customers as a download and installed on their own sites, which is W4; the money is in reading the code, and the estate holds 199 packages to read.",
+  "decided_on": "2026-12-09",
+  "surfaces": [
+    "upload and file writes",
+    "query languages and statement injection",
+    "rendering and injection",
+    "authorisation rules and permissions",
+    "file reads and path handling",
+    "expression and template evaluation",
+    "file parsing and document formats",
+    "mass assignment and field binding"
+  ],
+  "surfaces_note": "From the track's qualifying rule: unauthenticated SQLi, RCE, arbitrary file upload, stored XSS, auth bypass or privilege escalation, reachable without a session or from a default-registration Subscriber.",
+  "focus": [
+    "plugin",
+    "install",
+    "version",
+    "vendor"
+  ],
+  "focus_source": "programmes/wordpress-plugins/scope.md",
+  "focus_note": "The target's own vocabulary, taken from the file named: every word here appears in it, and the rows whose cells use these words rank first on every surface."
+}

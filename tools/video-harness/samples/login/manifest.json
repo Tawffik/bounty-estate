@@ -1,0 +1,43 @@
+{
+ "name": "login",
+ "created_at": "2026-12-06T02:07:03+0200",
+ "steps_file": "/downloads/video-harness/steps/login.json",
+ "target": "http://127.0.0.1:39615",
+ "video": "/downloads/video-harness/out/login/login.mp4",
+ "video_sha256": "fa36a5fd7d958ad08ba5fae020ad4e752233513f7a1acfeb78ae7bff40bdaf16",
+ "video_bytes": 788153,
+ "duration_s": 20.28,
+ "segments": 5,
+ "artifacts": {
+  "session.webm": {
+   "path": "/downloads/video-harness/out/login/session.webm",
+   "sha256": "5caae9aa45b0980bcb8ade91801e5785a61d7004e0d2f18c7b62b750cc43c6e9"
+  },
+  "proxy.jsonl": {
+   "path": "/downloads/video-harness/out/login/proxy.jsonl",
+   "sha256": "8a3a62d5268f0e5e15be31fb32878a29a46402ce0006c79d593a24cae8a18d29"
+  },
+  "proxy_summary.json": {
+   "path": "/downloads/video-harness/out/login/proxy_summary.json",
+   "sha256": "6d93e6bf7acd76aae6fc4169b2c94aabdf49f1cd140cb1e50f605c404a6893e7"
+  },
+  "term.mp4": {
+   "path": "/downloads/video-harness/out/login/term.mp4",
+   "sha256": "e554ea616358453b17b4337def09fc86ae9417c5305e4ee742f06f53709c8d5a"
+  },
+  "timeline.json": {
+   "path": "/downloads/video-harness/out/login/timeline.json",
+   "sha256": "149879c336f6500d7769b0167a3ed997ac7c5fb53ff875d40dd697c8622a38e0"
+  },
+  "captions.json": {
+   "path": "/downloads/video-harness/out/login/captions.json",
+   "sha256": "696684d9d3e2adf056cb489e3177e2905167b11ef387fed7b3fc146f361e3803"
+  },
+  "events.jsonl": {
+   "path": "/downloads/video-harness/out/login/events.jsonl",
+   "sha256": "adf1786bac608008d15b7aba3f0c5dc4d66c2a9dd0ef345da1b33f87c7c1770d"
+  }
+ },
+ "verified": true,
+ "elapsed_s": 45.5
+}

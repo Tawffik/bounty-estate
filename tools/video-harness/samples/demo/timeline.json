@@ -1,0 +1,28 @@
+{
+ "video": "/downloads/video-harness/out/demo/session.webm",
+ "video_duration": 17.72,
+ "video_info": {
+  "duration": 17.72,
+  "codec": "vp9",
+  "width": 1280,
+  "height": 720,
+  "fps": "25/1",
+  "pix_fmt": "yuv420p"
+ },
+ "session_duration": 19.896,
+ "session_start_wall": 1796514908.7909,
+ "offset": -1.648,
+ "anchor": {
+  "index": 0,
+  "action": "goto",
+  "t_start": 2.449
+ },
+ "anchor_kind": "slate",
+ "slate_video_t": 0.0,
+ "slate_event_t": 1.648,
+ "first_change_t": 0.875,
+ "probe_frames": 142,
+ "warnings": [
+  "video duration 17.72s vs session 19.90s (delta 2.18s)"
+ ]
+}

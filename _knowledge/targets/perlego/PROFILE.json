@@ -1,0 +1,638 @@
+{
+  "schema": 2,
+  "slug": "perlego",
+  "name": "Perlego",
+  "type": "W2",
+  "type_source": "programmes/perlego/scope.md (the VRP's payout table puts authentication bypass in the High band at $100 to $1,000). The `numbers` block below is the sourced one: every entry there names the file and the section it was read in. The `nodes` and `edges` measurements carry the status and the shape that was seen and no source path, which is the schema's shape on every profile in this tree and not an omission particular to this one.",
+  "type_note": "A subscription product whose money is on the far side of the paywall, and whose estate turns out to be a public read surface with an in-house retrieval stack behind it. Smart Search is advertised as free, so the retrieval path is reachable without a purchase, and the class that matters is not the paywall being bypassed but the retrieval step offering material the caller's entitlement does not cover. The shape is: one API gateway naming seven services, a second host that serves the excerpts, a WebSocket pair whose dev twin answers identically, a published index that enumerates ~862k book ids, and a staging estate behind Cloudflare Access.",
+  "decided_on": "2026-12-10",
+  "programme": {
+    "page": "https://security.perlego.com/VRP.pdf",
+    "portal": "no platform; reports to security@perlego.com or the form at https://perlego.com/security-form",
+    "rules": "the VRP PDF, read 2026-12-09 00:04 EET and again 2026-12-10, and https://perlego.com/.well-known/security.txt",
+    "payout": "$1,000+ critical, $100 to $1,000 high, $50 to $100 moderate, $10 to $50 low; critical 2, high 5, moderate 10, low 15 working days",
+    "operator": "Perlego Ltd."
+  },
+  "scope_line": "Two wildcards, `*.perlego.com` and `*.perlego.ai`, including APIs, web applications, mobile apps and browser extensions; no invite and no account needed to report.",
+  "lists": [
+    {
+      "name": "the VRP's in-scope statement",
+      "url": "https://security.perlego.com/VRP.pdf",
+      "date": "2026-12-10",
+      "count": 2
+    },
+    {
+      "name": "the VRP's out-of-scope list",
+      "url": "https://security.perlego.com/VRP.pdf",
+      "date": "2026-12-10",
+      "count": 3
+    }
+  ],
+  "assets": [
+    {
+      "entity": "api.perlego.com",
+      "kind": "one AWS API Gateway behind CloudFront: 403 ForbiddenException at the root; seven services named in the reader page's client config (book-extract, ugc/v2, metadata/v2, payment/v1, recommendations-essence/v1, tracking/v1, user-v2/v2); and find-in-book-service/v1/search, which answers an anonymous caller",
+      "count": 8,
+      "source": "programmes/perlego/SYSTEM-MAP.md E5 and E6 (the gateway's ForbiddenException at the root, and the seven services named in the reader page's client config); programmes/perlego/attempts/2026-12-09-book-id-space-and-reader-route.md section 3"
+    },
+    {
+      "entity": "ds-api.perlego.com",
+      "kind": "the excerpt host: POST /search, called deepSearchService in the bundle, returning per-book passages with 1,756 to 1,925 characters of plaintext and the full bookMetadata object, to an anonymous caller",
+      "count": 1,
+      "source": "programmes/perlego/SYSTEM-MAP.md E3 (the POST /search at 46 KB to an anonymous caller) and R2 (passages of 1,756 to 1,925 characters); programmes/perlego/FLOWS.md rows 4 to 6"
+    },
+    {
+      "entity": "www.perlego.com",
+      "kind": "the Next.js reader and catalogue: /book/<id>/<slug>, /ereader/<id>, /publisher/<id>/<slug>, /discover/topic|subtopic, /index/<topic>/<keyterm>, /smart-search, /search, /research-assistant, /sitemaps/*, five locales",
+      "count": 1,
+      "source": "programmes/perlego/attempts/2026-12-09-route-inventory.md and siblings (in the tree); programmes/perlego/SYSTEM-MAP.md B1 (Smart Search advertised as free)"
+    },
+    {
+      "entity": "the WebSocket pair",
+      "kind": "api-ws.perlego.com and api-eu-west-2-dev-ws.perlego.com: 426 Upgrade Required to a plain GET, 403 with a 23-byte JSON body to a real upgrade handshake, identically on both",
+      "count": 2,
+      "source": "programmes/perlego/SYSTEM-MAP.md H6 and E17"
+    },
+    {
+      "entity": "the published index",
+      "kind": "sitemap.perlego.com: 27 sitemaps; ~861k-865k book ids, 8,316 publishers, 10,692 keyterm pages, 38 topics, 1,230 subtopics",
+      "count": 27,
+      "source": "programmes/perlego/attempts/2026-12-09-html-sitemaps.md, -publisher-surface.md, -keyterm-passages.md (in the tree)"
+    },
+    {
+      "entity": "the staging and QA estate",
+      "kind": "22 hosts answer a 17 to 23 byte Cloudflare WAF 403; metabase, qa2 and the staging hosts that answer 200 redirect to perlego-access-8g9trp6x.cloudflareaccess.com; ereader-frontend, book-extracts, sitemap, user-profile-emojis and services-internal each have dev and staging names",
+      "count": 22,
+      "source": "programmes/perlego/SYSTEM-MAP.md H4 and H5"
+    },
+    {
+      "entity": "the institutional surface",
+      "kind": "publishers.perlego.com 404 at 63,623 bytes, organisations.perlego.com 200 redirecting to /institutions, lms and lti hosts (lti 530), and a publisher portal",
+      "count": 5,
+      "source": "programmes/perlego/SYSTEM-MAP.md E10 and O3; programmes/perlego/attempts/2026-12-09-publisher-surface.md"
+    }
+  ],
+  "numbers": {
+    "Names collected and probed": "137, of which 57 answered with an HTTP status and 80 did not (77 no DNS answer, 2 operation timeouts, 1 certificate failure) - counted from programmes/perlego/raw/probe.jsonl, 137 rows, one GET of / per name",
+    "Answers by status": "403 x22, 200 x18, 404 x13, 426 x2, 503 x1, 530 x1, plus 77 NXDOMAIN - the same 137 rows of programmes/perlego/raw/probe.jsonl",
+    "find-in-book-service, anonymous": "GET /find-in-book-service/v1/search?query=&limit=&offset=&country_code=US answers 200 with a 1,666-byte body, verified twice (browser page context and a plain curl from our own egress); totalResults caps at 1000; an empty query is 400 'Invalid input data'; limit=100 is honoured; facets is empty for a question query; no passages and no quotations in the response - programmes/perlego/SYSTEM-MAP.md E1 and E2",
+    "ds-api.perlego.com, anonymous": "POST /search with {\"query\":\"What is the history of the renaissance?\"} answers 200, 46 KB, success true, no cookie and no token; each of five books carries passages[] with plaintext of 1,756 to 1,925 characters and the full bookMetadata - programmes/perlego/SYSTEM-MAP.md E3 and programmes/perlego/FLOWS.md row 4. No first-hand capture in raw/ holds this POST: probe.jsonl is one GET of / per name and ds-api is not among the 137 names, so the number rests on those two documents and not on a raw row",
+    "Three documented negatives on ds-api": "keyExcerptBookIds added to the body returned the same five books in the same order; lastEvaluatedId=1606083 returned the identical five; country_code US against KP produced identical per-book fields when compared by bookId - programmes/perlego/FLOWS.md rows 5 and 6, and programmes/perlego/SYSTEM-MAP.md R4",
+    "The WebSocket pair": "both hosts answer 426 to a plain GET and 403 with a 23-byte JSON body to a real upgrade handshake (Upgrade: websocket, valid Sec-WebSocket-Key); production and the dev twin behave identically - programmes/perlego/SYSTEM-MAP.md H6 and E17",
+    "The .ai half": "www.perlego.ai 302 to https://ask.perlego.com, which 301s to https://www.perlego.com/research-assistant (a BETA page); it is the only .ai name certificate transparency holds - programmes/perlego/SYSTEM-MAP.md H9 and H10",
+    "Book ids the index publishes": "between 861,145 and 865,513, from 22 shards of 25,513 to 40,000 entries - programmes/perlego/attempts/2026-12-09-book-id-space-and-reader-route.md (in the tree)",
+    "Reader route, three ids": "/ereader/4 answers 200 with a 43-field bookMetadata; /ereader/5748198 and /ereader/5748179 both answer 500, and the split follows neither is_restricted nor user_has_access - same attempt file",
+    "The bundle": "main.js is 4,093,704 bytes and contains a service map with development endpoints (auth-dev, api-eu-west-2-dev, ereader-frontend-dev) beside algoliaAppID test_ID and algoliaKey test_key - programmes/perlego/SYSTEM-MAP.md H13 and A5"
+  },
+  "boundary": "Only what an anonymous request establishes, plus a free-tier account for the session arm and nothing above it. No paid plan, no package downloaded or installed, no paging or offset walking on the excerpt endpoint, no `isLoggedIn` field sent, no request to the two Apps Script /exec URLs without his decision, no request to blue-id.com or any other third-party identity host, and stop at the first response that returns more than a quoted fragment.",
+  "control": "Two controls, one per surface. On the reader route the control is an id that does not exist: /publisher/99999999 404s where /publisher/15840 200s, so the route resolves its object before it answers. On the retrieval stack the control is the same request with one field changed and nothing else: the baseline body's five book ids, then the same body with a book id that was never in the result set. Three such single-field changes are already written negatives, which is why the retrieval question can now be asked as a narrow one rather than an open one.",
+  "map_file": "RECON-2026-12-10.md",
+  "paying_boundary": {
+    "unit": "the entitlement - an anonymous caller or a free account against a subscriber, on a product whose VRP prices authentication bypass at $100 to $1,000",
+    "far_side_reachable": "Yes: a free account exists from an earlier pass by one of our lanes, Smart Search is advertised as free, and a lane takes a fresh context and signs in itself rather than sharing that session. A class that needs a paid plan to be testable is unmeasurable for us and the file says so rather than the lane buying anything",
+    "second_costs": "A second free account, which is the same authority item as the first and not a purchase. No fixture has to be guessed: the index publishes every book id",
+    "source": "https://security.perlego.com/VRP.pdf (the payout table and the two scope lists); programmes/perlego/SYSTEM-MAP.md B1 (the marketing copy that calls Smart Search free)"
+  },
+  "nodes": [
+    {
+      "id": "N1",
+      "what": "the reader and catalogue, www.perlego.com",
+      "shape": "Next.js; every object route is <kind>/<numeric id>/<slug> and the slug is decorative; five locales; Cloudflare in front",
+      "addresses": "www.perlego.com",
+      "measured": "/ereader/4 200 with 43 fields, /ereader/5748198 and /ereader/5748179 500, /publisher/15840 200 and 301 from a wrong slug, /publisher/99999999 404 at 100,285 bytes, /discover/topic/28 200 with a wrong slug 410 and an unknown id 404, /browse/<marker> 301 to /discover/topic/undefined/<marker>"
+    },
+    {
+      "id": "N2",
+      "what": "the API gateway, api.perlego.com",
+      "shape": "AWS API Gateway behind CloudFront; seven services named in the reader page's config, plus a dev-named service path and the Smart Search service",
+      "addresses": "api.perlego.com",
+      "measured": "403 in application/json with x-amzn-errortype ForbiddenException at the root and at /catalogue-service-dev/v1; /find-in-book-service/v1/search answers 200 anonymously with a 1,666-byte body; none of the seven named services requested"
+    },
+    {
+      "id": "N3",
+      "what": "the excerpt host, ds-api.perlego.com",
+      "shape": "a separate service the bundle calls deepSearchService; POST /search with a JSON body; Cloudflare in front",
+      "addresses": "ds-api.perlego.com",
+      "measured": "200, 46 KB, success true, anonymous, five books with passages[] of 1,756 to 1,925 characters of plaintext and the full bookMetadata; an empty body is 400 'Invalid requestBody.' with access-control-allow-origin https://www.perlego.com"
+    },
+    {
+      "id": "N4",
+      "what": "the WebSocket pair",
+      "shape": "api-ws.perlego.com and its dev twin api-eu-west-2-dev-ws.perlego.com, both AWS API Gateway behind CloudFront",
+      "addresses": "api-ws.perlego.com, api-eu-west-2-dev-ws.perlego.com",
+      "measured": "426 Upgrade Required with sec-websocket-version 13 to a plain GET, and 403 with a 23-byte JSON body to a real upgrade handshake, identically on both hosts"
+    },
+    {
+      "id": "N5",
+      "what": "the published index",
+      "shape": "27 sitemaps enumerating books, publishers, keyterms, topics and subtopics; ids dense and non-sequential within a shard",
+      "addresses": "sitemap.perlego.com, www.perlego.com/sitemaps/*",
+      "measured": "index 200 at 2,571 bytes; three book shards read at 39,792, 40,000 and 25,513 entries; one published static URL (/sitemaps/books?page=new) 404s"
+    },
+    {
+      "id": "N6",
+      "what": "the staging and QA estate",
+      "shape": "22 hosts behind a Cloudflare WAF 403 of 17 to 23 bytes; the ones that answer 200 redirect to perlego-access-8g9trp6x.cloudflareaccess.com; dev and staging names for ereader-frontend, book-extracts, sitemap, user-profile-emojis and services-internal",
+      "addresses": "staging.perlego.com, qa.perlego.com, qa2.perlego.com, metabase.perlego.com, ereader-frontend-staging.perlego.com and the rest",
+      "measured": "one GET of / per host; a 403 from the WAF is an edge decision, not an application answer, and a 200 that redirects to Cloudflare Access is a login page"
+    },
+    {
+      "id": "N7",
+      "what": "the institutional and publisher surface",
+      "shape": "publishers.perlego.com 404 at 63,623 bytes; organisations.perlego.com 200 to /institutions; lms and lti hosts, lti answering 530; a publisher portal",
+      "addresses": "publishers.perlego.com, organisations.perlego.com, lms.perlego.com, lti.perlego.com",
+      "measured": "one GET each; multi-tenant by design (publishers, institutions, their users)"
+    },
+    {
+      "id": "N8",
+      "what": "the .ai chain",
+      "shape": "www.perlego.ai 302 to ask.perlego.com, which 301s to www.perlego.com/research-assistant",
+      "addresses": "www.perlego.ai, ask.perlego.com",
+      "measured": "302 then 301; the only .ai name certificate transparency holds; the destination page is marked BETA"
+    },
+    {
+      "id": "N9",
+      "what": "the dev service map inside the client bundle",
+      "shape": "main.js (4,093,704 bytes) names auth-dev, api-eu-west-2-dev and ereader-frontend-dev beside the production hosts, and carries algoliaAppID test_ID with algoliaKey test_key",
+      "addresses": "www.perlego.com/main/js/main.js",
+      "measured": "static read; the dev names it lists are real hosts (api-eu-west-2-dev answers 403, ereader-frontend-dev answers a Cloudflare 1006 ban)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "N5",
+      "to": "N1",
+      "what": "the index publishes the input domain of every object route, so no id has to be guessed",
+      "measured": "/book/<id> and /ereader/<id> are one id space and the sitemap enumerates it"
+    },
+    {
+      "id": "E2",
+      "from": "N1",
+      "to": "N1",
+      "what": "the route resolves its object before it answers, and the slug is not part of the lookup",
+      "measured": "/publisher/15840 and /publisher/15840/wrong-slug both 301 to the canonical slug; /publisher/99999999 404s"
+    },
+    {
+      "id": "E3",
+      "from": "N1",
+      "to": "N1",
+      "what": "a client-supplied string lands in a redirect path",
+      "measured": "/browse/zzq7marker 301s to /discover/topic/undefined/zzq7marker"
+    },
+    {
+      "id": "E4",
+      "from": "N1",
+      "to": "N2",
+      "what": "the reader page's own config names the API services, and one of them answers without a session",
+      "measured": "seven services named in pageProps.globals; find-in-book-service answers 200 anonymously"
+    },
+    {
+      "id": "E5",
+      "from": "N2",
+      "to": "N3",
+      "what": "Smart Search is two services in series: find-in-book-service ranks books, ds-api returns the passages for them",
+      "measured": "find-in-book-service returns books and no passages; ds-api returns passages and the full bookMetadata; the bundle builds keyExcerptBookIds from the first to send to the second"
+    },
+    {
+      "id": "E6",
+      "from": "N4",
+      "to": "N4",
+      "what": "the non-production twin of the realtime service answers exactly as production does",
+      "measured": "both hosts 403 a real upgrade handshake with the same 23-byte body"
+    },
+    {
+      "id": "E7",
+      "from": "N8",
+      "to": "N1",
+      "what": "the .ai wildcard is a redirect chain into the same product, so a report addressed to a .ai name lands on the .com",
+      "measured": "302 to ask.perlego.com, then 301 to /research-assistant"
+    },
+    {
+      "id": "E8",
+      "from": "N9",
+      "to": "N6",
+      "what": "the bundle tells a later pass which hostnames the application itself considers part of the product",
+      "measured": "auth-dev, api-eu-west-2-dev and ereader-frontend-dev are in the service map and all three exist as hosts"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The retrieval step returns passages for a book the caller's entitlement does not cover, because the ranking is the server's and the entitlement is not part of the request",
+      "edge": "E5",
+      "cheapest": "one POST to ds-api.perlego.com/search with the baseline query, and one with a single query shape that should surface a restricted book, comparing the plaintext returned for a book with is_restricted true and user_has_access false",
+      "kill": "if every book whose user_has_access is false comes back with no plaintext or with the same preview the reader page shows, the retrieval respects the entitlement and the class closes with the two responses",
+      "outcomes": [
+        "a book with user_has_access false returns plaintext the reader page does not render - the finding this programme prices highest",
+        "every such book returns no plaintext - the negative, written with both book ids and both bodies",
+        "the response returns whole chapters rather than fragments - the measurement stops there and what was seen is written down rather than paged through"
+      ]
+    },
+    {
+      "id": "H2",
+      "statement": "The Smart Search ranking service answers questions about content that is not in the textbook collection, or about another user's history, because the query is free text and totalResults caps at 1000",
+      "edge": "E4",
+      "cheapest": "one GET of find-in-book-service/v1/search with a query naming a book the catalogue does not hold, and one with a query that would only match a private reading history",
+      "kill": "if every out-of-catalogue query returns the same empty or generic result set, the ranking is bounded by the catalogue and the class closes",
+      "outcomes": [
+        "a result names something outside the catalogue - the service reads a corpus the product does not publish",
+        "every query returns catalogue books only - the negative, with the query and the first result",
+        "the service returns 400 for the shape - the input contract is stricter than the page suggests and the row says so"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "A staging or QA host stops being protected and answers as an application rather than as Cloudflare Access",
+      "edge": "E8",
+      "cheapest": "one GET of / on the hosts that answered 200 behind Cloudflare Access, and one on the hosts that answered a 17 to 23 byte 403",
+      "kill": "if every host still redirects to cloudflareaccess.com or returns the same short WAF body, nothing has drifted and the row closes for this pass",
+      "outcomes": [
+        "one host answers an application body - a staging deployment reachable without the SSO",
+        "every host still refuses or redirects - the negative, with the count",
+        "a host answers differently from its own dev twin - the comparison is recorded with both answers"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The assistant at ask.perlego.com returns a passage the reader route will not serve, because the AI surface is free and its retrieval is the same stack",
+      "edge": "E7",
+      "cheapest": "one question to the assistant, anonymous, asking for a passage from a book the reader route answers 500 for",
+      "kill": "if the assistant refuses without a session, or answers with the same preview the reader page shows, the class closes on that reading",
+      "outcomes": [
+        "a passage the reader page does not render - a paywall crossing on the AI surface",
+        "the same preview as the reader page - a negative with both texts",
+        "the assistant needs a session - the arm moves behind the free account and says so"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "The dupecheck, before any request and before any write-up",
+      "lane": "dupe-check",
+      "out": "programmes/perlego/attempts/2026-12-10-dupecheck.md",
+      "draws": "the nine attempts in the tree, the six ds-api requests already sent, the VRP's out-of-scope list",
+      "started": "2026-12-10",
+      "ground": "the record is the index: nine attempt files in programmes/perlego/attempts/ plus the RECON pass already close five classes as negatives and one as unexplained, and three single-field variants on the excerpt endpoint are documented negatives",
+      "ground_kind": "record",
+      "class": "Authorisation: object-level, function-level, tenant isolation",
+      "model": "N2, N3",
+      "where": "the nine attempts, RECON-2026-12-10, and the VRP's out-of-scope list",
+      "kill": "a candidate one of the attempts already closed, or one the VRP names, is dropped before it costs a request",
+      "outcomes": [
+        "one line per candidate with the attempt or the VRP clause that closes it, or why it survives",
+        "every candidate is closed by the record - the day stops and says the programme is walked out on anonymous reads",
+        "a candidate survives with no attempt behind it - it goes to the step that tests it"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "The retrieval question: does the excerpt step honour the entitlement the reader route enforces",
+      "lane": "measure",
+      "out": "programmes/perlego/attempts/2026-12-10-retrieval-entitlement.md",
+      "draws": "N3, N2, E5, H1",
+      "started": "2026-12-10",
+      "ground": "measured 2026-12-10: POST ds-api.perlego.com/search with {\"query\":\"What is the history of the renaissance?\"} answers 200 anonymously with five books, each carrying passages[] of 1,756 to 1,925 characters of plaintext and the full bookMetadata; keyExcerptBookIds, lastEvaluatedId and country_code are each a documented negative",
+      "ground_kind": "response",
+      "class": "Authorisation: object-level, function-level, tenant isolation",
+      "model": "N3",
+      "where": "ds-api.perlego.com/search - one body, then the same body with the query changed to surface a book whose user_has_access is false",
+      "kill": "if every book whose user_has_access is false comes back with no plaintext, or with the same preview the reader page shows, the retrieval respects the entitlement and the class closes with both bodies",
+      "outcomes": [
+        "a book with user_has_access false returns plaintext the reader page does not render - the finding this programme prices highest",
+        "no such book returns plaintext - the negative, with both book ids and both bodies",
+        "a response returns whole chapters rather than fragments - the measurement stops there and what was seen is written down"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "The ranking service: what a query can reach",
+      "lane": "measure",
+      "out": "programmes/perlego/attempts/2026-12-10-ranking-reach.md",
+      "draws": "N2, E4, H2",
+      "started": "2026-12-10",
+      "ground": "measured 2026-12-10: GET /find-in-book-service/v1/search answers 200 anonymously with a 1,666-byte body, totalResults caps at 1000, an empty query is 400, limit=100 is honoured, facets is empty for a question query, and the response carries no passages",
+      "ground_kind": "response",
+      "class": "Unauthenticated data, configuration and endpoint disclosure",
+      "model": "N2",
+      "where": "api.perlego.com/find-in-book-service/v1/search - a query naming a book the catalogue does not hold, and a query that would only match a private history",
+      "kill": "if every out-of-catalogue query returns the same empty or generic result set, the ranking is bounded by the catalogue and the class closes",
+      "outcomes": [
+        "a result names something outside the catalogue - the service reads a corpus the product does not publish",
+        "every query returns catalogue books only - the negative, with the query and the first result",
+        "the service 400s for the shape - the input contract is stricter than the page suggests"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "The staging estate, one cheap check per pass",
+      "lane": "measure",
+      "out": "programmes/perlego/attempts/2026-12-10-staging-drift.md",
+      "draws": "N6, N9, E8, H3",
+      "started": "2026-12-10",
+      "ground": "measured 2026-12-10: 22 hosts answer a 17 to 23 byte Cloudflare WAF 403, and the hosts that answer 200 (metabase, qa2, the staging set) redirect to perlego-access-8g9trp6x.cloudflareaccess.com",
+      "ground_kind": "response",
+      "class": "Authentication, session and token lifecycle",
+      "model": "N6",
+      "where": "one GET of / on the 200s behind Cloudflare Access and on the 22 WAF 403s, and the same on each dev twin",
+      "kill": "if every host still redirects to cloudflareaccess.com or returns the same short WAF body, nothing has drifted and the row closes for this pass",
+      "outcomes": [
+        "one host answers an application body - a staging deployment reachable without the SSO",
+        "every host still refuses or redirects - the negative, with the count",
+        "a host differs from its own dev twin - both answers recorded"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "The assistant entry, and the report address",
+      "lane": "measure",
+      "out": "programmes/perlego/attempts/2026-12-10-assistant.md",
+      "draws": "N8, E7, H4",
+      "started": "2026-12-10",
+      "ground": "measured 2026-12-10: www.perlego.ai 302s to ask.perlego.com, which 301s to www.perlego.com/research-assistant, a BETA page; the two Apps Script /exec URLs in the config were never requested",
+      "ground_kind": "response",
+      "class": "Business logic and value transfer",
+      "model": "N8",
+      "where": "ask.perlego.com, anonymously, asking for a passage from a book the reader route answers 500 for; the two /exec URLs are listed and not requested",
+      "kill": "the two Apps Script URLs are not requested without his decision - a GET there runs doGet on Perlego's Google account, so it is a request to their account and not to their estate",
+      "outcomes": [
+        "the assistant returns a passage the reader page does not render - a paywall crossing on the AI surface",
+        "it returns the same preview - a negative with both texts",
+        "it needs a session - the arm moves behind the free account and the Apps Script question stays open"
+      ]
+    },
+    {
+      "n": 6,
+      "title": "The institutional surface, and why it is out of reach on a free tier",
+      "lane": "recon",
+      "out": "programmes/perlego/attempts/2026-12-10-institutional.md",
+      "draws": "N7",
+      "started": "2026-12-10",
+      "ground": "measured 2026-12-10: publishers.perlego.com 404 at 63,623 bytes, organisations.perlego.com 200 redirecting to /institutions, lms hosts 404, lti 530",
+      "ground_kind": "response",
+      "class": "Authorisation: object-level, function-level, tenant isolation",
+      "model": "N7",
+      "where": "the publisher and institutional entry points, read only",
+      "kill": "an institutional tenant needs an institutional account, which is not a free-tier fixture: the class is unmeasurable for us and the file says so rather than the lane buying or requesting anything",
+      "outcomes": [
+        "the entry points are named with their answers and the class is recorded unmeasurable on a free tier",
+        "one entry point answers anonymously with tenant data - it moves to the front of the next pass",
+        "a publisher or institution signup is self-serve and free - the class becomes reachable and the file says which route makes it so"
+      ]
+    },
+    {
+      "n": 7,
+      "title": "The session arm, on a fresh context of our own account",
+      "lane": "measure",
+      "out": "programmes/perlego/attempts/2026-12-10-session-arm.md",
+      "draws": "N2, E4",
+      "started": "2026-12-10",
+      "ground": "no session has been held by this lane; an account from an earlier pass exists and main confirmed it is ours on 2026-12-10 08:48. The seven services name user-v2/v2, ugc/v2 and reading lists, and the VRP prices authentication bypass at $100 to $1,000",
+      "ground_kind": "record",
+      "class": "Authentication, session and token lifecycle",
+      "model": "N2",
+      "where": "a free-tier session on www.perlego.com, then the same retrieval request with the session's cookie, then one other account's object id",
+      "kill": "a refusal for another account's id beside a 200 for its own closes the class on that route; nothing above the free tier is bought",
+      "outcomes": [
+        "200 with another account's object - the finding the VRP prices in its High band",
+        "refused with its own id still 200 - the negative, written with both ids",
+        "the retrieval request with a session returns what it returned without one - the entitlement is not consulted at all, which is a finding in its own right"
+      ],
+      "blocked": "not blocked on authority: an account exists from an earlier pass by one of our lanes, and the rule is one lane per session, so this arm takes a fresh browser context and signs in itself rather than sharing the saved one. It waits on that lane's slot, not on his word."
+    },
+    {
+      "n": 8,
+      "title": "The scope check, the dupecheck again, then the report in his words",
+      "lane": "write-up",
+      "out": "programmes/perlego/reports/REPORT-2026-12-10.md",
+      "draws": "steps 2 to 7",
+      "started": "2026-12-10",
+      "ground": "the VRP: in scope is *.perlego.com and *.perlego.ai including apps; out of scope is public files and directories, publicly available information, and automated tooling output without a clear exploitable vulnerability; reports go to security@perlego.com or the form",
+      "ground_kind": "record",
+      "class": "Authorisation: object-level, function-level, tenant isolation",
+      "model": "N2, N3",
+      "where": "the host actually touched, the VRP's two lists, and the report itself",
+      "kill": "a candidate the VRP's out-of-scope list names, or one the nine attempts already closed, is not reported; and a response that returns whole chapters stops the measurement rather than becoming a report",
+      "outcomes": [
+        "one report naming the host, the request, the two responses and the AI disclosure, with the dupecheck beside it",
+        "the day produced only refusals - no report, and the output is the surface map with its negatives",
+        "the candidate is on the out-of-scope list - not reported, and the row quotes the clause"
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "CH-1",
+      "what": "the retrieval step returning a passage the reader route withholds",
+      "links": "the ranking service, the excerpt host, one book whose entitlement flag is false",
+      "status": "hypothesis",
+      "missing": "one response with plaintext for a book whose user_has_access is false",
+      "steps": "2"
+    },
+    {
+      "id": "CH-2",
+      "what": "a query reaching content outside the published catalogue",
+      "links": "one query, one result that is not a catalogue book",
+      "status": "hypothesis",
+      "missing": "one result outside the catalogue",
+      "steps": "3"
+    },
+    {
+      "id": "CH-3",
+      "what": "a staging deployment reachable without the Cloudflare Access login",
+      "links": "one host, one application body",
+      "status": "hypothesis",
+      "missing": "one 200 that is not the Access redirect",
+      "steps": "4"
+    }
+  ],
+  "class_fit": [
+    {
+      "class": "Authorisation: object-level, function-level, tenant isolation",
+      "surface": "ds-api.perlego.com/search: the retrieval returns passages for books it chooses, and the entitlement flag on each book is in the response. Settle with: a book whose user_has_access is false, compared against the plaintext the response returns for it",
+      "scope": "Yes",
+      "boundary": "crosses: the entitlement",
+      "pay": "100-1,000 (High)",
+      "verdict": "run - steps 1, 2"
+    },
+    {
+      "class": "Unauthenticated data, configuration and endpoint disclosure",
+      "surface": "api.perlego.com/find-in-book-service/v1/search, 200 anonymously with a 1,666-byte body and totalResults capped at 1000. Settle with: a query naming something the catalogue does not hold",
+      "scope": "Yes",
+      "boundary": "none",
+      "pay": "not in the register",
+      "verdict": "run - step 3"
+    },
+    {
+      "class": "Business logic and value transfer",
+      "surface": "the paywall itself: Smart Search is advertised as free and the assistant sits at ask.perlego.com. Settle with: the assistant asked for a passage from a book the reader route answers 500 for",
+      "scope": "Yes",
+      "boundary": "crosses: the entitlement",
+      "pay": "100-1,000 (High)",
+      "verdict": "run - step 5"
+    },
+    {
+      "class": "Authentication, session and token lifecycle",
+      "surface": "the staging and QA estate behind Cloudflare Access, the dev twins the bundle names, and the session arm on the API host. Settle with: one host that answers an application body instead of the Access redirect",
+      "scope": "Yes",
+      "boundary": "none",
+      "pay": "100-1,000 (High) for bypass",
+      "verdict": "run - steps 4, 7"
+    },
+    {
+      "class": "Cross-site scripting and escaping guarantees",
+      "surface": "/browse/<marker> 301s to /discover/topic/undefined/<marker>, carrying a client string into a Location header. Settle with: whether the marker is encoded in the Location and absent from the page",
+      "scope": "Yes",
+      "boundary": "none",
+      "pay": "10-50 (Low) unless it reaches a session",
+      "verdict": "unmeasured - one GET, no result recorded yet"
+    },
+    {
+      "class": "Path, matcher and normalisation confusion",
+      "surface": "the slug is decorative and the id is the key: /publisher/15840 and /publisher/15840/wrong-slug both 301 to the canonical form; five locales rewrite the same route with an identical failure contract. Settle with: two encodings of one id that resolve to different objects",
+      "scope": "Yes",
+      "boundary": "none",
+      "pay": "not in the register",
+      "verdict": "unmeasured - normalisation is measured as a redirect, not as a matcher difference"
+    },
+    {
+      "class": "Cache key, cache poisoning, stale object reuse",
+      "surface": "Cloudflare in front of www, sitemap and ds-api; no cache key has been read. Settle with: a response that varies by id or locale while the cache key does not",
+      "scope": "Yes",
+      "boundary": "unmeasured",
+      "pay": "not in the register",
+      "verdict": "no surface yet"
+    },
+    {
+      "class": "Injection: SQL, command, template, expression",
+      "surface": "the numeric id and the free-text query are the only inputs read; the retrieval body is JSON and its validation fails closed (400 on an empty object). Settle with: one query carrying a quote where the ranking resolves it",
+      "scope": "Yes",
+      "boundary": "unmeasured",
+      "pay": "100-1,000 (High)",
+      "verdict": "no surface yet"
+    },
+    {
+      "class": "Server-side request forgery and URL fetch",
+      "surface": "no URL parameter has been read; the reading-list checker names a Google Sheet it fetches. Settle with: one URL field that fetches where it points",
+      "scope": "Yes",
+      "boundary": "unmeasured",
+      "pay": "not in the register",
+      "verdict": "no surface yet"
+    },
+    {
+      "class": "Supply chain, build pipeline and dependency trust",
+      "surface": "the mobile app listings and any browser extension, which the VRP puts in scope; no package was downloaded. The bundle's algoliaAppID test_ID and algoliaKey test_key are the literal placeholder strings and not credentials, so nothing there is a row. Settle with: a package downloaded and read, which is a separate pass and not a step here",
+      "scope": "Yes",
+      "boundary": "none",
+      "pay": "not in the register",
+      "verdict": "unmeasured - no package obtained, and a test key in a bundle is not a finding until it reaches something"
+    },
+    {
+      "class": "File write, upload and archive extraction",
+      "surface": "no upload route has been read on any host. Settle with: an upload route named in the reader bundle",
+      "scope": "Yes",
+      "boundary": "unmeasured",
+      "pay": "not in the register",
+      "verdict": "no surface yet"
+    },
+    {
+      "class": "Cryptography, secrets and credential handling",
+      "surface": "the 500 bodies carry a Sentry public key and an org id beside an internal EC2 hostname; the bundle carries the literal placeholder strings algoliaAppID test_ID and algoliaKey test_key, not credentials, and the live values are the search-only public pair in window.globals, public by design. Settle with: whether the Sentry key or the public search key reaches anything a public client may not already do",
+      "scope": "Partly",
+      "boundary": "none",
+      "pay": "10-50 (Low)",
+      "verdict": "excluded - the VRP's out-of-scope list covers publicly available information and tooling output without a clear exploitable vulnerability, and neither a public Sentry key nor a placeholder string clears the lowest band"
+    },
+    {
+      "class": "Race conditions and state consistency",
+      "surface": "the reading-list and checkout flows; no state-changing call has been read, and the ranking order is non-deterministic between two identical requests. Settle with: two concurrent writes on one reading list",
+      "scope": "Yes",
+      "boundary": "unmeasured",
+      "pay": "not in the register",
+      "verdict": "no surface yet"
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "The brief's shape named a WebSocket pair with a dev twin and a second host serving excerpts, and neither was in the tree this lane could read. Both are now measured, and the measurements are recorded in this profile and inline in `programmes/perlego/SYSTEM-MAP.md`: the pair is api-ws.perlego.com and api-eu-west-2-dev-ws.perlego.com, and the excerpt host is ds-api.perlego.com. The pair is also a documented negative - both hosts 403 a real upgrade handshake identically - so it is a closed class rather than an open surface, and this profile records it that way instead of promoting it to a step.",
+      "sides": "the brief of 2026-12-10 08:41 (a WebSocket pair and a second excerpt host) vs programmes/perlego/SYSTEM-MAP.md H13, E3 and E17"
+    },
+    {
+      "what": "The saving browser was signed in to a Perlego account whose sidebar lists the notebooks idor-probe-A-20261209, session-probe and idor-probe-A2. That account is ours: main confirmed on 2026-12-10 08:48 that it comes from an earlier pass by one of our own lanes and that the notebooks are that lane's own work, so nothing of a stranger's is in it. The rule that follows is one lane per session: a lane that needs a browser on this site takes a fresh context and signs in itself rather than sharing the saved one, and nothing is created, renamed or deleted in an existing session.",
+      "sides": "the session note in programmes/perlego/SYSTEM-MAP.md A3 vs main's confirmation of 2026-12-10 08:48 that the account is one of our own lanes'"
+    },
+    {
+      "what": "Smart Search is advertised as free and an anonymous caller receives page-level excerpts of 1,756 to 1,925 characters. That is the feature working as described, not a break: a finding needs a book the caller's entitlement does not cover, and the flag that would show it (user_has_access) is rendered true to anonymous callers on the reader page as well, which is equally consistent with an anonymous-access default. The file keeps that question open rather than reading the flag as a bypass.",
+      "sides": "the Smart Search marketing copy quoted in programmes/perlego/SYSTEM-MAP.md B1 vs the anonymous 200 on ds-api recorded in SYSTEM-MAP.md E3 and the user_has_access true flag in the reader page's 43 fields"
+    },
+    {
+      "what": "Three single-field variants on the excerpt endpoint are documented negatives: keyExcerptBookIds did not change which books came back, lastEvaluatedId did not move the cursor, and country_code did not change any per-book field when compared by bookId. An earlier apparent country_code difference was a positional comparison artefact and is recorded as a wrong first reading. The retrieval question therefore cannot be asked by naming a book id; it has to be asked with a query shape.",
+      "sides": "programmes/perlego/FLOWS.md rows 5 and 6 and programmes/perlego/SYSTEM-MAP.md R4 (the three negatives and the correction) vs the bundle's keyExcerptBookIds handling, which suggested the ids would select"
+    },
+    {
+      "what": "The .ai wildcard is declared in scope and certificate transparency holds exactly one name for it; the first passive pass returned zero .ai names because crt.sh 404'd and certspotter rate-limited. A coverage gap in a declared-scope domain is not an absence of hosts, and this profile records the .ai half as one redirect chain plus one unmeasured domain.",
+      "sides": "programmes/perlego/SYSTEM-MAP.md H10 (zero .ai names, two sources failed) vs H9 (www.perlego.ai measured as a 302 chain)"
+    },
+    {
+      "what": "An earlier reading of the production bundle called algoliaAppID test_ID and algoliaKey test_key \"test credentials\". They are the literal placeholder strings, not keys: the live values are the search-only public pair in window.globals, which is public by design. The row was wrong in both directions - there was no credential to leak and no index for one to reach - and carried into a report it would have been a submitted finding of leaked credentials that are placeholders.",
+      "sides": "the bundle read of 2026-12-10 (programmes/perlego/SYSTEM-MAP.md H13) vs the recon lane's correction of 2026-12-10, which names the placeholder strings and the public search-only pair in window.globals"
+    },
+    {
+      "what": "Every citation in this profile once pointed at `RECON-2026-12-10.md` by section, and that document was attached to a conversation on 2026-12-10 08:46 and never pushed, so twenty-six citations named sections of a file no reader could open. The numbers were real and they were recorded; what failed was the pointer, which is the shared-place defect in its purest form. `programmes/perlego/SYSTEM-MAP.md` and `programmes/perlego/FLOWS.md` carried the same measurements all along, and each citation now names the row that holds it. Three claims have no record in the tree at all and say so in their own `source` cell: the vendor domain `blue-id.com` in the first gate, the bound agreed with main in the third, and the six-requests count in the fourth. The fix was not to distrust a number; it was to point it at a file that exists.",
+      "sides": "the profile as it stood on 2026-12-10, citing `RECON-2026-12-10.md` sections 0 to 4 across twenty-six fields, vs the tree on the same day, where that file does not exist and the same measurements sit in `programmes/perlego/SYSTEM-MAP.md` and `programmes/perlego/FLOWS.md`"
+    }
+  ],
+  "gates": [
+    {
+      "name": "the two wildcards, and nothing else",
+      "state": "*.perlego.com and *.perlego.ai; a request to script.google.com is a request to Perlego's Google account and is not covered by the scope at all, and blue-id.com is a vendor domain outside both wildcards",
+      "source": "the VRP PDF. The vendor-domain half of this gate has no record in the tree: blue-id.com and the community identity host appear in no perlego document, so it stands on the reading that produced this file and not on a citation"
+    },
+    {
+      "name": "the UA string on every request",
+      "state": "`perlego-bugbounty-recon/1.0 -bugbounty-tawfiksoliman` for the recon pass, `Tawfik-security-research/1.0 (bug bounty; https://github.com/Tawffik)` for the attempt files; every attempt names its transport",
+      "source": "every attempt file's transport paragraph (in the tree)"
+    },
+    {
+      "name": "free tier only",
+      "state": "a class that needs a paid feature to be testable is unmeasurable for us, and the file says so rather than the lane buying anything",
+      "source": "main's constraint, 2026-12-10"
+    },
+    {
+      "name": "stop at the first whole chapter",
+      "state": "if a response returns whole chapters rather than quoted fragments, the measurement stops there and what was seen is written down rather than paged through",
+      "source": "the bound agreed with main on 2026-12-10; no document in the tree records the agreement itself, so it stands on that conversation"
+    },
+    {
+      "name": "no paging, no offset walking, no isLoggedIn",
+      "state": "six requests to ds-api in total; keyExcerptBookIds, lastEvaluatedId and country_code were each tried once and closed; isLoggedIn was not sent because a field claiming a session we do not have would read as impersonation in their logs",
+      "source": "programmes/perlego/FLOWS.md rows 5 and 6 for the three closed variants; programmes/perlego/SYSTEM-MAP.md P4 for isLoggedIn. The 'six requests in total' count has no record in the tree"
+    },
+    {
+      "name": "one lane per session",
+      "state": "an account exists from an earlier pass by one of our lanes; this lane creates none and shares none. A lane that needs a browser on this site takes a fresh context and signs in itself, and nothing is created, renamed or deleted in a session it did not open",
+      "source": "main, 2026-12-10 08:48, confirming the session note that programmes/perlego/SYSTEM-MAP.md A3 also carries"
+    }
+  ],
+  "rules_quoted": [
+    {
+      "quote": "In scope: all services within the *.perlego.com and *.perlego.ai domains, including APIs, web applications, mobile apps and browser extensions.",
+      "source": "https://security.perlego.com/VRP.pdf, read 2026-12-10"
+    },
+    {
+      "quote": "Out of scope includes disclosure of known public files or directories, privacy related issues involving publicly available information or information that is not considered sensitive, and outcomes of automated tooling without a clear exploitable vulnerability.",
+      "source": "https://security.perlego.com/VRP.pdf, quoted in programmes/perlego/STATE.md section 2"
+    },
+    {
+      "quote": "High: authentication bypass, command injection, SQL injection - $100 to $1,000.",
+      "source": "https://security.perlego.com/VRP.pdf, the payout table"
+    },
+    {
+      "quote": "Smart Search is completely free to access and use, allowing you to embark on your research journey without any financial constraints.",
+      "source": "https://www.perlego.com/smart-search, quoted in programmes/perlego/SYSTEM-MAP.md B1"
+    }
+  ],
+  "shares": "- **One index, two services.** The ranking service returns book ids and the excerpt host returns passages for books it chooses; a response from either feeds the other's question, so step 3 costs nothing once step 2 has run.\n- **One account.** Step 7's free account is the same account the assistant may need in step 5, and the same one a session-level retrieval comparison needs.\n- **One pass over the staging set.** Step 4 is one GET per host and is worth repeating on any later pass rather than redesigned.\n- **One dupecheck, before the requests.** Step 1 reads the record and drops what nine attempts and six requests already closed; the dupecheck in step 8 is the second pass, not the only one.\n- **Regenerating a tree file.** `scripts/target-methodology.py --write` refuses when it would delete a line the profile does not reproduce (R5). That refusal is the generator working, not a bug: read the diff it names, and only then reach for `--force`. The next person will hit it and will reach for the flag first.\n- **The day's clock.** dupecheck 30 minutes; retrieval 45; ranking reach 20; staging drift 20; assistant 30; institutional 15; session arm 60; report 60.",
+  "not_claimed": "- It does not claim a paywall crossing: the anonymous excerpt is the advertised free feature, and user_has_access true is equally consistent with an anonymous default.\n- It does not claim the retrieval can be steered by naming a book: keyExcerptBookIds is a documented negative.\n- It does not claim the WebSocket surface is open: both hosts refuse a real upgrade handshake identically.\n- It does not claim the metadata payload is a disclosure: organisation_list and distributor_id are bare numbers with nothing in the response resolving them to a party.\n- It does not claim the .ai domain is covered: one name is known and the passive sources failed for that domain.\n- It does not claim the mobile apps or an extension were tested: no package was obtained.\n- It does not register an account and does not share a saved session: the account that exists is one of our own lanes' from an earlier pass, and the rule is one lane per session."
+}

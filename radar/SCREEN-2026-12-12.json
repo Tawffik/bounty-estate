@@ -1,0 +1,247 @@
+{
+ "generated_at": "2026-12-12",
+ "source": "radar/BOARD.md",
+ "top": 10,
+ "rows": [
+  {
+   "rank": 1,
+   "programme": "Mattermost MBB Public",
+   "slug": "mattermost",
+   "platform": "Bugcrowd",
+   "can_submit": "yes",
+   "scope_read": "2026-11-30",
+   "band": "P1 $2,000 / P2 $750 / P3 $300 / P4 $150",
+   "band_kind": "figure stated",
+   "hosts": "1",
+   "assets_in_scope": 3,
+   "recon_dir": false,
+   "attempts_written": 4,
+   "submissions_filed": 6,
+   "competition": {
+    "state": "unread",
+    "read": "https://bugcrowd.com/engagements/mattermost-mbb-public"
+   },
+   "opinion": {
+    "state": "unread",
+    "read": null
+   },
+   "verdict": "recon-first"
+  },
+  {
+   "rank": 2,
+   "programme": "Vinted (Bugcrowd `vinted-uab-mbb`)",
+   "slug": "vinted",
+   "platform": "Bugcrowd",
+   "can_submit": "yes",
+   "scope_read": "2026-12-06",
+   "band": "-",
+   "band_kind": "no published band",
+   "hosts": "14",
+   "assets_in_scope": 30,
+   "recon_dir": false,
+   "attempts_written": 3,
+   "submissions_filed": 0,
+   "competition": {
+    "state": "unread",
+    "read": "https://bugcrowd.com/engagements/vinted-uab-mbb"
+   },
+   "opinion": {
+    "state": "unread",
+    "read": null
+   },
+   "verdict": "recon-first"
+  },
+  {
+   "rank": 3,
+   "programme": "Cloudinary (Bugcrowd)",
+   "slug": "cloudinary",
+   "platform": "Bugcrowd",
+   "can_submit": "yes",
+   "scope_read": "2026-12-07",
+   "band": "-",
+   "band_kind": "no published band",
+   "hosts": "5",
+   "assets_in_scope": 10,
+   "recon_dir": true,
+   "attempts_written": 2,
+   "submissions_filed": 2,
+   "competition": {
+    "state": "unread",
+    "read": "https://bugcrowd.com/engagements/cloudinary"
+   },
+   "opinion": {
+    "state": "unread",
+    "read": null
+   },
+   "verdict": "recon-first"
+  },
+  {
+   "rank": 4,
+   "programme": "Doctolib",
+   "slug": "doctolib",
+   "platform": "YesWeHack",
+   "can_submit": "unknown",
+   "scope_read": "2026-12-09",
+   "band": "Low EUR 0, Medium EUR 0, High EUR 4,000, Critical EUR 20,000",
+   "band_kind": "figure stated",
+   "hosts": "14",
+   "assets_in_scope": 23,
+   "recon_dir": true,
+   "attempts_written": 0,
+   "submissions_filed": 0,
+   "competition": {
+    "state": "unread",
+    "read": "https://yeswehack.com/programs/doctolib-public-bug-bounty-program"
+   },
+   "opinion": {
+    "state": "unread",
+    "read": null
+   },
+   "verdict": "park"
+  },
+  {
+   "rank": 5,
+   "programme": "OVHcloud",
+   "slug": "ovhcloud",
+   "platform": "YesWeHack",
+   "can_submit": "unknown",
+   "scope_read": "2026-12-09",
+   "band": "Low €100 / Medium €300 / High €1,000 / Critical €12,500",
+   "band_kind": "figure stated",
+   "hosts": "7",
+   "assets_in_scope": 10,
+   "recon_dir": false,
+   "attempts_written": 4,
+   "submissions_filed": 4,
+   "competition": {
+    "state": "unread",
+    "read": "https://yeswehack.com/programs/ovh"
+   },
+   "opinion": {
+    "state": "unread",
+    "read": null
+   },
+   "verdict": "park"
+  },
+  {
+   "rank": 6,
+   "programme": "ROWI",
+   "slug": "rowi",
+   "platform": "Standoff 365",
+   "can_submit": "unknown",
+   "scope_read": "2026-12-09",
+   "band": "Critical 100,000 RUB, High 50,000 RUB, Medium 15,000 RUB, Low 5,000 RUB",
+   "band_kind": "figure stated",
+   "hosts": "5",
+   "assets_in_scope": 9,
+   "recon_dir": true,
+   "attempts_written": 0,
+   "submissions_filed": 0,
+   "competition": {
+    "state": "unread",
+    "read": "https://bugbounty.standoff365.com/en-US/programs/rowi/"
+   },
+   "opinion": {
+    "state": "unread",
+    "read": null
+   },
+   "verdict": "park"
+  },
+  {
+   "rank": 7,
+   "programme": "Volkis",
+   "slug": "volkis",
+   "platform": "none",
+   "can_submit": "unknown",
+   "scope_read": "2026-12-09",
+   "band": "P1 $512 to $1337, P2 $256 to $512, P3 swag, P4 contributor mention, P5 no reward",
+   "band_kind": "figure stated",
+   "hosts": "4",
+   "assets_in_scope": 7,
+   "recon_dir": true,
+   "attempts_written": 0,
+   "submissions_filed": 0,
+   "competition": {
+    "state": "unread",
+    "read": "https://www.volkis.com.au/vulnerability-disclosure/"
+   },
+   "opinion": {
+    "state": "unread",
+    "read": null
+   },
+   "verdict": "park"
+  },
+  {
+   "rank": 8,
+   "programme": "Studocu (StudeerSnel B.V.)",
+   "slug": "studocu",
+   "platform": "Open Bug Bounty",
+   "can_submit": "unknown",
+   "scope_read": "2026-12-11",
+   "band": "Tier 1: up to $1,000 High / $2,000 Critical / $3,000 Exceptional; low and medium up to $300",
+   "band_kind": "figure stated",
+   "hosts": "2",
+   "assets_in_scope": 5,
+   "recon_dir": false,
+   "attempts_written": 0,
+   "submissions_filed": 0,
+   "competition": {
+    "state": "unread",
+    "read": "https://www.studocu.com/vdp.html"
+   },
+   "opinion": {
+    "state": "unread",
+    "read": null
+   },
+   "verdict": "park"
+  },
+  {
+   "rank": 9,
+   "programme": "Ably",
+   "slug": "ably",
+   "platform": "none",
+   "can_submit": "unknown",
+   "scope_read": "2026-12-09",
+   "band": "one scale for the whole programme, see payout",
+   "band_kind": "no figure stated",
+   "hosts": "8",
+   "assets_in_scope": 14,
+   "recon_dir": true,
+   "attempts_written": 0,
+   "submissions_filed": 0,
+   "competition": {
+    "state": "unread",
+    "read": "https://ably.com/disclosure"
+   },
+   "opinion": {
+    "state": "unread",
+    "read": null
+   },
+   "verdict": "park"
+  },
+  {
+   "rank": 10,
+   "programme": "Zoho",
+   "slug": "zoho",
+   "platform": "none",
+   "can_submit": "unknown",
+   "scope_read": "2026-12-11",
+   "band": "per severity, see payout",
+   "band_kind": "no figure stated",
+   "hosts": "5",
+   "assets_in_scope": 7,
+   "recon_dir": true,
+   "attempts_written": 9,
+   "submissions_filed": 10,
+   "competition": {
+    "state": "unread",
+    "read": "https://bugbounty.zohocorp.com/bb/info"
+   },
+   "opinion": {
+    "state": "unread",
+    "read": null
+   },
+   "verdict": "park"
+  }
+ ]
+}

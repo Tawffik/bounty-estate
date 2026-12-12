@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "slug": "ankr",
+  "type": "W1",
+  "type_source": "programmes/ankr/scope.md",
+  "type_reason": "| Web application | Main Web App | Critical up to $10,000, High up to $5,000, Medium up to $2,000 |",
+  "type_note": "The programme's money is its six smart contracts at up to $500,000, and this estate cannot run them - no Foundry in the environment, which `programmes/CAPABILITY-GAPS.md` row 13 records and names Ankr in - so the plan is built on the one asset we can reach, the Main Web App, whose Critical band is $10,000: a public web surface with no login and no host list, where the money is in what the app shipped, which is P6, W1's decider. The wildcard half of W1's signature does not apply: one named asset, two hosts.",
+  "decided_on": "2026-12-09",
+  "surfaces": [
+    "token handling",
+    "recon and estate mapping",
+    "unauthenticated reach and anonymous endpoints",
+    "rendering and injection",
+    "server-side fetch and egress",
+    "authorisation rules and permissions"
+  ],
+  "surfaces_note": "The scope tab names one web application and no hostnames, so every surface here is one the single in-scope asset can put in front of a lane: the client code and the keys it ships (token handling), the routes and API endpoints the app calls (mapping, anonymous reach), and an end effect on that asset, which the page requires of every web report as code, not an explanation (rendering, server-side fetch, authorisation).",
+  "focus": [
+    "staking",
+    "pool",
+    "oracle",
+    "mainnet",
+    "poc"
+  ],
+  "focus_source": "programmes/ankr/scope.md",
+  "focus_note": "The target's own vocabulary, taken from the file named: every word here appears in it, and the rows whose cells use these words rank first on every surface.",
+  "parked": {
+    "on": "2026-12-09",
+    "by": "the owner, relayed by main the same evening",
+    "reason": "Ankr Staking is winding down. From 2026-12-10 the staking app takes no new deposits for ETH, BNB, GNO, FTM, POL, AVAX, DOT and ANKR, and the staking app itself shuts down on 2027-02-10, so the Main Web App this plan is built on is being retired and no lane should open it again.",
+    "source": "https://www.ankr.com/docs/staking-withdrawal-only/, read 2026-12-09"
+  }
+}

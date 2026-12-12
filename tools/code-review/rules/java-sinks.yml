@@ -1,0 +1,41 @@
+rules:
+  - id: cr.java.request-to-exec
+    languages: [java]
+    severity: ERROR
+    message: HTTP request data reaches process execution. Command injection.
+    metadata: {cwe: "CWE-78", sink: exec, source: http-parameter}
+    patterns:
+      - pattern-either:
+          - pattern: Runtime.getRuntime().exec($REQ.getParameter(...))
+          - pattern: new ProcessBuilder($REQ.getParameter(...))
+          - pattern: $REQ.getParameter(...).execute()
+
+  - id: cr.java.request-to-sql
+    languages: [java]
+    severity: ERROR
+    message: HTTP request data is concatenated into a SQL statement.
+    metadata: {cwe: "CWE-89", sink: sql, source: http-parameter}
+    patterns:
+      - pattern-either:
+          - pattern: $ST.executeQuery("..." + $REQ.getParameter(...))
+          - pattern: $ST.executeUpdate("..." + $REQ.getParameter(...))
+          - pattern: $ST.execute("..." + $REQ.getParameter(...))
+
+  - id: cr.java.request-to-file
+    languages: [java]
+    severity: ERROR
+    message: HTTP request data reaches a filesystem path. Path traversal.
+    metadata: {cwe: "CWE-22", sink: file-path, source: http-parameter}
+    patterns:
+      - pattern-either:
+          - pattern: new FileOutputStream("..." + $REQ.getParameter(...))
+          - pattern: new File("..." + $REQ.getParameter(...))
+          - pattern: Paths.get("..." + $REQ.getParameter(...))
+
+  - id: cr.java.request-written
+    languages: [java]
+    severity: ERROR
+    message: HTTP request data is written to the response body unencoded. Reflected XSS.
+    metadata: {cwe: "CWE-79", sink: html-output, source: http-parameter}
+    patterns:
+      - pattern: $RESP.getWriter().write($REQ.getParameter(...))

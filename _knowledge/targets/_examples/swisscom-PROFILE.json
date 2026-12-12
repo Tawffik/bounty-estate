@@ -1,0 +1,425 @@
+{
+  "schema": 2,
+  "slug": "swisscom",
+  "name": "Swisscom",
+  "type": "W2",
+  "type_question": 2,
+  "type_source": "programmes/SHORTLIST.md",
+  "type_reason": "**swisscom** (in `_INDEX.md`, not the registry): needs his ID and bank account.",
+  "type_note": "W2 because every access-control question on this programme needs two accounts and the programme registers reporters by hand. The type is decided on the estate's own record, not on the programme page: no lane has read the page into the tree.",
+  "decided_on": "2026-12-09",
+  "programme": {
+    "page": "https://www.swisscom.ch/en/about/security/bug-bounty.html",
+    "portal": "https://bugbounty.swisscom.ch - portal-managed; registration is required to submit",
+    "rules": "the programme's own rules and scope lists, held in its public repository; the estate records them as one row in `_shared/external-programmes-2026-12-09.md` line 29",
+    "payout": "CHF by bank transfer, per the estate's earlier record; the programme's own bands were not read into the tree",
+    "operator": "Swisscom (Schweiz) AG, with 18 further legal entities named in the estate's record"
+  },
+  "scope_line": "The estate's record of this programme is one row: a portal-managed scope, an account needed to submit, and no host list carried into the tree. A lane that wants the 133 entries must read the programme's own lists; nothing in this tree holds them.",
+  "lists": [
+    {
+      "name": "in-scope",
+      "url": "https://bugbounty.swisscom.ch",
+      "date": "2026-12-09",
+      "count": 133
+    },
+    {
+      "name": "out-of-scope",
+      "url": "https://bugbounty.swisscom.ch",
+      "date": "2026-12-09",
+      "count": 79
+    }
+  ],
+  "assets": [
+    {
+      "entity": "Swisscom (Schweiz) AG",
+      "kind": "wildcard",
+      "count": 51,
+      "source": "the lane's SCOPE.md section 2, read from the programme's own list on 2026-12-09"
+    },
+    {
+      "entity": "Swisscom Directories AG",
+      "kind": "wildcard",
+      "count": 29,
+      "source": "same"
+    },
+    {
+      "entity": "Blue Entertainment AG",
+      "kind": "wildcard",
+      "count": 10,
+      "source": "same"
+    },
+    {
+      "entity": "Innovative Web Marketing & Service AG",
+      "kind": "wildcard",
+      "count": 2,
+      "source": "same"
+    }
+  ],
+  "numbers": {
+    "Payout bands per asset class": "**Not published.** The estate's record carries one figure, CHF 100 to CHF 10'000, and no per-class table",
+    "Reports received / resolved / paid": "**Not published** in anything this tree holds",
+    "Time to first response": "**Not published** in anything this tree holds",
+    "Public or invite-only": "Public, with portal registration required to submit (the estate's record, line 29)"
+  },
+  "rules_quoted": [
+    {
+      "quote": "The estate's row: `register and submit on https://bugbounty.swisscom.ch`; `bug.bounty@swisscom.com` for non-programme reports",
+      "source": "_shared/external-programmes-2026-12-09.md line 29"
+    }
+  ],
+  "gates": [
+    {
+      "name": "portal registration",
+      "state": "needs an account, and the programme's rules bind the reporter who registers - so it is his, not a lane's",
+      "source": "_shared/external-programmes-2026-12-09.md line 29 and open question 2; programmes/SHORTLIST.md line 28"
+    },
+    {
+      "name": "two accounts",
+      "state": "every access-control step needs a second account inside the same tenant, and no step in this plan creates one",
+      "source": "the lane's PLAN.md step 7"
+    }
+  ],
+  "conflicts": [
+    {
+      "what": "`_shared/READ-FIRST.md` records a December gate on this programme that waits on his ID and bank account; the owner rules 20, 28 and 83 say a published programme inside a documented scope is the permission. The estate has not resolved which governs.",
+      "sides": "_shared/READ-FIRST.md 'Decisions taken on 2026-12-08' vs _shared/OWNER-RULES.md rules 20, 28, 83"
+    }
+  ],
+  "boundary": "Only what a passive read of published names and one unauthenticated request per host can establish. No account, no registration, no request that changes state.",
+  "nodes": [
+    {
+      "id": "N1",
+      "what": "the hosting provider, `*.i-web.ch`",
+      "shape": "93 names on one address, a shared front end",
+      "addresses": "62.12.147.230; 195.65.10.0/24",
+      "measured": "the address presents one default certificate and no per-name one, and closes port 80 without a response"
+    },
+    {
+      "id": "N2",
+      "what": "the B2B transaction platform, `*.digital.deals`",
+      "shape": "per-customer labels on two addresses",
+      "addresses": "172.161.46.201; 51.103.182.149",
+      "measured": "three test labels answer the default certificate, the control label included, so the name is not read"
+    },
+    {
+      "id": "N3",
+      "what": "the developer estate, `*.truvami.com`",
+      "shape": "tooling that may render without a credential",
+      "addresses": "195.65.47.73",
+      "measured": "unmeasured"
+    },
+    {
+      "id": "N8",
+      "what": "the identity provider",
+      "shape": "named by `<customer>.blink.digital.deals`",
+      "addresses": "unmeasured",
+      "measured": "unmeasured"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "a tenant host",
+      "to": "that tenant's content",
+      "what": "the vhost name as the only selector",
+      "measured": "refuted for N1: one default certificate for every name, control included"
+    },
+    {
+      "id": "E4",
+      "from": "the test fleet",
+      "to": "ten named customers' test instances",
+      "what": "the customer name in the Host header",
+      "measured": "refuted for the two addresses measured: the control label gets the same answer as a real one"
+    },
+    {
+      "id": "E8",
+      "from": "every node",
+      "to": "the identity provider",
+      "what": "unknown",
+      "measured": "unmeasured"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The vhost name selects nothing - every tenant host serves the same default site",
+      "edge": "E1",
+      "cheapest": "two GETs on two tenant hosts plus one control label",
+      "kill": "if the control label answers exactly what a real tenant label answers, the name is not read and this node closes as a measured wall",
+      "outcomes": [
+        "the control answers what a real tenant answers - the node closes",
+        "the real tenant answers its own content and the control does not - the join exists and the next step is the cross-tenant read",
+        "the transport refuses before a request is built - unmeasured, with the reason"
+      ]
+    },
+    {
+      "id": "H5",
+      "statement": "The customer name in the Host header is the whole join on the test fleet",
+      "edge": "E4",
+      "cheapest": "two GETs on two customer hosts on one address, plus one control label",
+      "kill": "if the control label gets the same certificate as a real customer label, the fleet is a placeholder and the node closes",
+      "outcomes": [
+        "the control and the customers answer identically - placeholder, node closes",
+        "the customers answer and the control does not - the join exists",
+        "the fleet answers on one address and not the other - the second address is unmeasured"
+      ]
+    }
+  ],
+  "control": "Does the hostname select a tenant, or does every name on the address reach the same default site? Two tenant labels plus a control label that cannot exist is the smallest set that separates those two cases, and the control is what makes an identical pair mean something.",
+  "chains": [
+    {
+      "id": "CH-1",
+      "what": "cross-tenant read, then cross-tenant write",
+      "links": "two links: a resource read that returns another tenant's data, and a write on the same shape from the same session",
+      "status": "hypothesis",
+      "missing": "(a), and behind it a measured join",
+      "steps": "1, 2"
+    },
+    {
+      "id": "CH-2",
+      "what": "session scoping across tenant hosts",
+      "links": "a cookie minted on one tenant host accepted by another",
+      "status": "hypothesis",
+      "missing": "a session at all",
+      "steps": "3"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "the control case on the hosting node",
+      "lane": "recon",
+      "out": "-",
+      "draws": "TARGET-MODEL E1, H1",
+      "class": "IDOR and admin panels",
+      "model": "N1, E1",
+      "where": "62.12.147.230",
+      "ground": "the scope entry `*.i-web.ch`",
+      "kill": "if the control label answers exactly what a tenant label answers on both transports, the name is not read and N1 closes as a measured wall",
+      "outcomes": [
+        "the control answers what a tenant answers - N1 closes",
+        "the tenant answers its own content - the join exists and step 2 follows",
+        "the transport refuses before a request is built - unmeasured, reason named"
+      ],
+      "note": "the lane's own attempt file is attempts/2026-12-10-iweb-vhost-control.md, written in its sandbox on 2026-12-09 and not in this tree"
+    },
+    {
+      "n": 2,
+      "title": "the same path, the other tenant",
+      "lane": "recon",
+      "out": "-",
+      "draws": "E1, H2",
+      "class": "IDOR",
+      "model": "N1, E1",
+      "where": "62.12.147.230",
+      "ground": "step 1's answer",
+      "kill": "step 1 closed the node, so this step never runs; it is kept with that condition rather than deleted",
+      "outcomes": [
+        "tenant B serves its own content - the join holds and CH-1 (a) is one step away",
+        "tenant B serves tenant A's content - a finding, and the response that produced it goes in the attempt file",
+        "both serve the same default - N1 closes, as step 1 predicted"
+      ],
+      "note": "the lane's own attempt file is attempts/2026-12-10-iweb-vhost-control.md, written in its sandbox on 2026-12-09 and not in this tree"
+    },
+    {
+      "n": 3,
+      "title": "the cookie's scope",
+      "lane": "recon",
+      "out": "-",
+      "draws": "E1, H3",
+      "class": "business logic (session scoping)",
+      "model": "N1",
+      "where": "62.12.147.230",
+      "ground": "step 1's Set-Cookie, if there is one",
+      "kill": "no Set-Cookie on either tenant host closes the session-scoping question for this lane, because there is nothing to scope",
+      "outcomes": [
+        "a cookie with a Domain that reaches every tenant host - the question is open and needs a second account",
+        "no cookie - the question closes as not applicable here",
+        "a cookie scoped to one host - the scoping is correct and the class has no surface"
+      ],
+      "note": "the lane's own attempt file is attempts/2026-12-10-iweb-vhost-control.md, written in its sandbox on 2026-12-09 and not in this tree"
+    },
+    {
+      "n": 4,
+      "title": "the write band",
+      "lane": "none yet",
+      "out": "-",
+      "draws": "CH-1 (b)",
+      "class": "IDOR",
+      "model": "N1",
+      "where": "62.12.147.230",
+      "ground": "steps 1-3",
+      "kill": "a write against a tenant that is not ours is the highest-consequence request here; without his word naming this write the step stays a hypothesis",
+      "outcomes": [
+        "his word names this write - the step runs with the response recorded",
+        "no word - the step stays a hypothesis and is not run",
+        "step 1 closed the node - there is no write band to test"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "the per-instance CMS read",
+      "lane": "recon",
+      "out": "-",
+      "draws": "TARGET-MODEL section 3",
+      "class": "unauthenticated reads on routes the front end hides",
+      "model": "N1",
+      "where": "the four CMS hostnames",
+      "ground": "api.cms7-5-3.i-web.ch, api.i6.integration.i-web.ch, g150.web.cms7-5-2.i-web.ch, g340.web.cms7-6.i-web.ch",
+      "blocked": "all four names sit on 62.12.147.230, which answers neither transport for a name it does not have a listener for",
+      "kill": "if the address refuses the transport for these names as it did for the first three, the step closes as blocked with the measurement, not as a negative",
+      "outcomes": [
+        "a CMS API answers without a credential - the W1 decider is in reach",
+        "the address refuses the transport - blocked, measured",
+        "a name resolves elsewhere - the step moves to that address"
+      ],
+      "note": "the lane's own attempt file is attempts/2026-12-10-iweb-cms-instances.md, written in its sandbox on 2026-12-09 and not in this tree"
+    },
+    {
+      "n": 6,
+      "title": "the collapsed test fleet",
+      "lane": "recon",
+      "out": "-",
+      "draws": "E4, H5, H6",
+      "class": "IDOR and admin panels",
+      "model": "N2, E4",
+      "where": "the two test addresses",
+      "ground": "test.bilfinger.digital.deals, test.jura.digital.deals, test.sanitas.digital.deals",
+      "kill": "if the control label gets the same certificate as a real customer label, the name is not read and the fleet closes as a placeholder",
+      "outcomes": [
+        "the control and the customers answer identically - placeholder, node closes",
+        "a customer label answers its own instance - the join exists",
+        "one address answers and the other does not - the second is unmeasured"
+      ],
+      "note": "the lane's own attempt file is attempts/2026-12-10-digital-deals-test-fleet.md, written in its sandbox on 2026-12-09 and not in this tree"
+    },
+    {
+      "n": 7,
+      "title": "the two-account sub-lane",
+      "lane": "none",
+      "out": "-",
+      "draws": "the gate register",
+      "class": "IDOR",
+      "model": "N1, N2",
+      "where": "any signed-in surface",
+      "ground": "the gate register in SCOPE.md section 5",
+      "kill": "no second account exists without his decision, and no access-control question on a signed-in surface can be answered with one",
+      "outcomes": [
+        "his decision gives a second account - the sub-lane opens",
+        "no account - every signed-in question stays unmeasured",
+        "the programme refuses a second account - the class closes on this target"
+      ]
+    },
+    {
+      "n": 8,
+      "title": "the developer tooling, last",
+      "lane": "recon",
+      "out": "-",
+      "draws": "E5",
+      "class": "unauthenticated reads",
+      "model": "N3, E5",
+      "where": "195.65.47.73",
+      "ground": "kafka-ui.dev.truvami.com, grafana.dev.truvami.com",
+      "kill": "if both hosts require authentication at the edge, the dev tooling closes and the node is a name, not a surface",
+      "outcomes": [
+        "a tool renders without a credential - a real surface, and the read is the finding's evidence",
+        "both answer 401/403 - the node closes as authenticated",
+        "the names do not resolve - the node is a name only"
+      ],
+      "note": "the lane's own attempt file is attempts/2026-12-10-truvami-dev.md, written in its sandbox on 2026-12-09 and not in this tree"
+    }
+  ],
+  "class_fit": [
+    {
+      "class": "IDOR and admin panels",
+      "surface": "Yes - N1, N2: tenant labels on one address, an admin console in both production and test",
+      "scope": "Yes - both are declared wildcards",
+      "pay": "1,854 / 183",
+      "verdict": "Run. Steps 1, 2, 6, then 7"
+    },
+    {
+      "class": "Unauthenticated reads on routes the front end hides",
+      "surface": "Yes - N1, N3: per-instance CMS hosts and developer tooling",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "verdict": "Run. Steps 5 and 8"
+    },
+    {
+      "class": "Business logic",
+      "surface": "Partly - N1, N2: session scoping and per-instance provisioning",
+      "scope": "Yes",
+      "pay": "2,627 / 504",
+      "verdict": "Run. Step 3"
+    },
+    {
+      "class": "Mass assignment",
+      "surface": "Not established - no request body has been read",
+      "scope": "Yes",
+      "pay": "88 / 5",
+      "verdict": "No surface yet"
+    },
+    {
+      "class": "SQL injection",
+      "surface": "Not established - no parameter has been read",
+      "scope": "Yes",
+      "pay": "1,660 / 58",
+      "verdict": "No surface yet"
+    },
+    {
+      "class": "SSRF",
+      "surface": "Not established - no URL parameter read",
+      "scope": "Yes",
+      "pay": "2,011 / 127",
+      "verdict": "No surface yet"
+    },
+    {
+      "class": "Race conditions",
+      "surface": "Not established - no state-changing call read",
+      "scope": "Yes",
+      "pay": "1,781 / 34",
+      "verdict": "No surface yet"
+    },
+    {
+      "class": "Request smuggling and desync",
+      "surface": "Partly - a front-end/back-end pair is a shape, not a measured pair",
+      "scope": "Yes",
+      "pay": "300 / 38",
+      "verdict": "Excluded from this plan",
+      "why": "no differential was read, and a desync against a live edge is his decision",
+      "source": "the lane's CLASS-FIT.md section 3"
+    },
+    {
+      "class": "Cache poisoning and deception",
+      "surface": "Partly - a name that says a cache exists",
+      "scope": "Yes",
+      "pay": "313 / 24",
+      "verdict": "Excluded from this plan",
+      "why": "no cacheable response carrying a reflected value was read",
+      "source": "the lane's CLASS-FIT.md section 3"
+    },
+    {
+      "class": "Cross-site scripting",
+      "surface": "Partly - shared rendering across municipal tenants",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "verdict": "No surface yet"
+    },
+    {
+      "class": "Upload and the file receiver",
+      "surface": "Not established",
+      "scope": "Yes",
+      "pay": "not in the register",
+      "verdict": "No surface yet"
+    },
+    {
+      "class": "SSTI, LFI/RFI, header injection",
+      "surface": "No",
+      "scope": "Yes",
+      "pay": "86 with a bounty",
+      "verdict": "No surface"
+    }
+  ],
+  "shares": "- **One capture, three steps.** Steps 1 to 3 are requests in one session and one file.\n- **One address.** Steps 1 to 4 all land on `62.12.147.230`; if the address refuses, they close together.\n- **One decision.** Steps 4 and 7 wait on the same answer from him, and nothing here needs a second programme.",
+  "not_claimed": "- It does not claim the target has no vulnerabilities: three nodes were measured and the rest were not read.\n- It does not claim the test fleet is safe: it establishes that this lane cannot ask the tenant question of those addresses.\n- It does not claim the 133 entries were enumerated: the in-scope list is counted in the profile and not carried in the tree."
+}

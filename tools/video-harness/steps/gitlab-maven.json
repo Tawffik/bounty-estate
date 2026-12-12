@@ -1,0 +1,81 @@
+{
+  "name": "gitlab-maven-virtual-registry",
+  "viewport": [1280, 720],
+  "default_dwell_ms": 3000,
+  "storage_state": "auth/gitlab-guest.json",
+  "storage_state_out": "auth/gitlab-guest.json",
+  "steps": [
+    {
+      "action": "goto",
+      "url": "https://gitlab.com/",
+      "screenshot": "01-session",
+      "caption": "A real browser session, signed in as tawfiksoliman-h1guest. That account is a Guest of h1-vr-registry and a member of nothing else. Every request below is captured beside the video."
+    },
+    {
+      "action": "require_signed_in",
+      "selector": ".qa-user-avatar",
+      "contains": "",
+      "dwell_ms": 1800,
+      "caption": "The guard step: if the saved session is not live, the run stops here and no video is produced."
+    },
+    {
+      "action": "goto",
+      "url": "https://gitlab.com/h1-vr-source/maven-demo",
+      "screenshot": "02-group-b-404",
+      "dwell_ms": 3600,
+      "caption": "The guest opens the project that owns the package, in top-level group B. The product answers 404. It is not a member of that group or project."
+    },
+    {
+      "action": "expect_text",
+      "selector": "body",
+      "contains": "not found",
+      "dwell_ms": 1600,
+      "caption": "Not a permission error the guest can argue with: GitLab shows the project as not existing at all."
+    },
+    {
+      "action": "eval",
+      "expression": "(async()=>{document.getElementById('proof')?.remove();const d=document.createElement('div');d.id='proof';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#000;color:#fff;font:30px/1.45 monospace;padding:44px;white-space:pre-wrap';d.textContent='requesting the jar through the virtual registry...';document.body.appendChild(d);const u='/api/v4/virtual_registries/packages/maven/2001357/com/h1lab/demo/1.0.0/demo-1.0.0.jar';const r=await fetch(u,{credentials:'same-origin'});const b=await r.arrayBuffer();let h='(digest unavailable)';try{h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}d.textContent='GET '+u+'\\n\\nHTTP '+r.status+'\\ncontent-type: '+r.headers.get('content-type')+'\\nbytes: '+b.byteLength+'\\nsha256: '+h+'\\n\\nsame session, no token, no rights on group B';})()",
+      "dwell_ms": 2000,
+      "caption": "The same session pulls the jar through the Maven virtual registry on group A. The proxy pane shows the request go out and the 200 come back in the same second."
+    },
+    {
+      "action": "wait_for",
+      "selector": "#proof",
+      "timeout_ms": 20000,
+      "settle_ms": 1200,
+      "screenshot": "03-registry-200",
+      "dwell_ms": 5000,
+      "caption": "HTTP 200, 560 bytes, and the sha256 on screen is the file published to the private project. A Guest of A has read B's artifact."
+    },
+    {
+      "action": "eval",
+      "expression": "(async()=>{document.getElementById('proof')?.remove();const d=document.createElement('div');d.id='proof';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#000;color:#fff;font:30px/1.45 monospace;padding:44px;white-space:pre-wrap';d.textContent='asking the owning project for the same package...';document.body.appendChild(d);const u='/api/v4/projects/89834697/packages?package_type=maven';const r=await fetch(u,{credentials:'same-origin'});let t='';try{t=(await r.text()).slice(0,200)}catch(e){}d.textContent='GET '+u+'\\n\\nHTTP '+r.status+'\\n'+t;})()",
+      "dwell_ms": 2000,
+      "caption": "Now the control. The same session asks the private project in group B for the same package through the project's own API."
+    },
+    {
+      "action": "wait_for",
+      "selector": "#proof",
+      "timeout_ms": 20000,
+      "settle_ms": 1000,
+      "screenshot": "04-project-404",
+      "dwell_ms": 4400,
+      "caption": "HTTP 404. The project refuses the guest the very package the registry just served it. That is the finding, in two responses, one session."
+    },
+    {
+      "action": "eval",
+      "expression": "(async()=>{document.getElementById('proof')?.remove();const d=document.createElement('div');d.id='proof';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#000;color:#fff;font:30px/1.45 monospace;padding:44px;white-space:pre-wrap';d.textContent='asking group B directly...';document.body.appendChild(d);const u='/api/v4/groups/149401185';const r=await fetch(u,{credentials:'same-origin'});let t='';try{t=(await r.text()).slice(0,200)}catch(e){}d.textContent='GET '+u+'\\n\\nHTTP '+r.status+'\\n'+t;})()",
+      "dwell_ms": 2000,
+      "caption": "And group B itself, one more time, so nothing about the boundary rests on a single response."
+    },
+    {
+      "action": "wait_for",
+      "selector": "#proof",
+      "timeout_ms": 20000,
+      "settle_ms": 1000,
+      "screenshot": "05-group-404",
+      "dwell_ms": 4200,
+      "caption": "HTTP 404 for group B too. End of run: the proxy log beside this video holds every request, status and body, and the report cites that log."
+    }
+  ]
+}

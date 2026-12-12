@@ -1,0 +1,40 @@
+rules:
+  - id: cr.go.sql-sprintf
+    languages: [go]
+    severity: ERROR
+    message: SQL built with fmt.Sprintf and executed. Injection if any argument is request data.
+    metadata: {cwe: "CWE-89", sink: sql}
+    patterns:
+      - pattern-either:
+          - pattern: $DB.Query(fmt.Sprintf($Q, ...))
+          - pattern: $DB.QueryRow(fmt.Sprintf($Q, ...))
+          - pattern: $DB.Exec(fmt.Sprintf($Q, ...))
+
+  - id: cr.go.shell-exec
+    languages: [go]
+    severity: ERROR
+    message: Process launched through a shell string.
+    metadata: {cwe: "CWE-78", sink: exec}
+    patterns:
+      - pattern-either:
+          - pattern: exec.Command("sh", "-c", ...)
+          - pattern: exec.Command("bash", "-c", ...)
+          - pattern: exec.CommandContext($CTX, "sh", "-c", ...)
+
+  - id: cr.go.template-html
+    languages: [go]
+    severity: WARNING
+    message: A value is cast to template.HTML, which disables escaping.
+    metadata: {cwe: "CWE-79", sink: html-output}
+    pattern: template.HTML(...)
+
+  - id: cr.go.path-from-request
+    languages: [go]
+    severity: WARNING
+    message: A filesystem path is built from request data.
+    metadata: {cwe: "CWE-22", sink: file-path}
+    patterns:
+      - pattern-either:
+          - pattern: filepath.Join($BASE, $R.FormValue(...))
+          - pattern: filepath.Join($BASE, $R.URL.Query().Get(...))
+          - pattern: os.Open(filepath.Join($BASE, $R.FormValue(...)))

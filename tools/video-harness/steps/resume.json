@@ -1,0 +1,25 @@
+{
+  "name": "resume",
+  "viewport": [1280, 720],
+  "default_dwell_ms": 2600,
+  "storage_state": "auth/local.json",
+  "steps": [
+    {
+      "action": "goto",
+      "url": "/account",
+      "caption": "This run loads the saved session state before the first step. No login: the browser is already signed in."
+    },
+    {
+      "action": "require_signed_in",
+      "selector": "#whoami",
+      "contains": "signed in as demo",
+      "caption": "The protected page opened on the first navigation, because the cookie came from the saved state."
+    },
+    {
+      "action": "click",
+      "selector": "#btn-whoami",
+      "dwell_ms": 3000,
+      "caption": "The authenticated call answers with the user. The log holds the cookie-bearing request and its response."
+    }
+  ]
+}

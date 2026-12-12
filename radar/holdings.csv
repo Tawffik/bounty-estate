@@ -1,0 +1,13 @@
+key,name,platform,position,position_note,source,
+mattermost,Mattermost MBB Public,Bugcrowd,report ready,"4 submission-ready reports, unfiled, worth about $900 together",_shared/MONEY-MAP.md section 2 (corrected 2026-12-06,[' section 4.5); _registry.md']
+gitlab,GitLab,HackerOne,draft held,"1 drafted report (maven-virtual-registry), duplicate-checked, held on one design question",_shared/MONEY-MAP.md section 0,
+wordpress-plugins,WordPress plugins (Wordfence track),Wordfence,recon only,"3,097-row zero-CVE pool, none read; the pool and its ranking are material, not targets",_registry.md; radar/BOARD.md,
+superdrug,Superdrug (AS Watson),Intigriti,candidate in hand,candidate rows F1-F14 and F17 in the submission queue; 275 files in the programme folder,_registry.md; submissions/_QUEUE.md,
+aiven,Aiven,Bugcrowd,candidate in hand,AV-1 machine-proven and unfiled; his decision on 2026-12-07 was that it is not to be filed,programmes/aiven/STATE.md; his message 2026-12-07,
+shopify,Shopify,HackerOne,recon only,desk notes and one recon sheet; the exposure archive is _shared/exposure-runs/,_registry.md,
+automattic,"Automattic (WordPress.com, Jetpack, WooCommerce)",HackerOne,recon only,no lane has run; scope read 2026-12-01,_registry.md,
+litellm,LiteLLM,HackerOne VDP (form),recon only,"scope read 2026-12-01, partial",_registry.md,
+make-com,Make.com,self-run (bounty@make.com),recon only,scope read 2026-12-01,_registry.md,
+mcp-use,mcp-use,GHSA private advisory,recon only,"advisory and CVE route, no bounty",programmes/_INDEX.md; _shared/MONEY-MAP.md section 2,
+apify-mcp-server,apify/apify-mcp-server,GHSA private advisory,nothing held,ranked first on the route-2 list; no work done,_registry.md,
+open-webui / mobile-mcp,open-webui and mobile-mcp,GHSA intake,nothing held,"intake only, no work done",_registry.md,

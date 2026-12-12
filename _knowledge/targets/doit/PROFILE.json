@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "slug": "doit",
+  "type": "W1",
+  "type_question": 1,
+  "type_source": "programmes/doit/SCOPE.md",
+  "type_reason": "This includes virtually all the content in the following domains. Generally, bugs in DoiT Platform, including Flexsave will also qualify.",
+  "type_note": "The type is decided on the half of this programme this estate can reach, which is the web and API surface and not the product behind it. The page's scope is three wildcard domains (\"*.doit.com\", \"*.doit-intl.com\", \"*.perfectscale.io\") and no host list, which is question 1's wildcard answer; what an anonymous caller can read of it is what those applications and the browser extensions ship, which is P6, W1's decider. The money is in a band this estate cannot reach, and it is said here rather than in a footnote: the grid's High $2,500 - $4,999 and Critical $5,000 - $10,000 both describe the multi-tenant platform (\"Full or significant compromise of production systems, unauthorized access to highly sensitive data at scale, or widespread compromise of customer environments.\"), the page says \"We do not provide test accounts\", and the platform's useful surface is an organisation with cloud billing attached, which this estate does not hold (`_shared/ACCOUNTS.md` names no DoiT account). The reachable bands are Low $100 - $999 and Medium $1,000 - $2,499, both of which the grid pays for an anonymous finding on a shipped application.",
+  "decided_on": "2026-12-09",
+  "surfaces": [
+    "recon and estate mapping",
+    "unauthenticated reach and anonymous endpoints",
+    "rendering and injection",
+    "authorisation rules and permissions",
+    "auth flows and sessions",
+    "token handling"
+  ],
+  "surfaces_note": "Each surface is named in the page's own words, quoted in `programmes/doit/SCOPE.md`: three wildcard domains and no host list make mapping the first job; the page limits its scope to \"DoiT-owned browser extensions, mobile and web applications\"; \"Cross-site scripting\" is the first qualifying example it gives and \"Authentication or authorization flaws\" the second; the page counts \"private API keys and authentication tokens\" as the sensitive information it protects, which is what an extension or a console bundle ships; and the two sign-in planes of a console product are where the login question sits if an account ever exists, which the type note records as out of reach today.",
+  "focus": [
+    "platform",
+    "customer",
+    "cloud",
+    "token",
+    "extension",
+    "flexsave",
+    "perfectscale"
+  ],
+  "focus_source": "programmes/doit/SCOPE.md",
+  "focus_note": "The target's own vocabulary, taken from the file named: every word here appears in it, and the rows whose cells use these words rank first on every surface. The set is deliberately the product's words rather than the grid's: \"reward\", \"bounty\" and \"severity\" appear on every programme page and would rank the same rows on every target."
+}
