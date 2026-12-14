@@ -71,7 +71,12 @@ exists as its own arm rather than as a footnote to step 3.
 
 ## THE TEST
 
-1. **Find the endpoint, unauthenticated, and read what the metadata says about signing.** `GET /auth/saml/metadata` (or
+1. **Find the endpoint, unauthenticated, and read what the metadata says about signing.** The identity host comes first,
+   because SAML lives where the login lives and not where the product lives: on Hubstaff our scope read covers
+   `app.hubstaff.com`, and `/login` answers 302 to `account.hubstaff.com/authorize`, a different host that our profile does
+   not put in scope [I, measured 2026-12-14]. Write the identity host down and confirm it in the programme's own scope rows
+   before the next request; if it is not there, the row closes as blocked rather than as a negative, because a surface we
+   are not allowed to address is not a surface we measured. Then `GET /auth/saml/metadata` (or
    the product's own metadata path, taken from its docs or from the login redirect). Record `entityID`, the ACS URL, and
    whether the metadata requires signed assertions or signed authn requests (`WantAssertionsSigned`,
    `AuthnRequestsSigned`). A service provider that does not require a signed assertion is the finding at one request and
@@ -188,6 +193,11 @@ Rejected:
   the CNA record, 2026-12-14.
 - [S3] https://github.com/omniauth/omniauth-saml - the routes in WHEN TO USE: `/auth/saml`, `/auth/saml/metadata`,
   `/auth/saml/callback`, and the Devise-scoped `/users/auth/saml/metadata`, read 2026-12-14.
+- [I] Identity-host check, measured 2026-12-14: `app.hubstaff.com/login` answers 302 to
+  `account.hubstaff.com/authorize`; the estate's Hubstaff profile names only `app.hubstaff.com`, so the SSO host is outside
+  the scope row we hold. The same pass probed six programmes (43 unauthenticated GETs, no redirects followed) and found no
+  SAML metadata surface, one product endpoint present and unimplemented (Mattermost `/login/sso/saml`, 501) and this one
+  identity host outside our own recorded scope. The reason step 1 now starts with the scope row.
 - [I] Two-assertion fixture, run 2026-12-14: `Reference URI="#A"` with a second `Assertion ID="B"`; `//Assertion[1]`
   reads `victim@example.test`, `//Assertion[last()]` reads `admin@example.test`, from the same bytes. The measurement
   behind step 3.
