@@ -99,3 +99,16 @@ page one repository at a time. Not implemented in this slice.
 Repositories listed: 99. Trees indexed for the estate index: 35. File contents
 fetched for private repositories: 24 of 61. Checked against the API: 10
 repositories. Every repository not in that list is `pending` in `state.json`.
+
+## A rule for anyone building an index of this estate
+
+**A listing with an "N more entries omitted" line is not a tree.** The connector's
+directory listing returns 20 entries per directory and then says how many it left
+out; a walker that trusts it measures the listing. The first index built here that
+way found 2,166 paths across 38 repositories; the same index built from git clones
+found 44,494 across 99. Every verdict computed against the small one was suspect,
+and one published count had to be withdrawn because of it.
+
+Build the index from clones (`git clone --depth 1` is enough for a tree) or from
+anything that returns the whole directory, and state the denominator next to any
+count: 99 repositories, N citations, M resolved.
